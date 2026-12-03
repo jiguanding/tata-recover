@@ -1,0 +1,23 @@
+# Offline recovery tool: opens a backup file with the recovery code, using the same key-core code as the app.
+# No network crates allowed (ci/offline_check.sh). This file is copied byte-for-byte into the public repository.
+[package]
+name = "eggy_recover"
+description = "Tata Recover: offline command-line tool that opens a wallet backup file with its recovery code"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+doctest = false
+
+[[bin]]
+name = "tata-recover"
+path = "src/main.rs"
+
+[dependencies]
+eggy_keys_core = { path = "../eggy_keys_core" }
+serde.workspace = true
+serde_json.workspace = true
+zeroize.workspace = true

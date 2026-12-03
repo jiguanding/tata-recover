@@ -1,0 +1,1738 @@
+{
+  "cases": [
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-b-and-r-mode4-at-min-ok",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0xa0997bcbb6a8dcee9f15b815ac7191472a2980ff274fb571a78a05d88488852d",
+              "keyVersion": "1",
+              "session": "0x07f1ab34cf2e381b86466204efea2646"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0x65e6ad9611bf7dcff2a674607dbdfd0cb4d666482263d4d9e901f7defe2b294c"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x51a46d27ef62131ff45bd0b159fefe57b1fc5cc6d608e5879ea236d4e02a007b18ab601e8425121bf33dde26150d2e4d",
+                "nonce": "0x5fec88624ff1f99a99e6d16a"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0x96f853780c34f6dbee9e138d1af7817fb3c87d0782267d0587bc300948c03d49",
+            "proof": "0x48a3f2c3d45d6c1c424d39f47aaae7b3b02db0db648ab3173c7615ed4ad50f01b757d759960a57024cf5b78f76ab05c0d50bd2306ce62737b61ac71af5f7bf09"
+          },
+          "seed": "0x5e533842cbfd2751a7f2034b8f36ced67fed05c379ca1a487d0e1da1bb51803a",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 0,
+            "out": {
+              "items": [
+                {
+                  "accountSig": "0x3e09d47b4bbe02132ab1ec89dc91811c7fdc1ec2089c859c23a3adf1fba96cca4c60dba91b02c89b3b4f27550725ed418dec979da606227789f7acaf433807471c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x70639b1697c8d749b1ff24f92eaebba5395924777c427320d9ad4fb3fb0340fc",
+                      "role": "approve"
+                    }
+                  ],
+                  "digest": "0x70639b1697c8d749b1ff24f92eaebba5395924777c427320d9ad4fb3fb0340fc",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1799366400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x698bea63dc44a344663ff1429aea10842df27b6b991ef25866b2c6c02cdcc5be",
+                    "mode": "4",
+                    "pubKey": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+                    "role": "1",
+                    "seq": "5"
+                  },
+                  "salt": "0x1c857af962b1b6b9274adbf0b0867103981815abe981901b3fb6dc47353868b7",
+                  "type": "DeviceKeyAdd"
+                },
+                {
+                  "accountSig": "0x2265cac2a781c04f85a779724bd4c941f950a3bf9f1df1b7ba4755d2804b674161e2df57730796902573e64a8c2bd8bf1cf7955acbddeb54982b6c96643caaad1c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x72ae0bb285b3ebdba96b7b6f09f983b13f5da753e3d73715f992699186176351",
+                      "role": "request"
+                    }
+                  ],
+                  "digest": "0x72ae0bb285b3ebdba96b7b6f09f983b13f5da753e3d73715f992699186176351",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1799366400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x89896264c58fca553508257b18703781fcd99c22a66186aa74f56e76f9b27cbe",
+                    "mode": "4",
+                    "pubKey": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+                    "role": "2",
+                    "seq": "5"
+                  },
+                  "salt": "0x2eb9a871c9deb898977ce8e7a1e526078c58dbba2f2a26078755442a49c4ce89",
+                  "type": "DeviceKeyAdd"
+                }
+              ]
+            }
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x64e8ce978dc1b087ccec84c5a6baa39a52efd045a60a2360bd0df54c866fbaae"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-b-and-r-mode4-min-1s-short-refused",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0xa6c86bc243bdf1c88838ec3183395e9b9e02094e4bff205e97f0c73daf1f2f64",
+              "keyVersion": "1",
+              "session": "0x9a002167f62d190d76184d8d4a47bd60"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0xaa8be9a9d65c9ce0006be34c2f6cade9186f81882213a1eb1981bebe4a1f6367"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x757b2fd8d5ceae7bbf47ca52e4428df394ba7feaf04a71711553b4f0a73f2c63137fad4e96c1db8a6f94f2891328afa2",
+                "nonce": "0x523bcf71da19576c2ac36676"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0x1251d43d1f4a3a3d3827b8e14ad3fd8a5de087bdfab0892f7501de642f13c926",
+            "proof": "0xd1129db3d278a366f854bd7c1c63f4773125e7abdbc479bb6041269b88202c090ebde0510f5c0d2b2ee1745ad6e562e1d746ad633b3e0446d28575f0fa5b0e05"
+          },
+          "seed": "0x2759c703868e0bc8974f87f1750451e2346272963b503231da62050897d7e5b2",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x688c69e698028f3582d7f4a6c60b1b2c88e2abd89e94149081608283096bed03"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-b-and-r-mode4-at-max-ok",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0xc8bf857ce7664ab4fef5c0cd30cd4199ffbe38846b8dfed5c200161b2601b32a",
+              "keyVersion": "1",
+              "session": "0xf43c8d4fd8c19003b5702f0359c62c23"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0x613da8e707870834b57498a85c002577b4d6228f5f6282aaccba4f76cbd4d5ba"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x7e32e775b240519dd9ff9dd68ae3b2e5c7eef4ee2a4a6abad61f007da946cf1f9839c56dab0bb995ec2a45d721546e6e",
+                "nonce": "0x033299ccc7e491077976e1c3"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0xa802aff9c9f956cb71a5f67d553407560468660ae58145157edc0a28bb612377",
+            "proof": "0xb8dc6e71ba0770f09b68efa1eb311bdc7a37f2a39771dc704bcdf0a668f0130fd1d60c13a38f0cb58a58287a275245e94d2da644733d3354924249d815e79f04"
+          },
+          "seed": "0x9c6950628094b2e7c05fd1198d16200e04f962d3288a571ab759bfcda2e82df4",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 0,
+            "out": {
+              "items": [
+                {
+                  "accountSig": "0xa8247d5f0dd686e59ffe6b3e35b3c2f95e2c06d44553ae0ed5bec575e5176c7947627c3d7881c8995bde7b2c97ff6670fb705b843bb9d1ff38beea77eaf227991c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x45422411035399f72662417fbfe2f2c8e45624d7b198689acc5ce6cee472e2bb",
+                      "role": "approve"
+                    }
+                  ],
+                  "digest": "0x45422411035399f72662417fbfe2f2c8e45624d7b198689acc5ce6cee472e2bb",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1801958400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x698bea63dc44a344663ff1429aea10842df27b6b991ef25866b2c6c02cdcc5be",
+                    "mode": "4",
+                    "pubKey": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+                    "role": "1",
+                    "seq": "5"
+                  },
+                  "salt": "0xe129b8f48d139237b57d770ef9868dba610f69ab3666edd74e3c2b60a330e52d",
+                  "type": "DeviceKeyAdd"
+                },
+                {
+                  "accountSig": "0x2e7ce8afe4c08a20d7c6320467f0c8f2f1560a84d41dde97573565cacf324b8560239b0edb9a85da767e3750ee9064b1a26a407b7fce564ca526b9e34927b23b1c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x223aa8ab7df55f97737c2ec5bfbd087a72b040dfb70c196c6949f07d2986cfa1",
+                      "role": "request"
+                    }
+                  ],
+                  "digest": "0x223aa8ab7df55f97737c2ec5bfbd087a72b040dfb70c196c6949f07d2986cfa1",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1801958400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x89896264c58fca553508257b18703781fcd99c22a66186aa74f56e76f9b27cbe",
+                    "mode": "4",
+                    "pubKey": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+                    "role": "2",
+                    "seq": "5"
+                  },
+                  "salt": "0x28bfdd02170ceb7493c98ff890d322ed2426163cf41319973b6def98f45ce060",
+                  "type": "DeviceKeyAdd"
+                }
+              ]
+            }
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0xb61a7b3a8f3704957198a74e50bc09a3d02cb991abfcd1386bdc7fa929bbf40e"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-b-and-r-mode4-max-1s-late-refused",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0x1c61f0a8e99c39ef683d08c35c6d177e758624ce8f7064ba04313f15e153fa3e",
+              "keyVersion": "1",
+              "session": "0xb6a58abb1d25f2854da637cab92b84dd"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0xd057f8c68962cfc7765d1ba52f523e696f84dc5736fd4dbfc64809aeedc0813e"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x7a91863707ca182647d1e2f90c936f6ff647a9ed66aacdfa5ba565965dd761881b2d911fadce362f39763a079e38c038",
+                "nonce": "0x4386996a9f6f77b596f7ff26"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0xcc0f7dd766bc80b906c7c5a520f48bdda94305bc6dd30fcbbced5b557ee1754b",
+            "proof": "0xafa7eb71bdcbec6667969e0e20827b9cc170bab9160f7b074dabd3405d02d50837c48295c684695a8747e6a3dece9ddb4c5abffe3cba3609c2fb43500a11120f"
+          },
+          "seed": "0x0837cb87398578019dce07fc1e0fa556dda0d9bbb6dc7c4b5dc68c4e6a485ad4",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958401",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958401",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0xb1fbaee86fe50a72a5aecdbd1b3de0611fe8981e31032d2fecc54bc61440586b"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-r-only-min-1s-short-refused",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0xe8744bd7a19e0ab81c6b28d7a5daf79d0dcc086d7be42f4dda68397381a44763",
+              "keyVersion": "1",
+              "session": "0x47761307906f24c2ac591ffa9e25bedc"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0x4304515737ae94c711f8557849ae0fadec751b21cd04d339e0dded14265885ec"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x34c985a0ad1dba43a1b1026ee9e45c8961cb503b24ac8ace9e291b8845c1a6d2266d080d6d37efc718c3f7de5f571cb1",
+                "nonce": "0x299f931500cf6fcd890c79b6"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0xc2edcecc7aa0f5863a7071202a95dd3fe7d06a145dee573dbd78fb70a6de486e",
+            "proof": "0xdb027b190da82b6985e6f76e23776f8e48c43f0d1d1f994976af2db9903d3d0ef83cd1537111a8c2024ef843f8fff64b8b6394f0ba9dc8f2b82f1352e58b0506"
+          },
+          "seed": "0xf313c441905f5619af2291e2d7dacae82974de46c423bcaf28a152994c1c5e4e",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x06c86c355e91b64c2d4f2789d8eb72e7f8125ad4b7057c852963d2d89a5aa427"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-activates-not-number-refused",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0x620e417952912fd3b6720fcdf7917729353c8af2764d553718b55d4897b3b34b",
+              "keyVersion": "1",
+              "session": "0xc770590a4061fa64a7fc35db8eec75c8"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0x5181dc7e9d80a7ecf840995f7f00bfc7b7ea0f571cfd0cc73fe592d02040b33d"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x867d9f2201c2760261a8c26fcc0bc83847cdd4a4f784d5a80fb0a605f75ee3737f407daa803237e6bf05782c0048aaff",
+                "nonce": "0xc7ce65146ed32a6a0043e404"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0x0810a397f6d21e418ded61554dd7cf641cd32a845fdeb41271fa4a53829b0661",
+            "proof": "0xf2e87ab1e38f8391b3e01664236cf362b1834be76f3d45c560290789223da00117eaf87ac85efd57932fb69e452a924b1b48634f3efeb96a7bb5c22eafa34a00"
+          },
+          "seed": "0xb6758f6db25223cf6d02ed47422af656534d358a658e10867c3d063e4501c3bd",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "soon",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0xa5d9905373694c59c77f06c26f051018d5041ea637368c7991288bc5ea77a4df"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "fresh10-pw-short-refused-then-session-gone",
+      "section": "fresh",
+      "steps": [
+        {
+          "call": "pwBegin",
+          "expect": {
+            "code": 0,
+            "out": {
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "blinded": "0x2444cab6853347ad5ed61cc3869c9e5a06cf55ff1ba333d7a94ea688b511cc0f",
+              "keyVersion": "1",
+              "session": "0xf87fc1704f52a098feb86ad8a84c4113"
+            }
+          },
+          "password": "correct horse battery staple",
+          "request": {
+            "env": "test",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0xec31bb1a4128b74aa74707bb13ffa715b518738f9958ded3aa5fb2a33052d524"
+        },
+        {
+          "call": "pwFinish",
+          "expect": {
+            "code": 0,
+            "dkWritten": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "freshSession": "<random>",
+              "gen": null,
+              "kdf": {
+                "mKiB": "65536",
+                "p": "4",
+                "salt": "0x01010101010101010101010101010101",
+                "t": "3"
+              },
+              "pwVerifierSealed": {
+                "ct": "0x9f49cc3c727c3996d4982f043aba1dedc1750c466dd9d076497dd10bf43731992e14110113e9d70d5358d8e4cd3d1985",
+                "nonce": "0x6c8ea560c15ca244198ecdfd"
+              },
+              "rcFp": "0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd"
+            }
+          },
+          "random": [
+            "freshSession"
+          ],
+          "request": {
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "resp": {
+            "evaluated": "0x2a32356e0c5157fc2f66148901b72aa8e1a4e6de4d0ecd4e5c6241c88daab068",
+            "proof": "0x202fdad002f6e288c0d82593e8c53f3de78370adaf9b913ee7a41308e9da220e6b0ee639d0a2cf009a313b0f840ba9a83fdd9f68a3805f8cb067d639fa570b0d"
+          },
+          "seed": "0x6a895f2f1c35d75266367b7df7ef61bc2921c5093b587fe1a26c362cfcccd01e",
+          "session": "$session"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x93f650b42064e534b5f1d75aba6d17bc147bbf9767f2bbc2019086899af01291"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 10
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0xcfe25f5284b22cf376da0f7e4979960c22995902bea1f2a8812e34af3bd102fa"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "adk10-dk-b-and-r-mode4-at-min-ok",
+      "section": "adk",
+      "steps": [
+        {
+          "call": "stmtSign",
+          "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+          "expect": {
+            "code": 0,
+            "out": {
+              "items": [
+                {
+                  "accountSig": "0x3e09d47b4bbe02132ab1ec89dc91811c7fdc1ec2089c859c23a3adf1fba96cca4c60dba91b02c89b3b4f27550725ed418dec979da606227789f7acaf433807471c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x70639b1697c8d749b1ff24f92eaebba5395924777c427320d9ad4fb3fb0340fc",
+                      "role": "approve"
+                    }
+                  ],
+                  "digest": "0x70639b1697c8d749b1ff24f92eaebba5395924777c427320d9ad4fb3fb0340fc",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1799366400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x698bea63dc44a344663ff1429aea10842df27b6b991ef25866b2c6c02cdcc5be",
+                    "mode": "4",
+                    "pubKey": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+                    "role": "1",
+                    "seq": "5"
+                  },
+                  "salt": "0xcebb465c29e44b79db505001bc4dd207150fa7ccc43da641b2adcbba59eadf62",
+                  "type": "DeviceKeyAdd"
+                },
+                {
+                  "accountSig": "0x2265cac2a781c04f85a779724bd4c941f950a3bf9f1df1b7ba4755d2804b674161e2df57730796902573e64a8c2bd8bf1cf7955acbddeb54982b6c96643caaad1c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x72ae0bb285b3ebdba96b7b6f09f983b13f5da753e3d73715f992699186176351",
+                      "role": "request"
+                    }
+                  ],
+                  "digest": "0x72ae0bb285b3ebdba96b7b6f09f983b13f5da753e3d73715f992699186176351",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1799366400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x89896264c58fca553508257b18703781fcd99c22a66186aa74f56e76f9b27cbe",
+                    "mode": "4",
+                    "pubKey": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+                    "role": "2",
+                    "seq": "5"
+                  },
+                  "salt": "0x038fa564c9a82ebd83a0599eee932ee469101eb18524b2aa6e81e6c59f9e7969",
+                  "type": "DeviceKeyAdd"
+                }
+              ]
+            }
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x23e196ba9b555e10e87e4f500ed4b0406488557029755814249d1570b879e531"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "adk10-dk-b-and-r-mode4-min-1s-short-refused",
+      "section": "adk",
+      "steps": [
+        {
+          "call": "stmtSign",
+          "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1799366399",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x2cf0e79b58668036d7563d493673ba76b88c75993adca7fbddf9af14a98f3b50"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "adk10-dk-b-and-r-mode4-at-max-ok",
+      "section": "adk",
+      "steps": [
+        {
+          "call": "stmtSign",
+          "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+          "expect": {
+            "code": 0,
+            "out": {
+              "items": [
+                {
+                  "accountSig": "0xa8247d5f0dd686e59ffe6b3e35b3c2f95e2c06d44553ae0ed5bec575e5176c7947627c3d7881c8995bde7b2c97ff6670fb705b843bb9d1ff38beea77eaf227991c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x45422411035399f72662417fbfe2f2c8e45624d7b198689acc5ce6cee472e2bb",
+                      "role": "approve"
+                    }
+                  ],
+                  "digest": "0x45422411035399f72662417fbfe2f2c8e45624d7b198689acc5ce6cee472e2bb",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1801958400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x698bea63dc44a344663ff1429aea10842df27b6b991ef25866b2c6c02cdcc5be",
+                    "mode": "4",
+                    "pubKey": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+                    "role": "1",
+                    "seq": "5"
+                  },
+                  "salt": "0x5649abfc8c6b1e5f1e217dd808faf4ee4d783949e530ac2055607b97b4a4b0aa",
+                  "type": "DeviceKeyAdd"
+                },
+                {
+                  "accountSig": "0x2e7ce8afe4c08a20d7c6320467f0c8f2f1560a84d41dde97573565cacf324b8560239b0edb9a85da767e3750ee9064b1a26a407b7fce564ca526b9e34927b23b1c",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x223aa8ab7df55f97737c2ec5bfbd087a72b040dfb70c196c6949f07d2986cfa1",
+                      "role": "request"
+                    }
+                  ],
+                  "digest": "0x223aa8ab7df55f97737c2ec5bfbd087a72b040dfb70c196c6949f07d2986cfa1",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1801958400",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x89896264c58fca553508257b18703781fcd99c22a66186aa74f56e76f9b27cbe",
+                    "mode": "4",
+                    "pubKey": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+                    "role": "2",
+                    "seq": "5"
+                  },
+                  "salt": "0x467814ee8124b8102d78f065fefe1997eafa7cf327054719fae811f8b58aada5",
+                  "type": "DeviceKeyAdd"
+                }
+              ]
+            }
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958400",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x4a417bfea3b37f00c508e0974c769e69b5dd7903820db4893cc9510dc83303ed"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "adk10-dk-b-and-r-mode4-max-1s-late-refused",
+      "section": "adk",
+      "steps": [
+        {
+          "call": "stmtSign",
+          "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958401",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1801958401",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "4",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": false,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x5b1af743e5f47662653c4853afc7fadcdd06db22c4b31abefaa8332cfe5bd3b5"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "rc10-code-b-and-r-mode5-at-min-ok",
+      "section": "rc",
+      "steps": [
+        {
+          "call": "rcUnlock",
+          "code": "208H44RM2MB1E60S38DHR78Y3YVJ",
+          "expect": {
+            "code": 0,
+            "dkGiven": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "env": "test",
+              "freshSession": "0x988ef6f8453f70419e592be83129ff50",
+              "gen": null,
+              "hasPassword": true,
+              "origin": "generated",
+              "rcLockPub": "0x0471f82b76e962d478ef1b1a641e696facf63c88ae0c5cbc5ec24c80c686a5ee5979bc329666be9c482ad9a2b11973839283f4eb4f6a19eb548b106f74580c2d8c",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd",
+              "seq": "1",
+              "signKeyId": "0x6175db443929f52cf86906fdd83221dc66248bcdc29d571127dd758438ccdbbb"
+            }
+          },
+          "request": {
+            "env": "test",
+            "expectAddress": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0xff1b88aa4fd83fe75745f1f021d50356ea9bafcdd6a436f0033a507abd74f4d9"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 0,
+            "out": {
+              "items": [
+                {
+                  "accountSig": "0x5dc58359492cd9548813414967b49cf6afa837b7096237923f4310dc017183f0672757e389263d113a2ac4f169c9faf1019bb65ff4dac86fb630c25dc2cc470d1b",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0xadb2d06f95ca76e34357ff96975ccafd2fb75e6fb6069d95fb89e3ae9b88fb7e",
+                      "role": "approve"
+                    }
+                  ],
+                  "digest": "0xadb2d06f95ca76e34357ff96975ccafd2fb75e6fb6069d95fb89e3ae9b88fb7e",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1798848000",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x698bea63dc44a344663ff1429aea10842df27b6b991ef25866b2c6c02cdcc5be",
+                    "mode": "5",
+                    "pubKey": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+                    "role": "1",
+                    "seq": "5"
+                  },
+                  "recoveryKeyId": "0x6175db443929f52cf86906fdd83221dc66248bcdc29d571127dd758438ccdbbb",
+                  "recoverySig": "0x23f0462e12144bc98e65f8623836ecbb23557b1aac63953eef0168c91496e67e41b2421f340f09a0f3cb0f355d31a120f9ae0a79ba5c5edacead86d1f3761822",
+                  "salt": "0x06d88efb5bd2d0c5013023ff850700bf75fc533d6216b186d6682681f7fdb1ff",
+                  "type": "DeviceKeyAdd"
+                },
+                {
+                  "accountSig": "0xc81438d43ddaa77a77b08dca474f305529ba82db82ca6a0d26dfb6c3d7c1a5157ca7d93ccf84ce132637bc0e11b9840feeb2e0d4acbadb1f0d1486108485ae801b",
+                  "code": 1,
+                  "cosignDigests": [
+                    {
+                      "digest": "0x59bb4700016c8dd04ffd2895fa59d3cc0e60b28c0c0f57a826d106c271e79629",
+                      "role": "request"
+                    }
+                  ],
+                  "digest": "0x59bb4700016c8dd04ffd2895fa59d3cc0e60b28c0c0f57a826d106c271e79629",
+                  "message": {
+                    "account": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+                    "activatesAt": "1798848000",
+                    "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                    "issuedAt": "1798761600",
+                    "keyId": "0x89896264c58fca553508257b18703781fcd99c22a66186aa74f56e76f9b27cbe",
+                    "mode": "5",
+                    "pubKey": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+                    "role": "2",
+                    "seq": "5"
+                  },
+                  "recoveryKeyId": "0x6175db443929f52cf86906fdd83221dc66248bcdc29d571127dd758438ccdbbb",
+                  "recoverySig": "0x5fdc0ef87bfa83a379afa92d5d6e87b4d230ff4294b60597c20a904d1538d78d10eb46dcba437dbc10639c8ffd3894427c2f740a29856ef3d993796ee5da70e9",
+                  "salt": "0xf34a9b03ee4e392e2f0246923486bf86fc7c563ef8bba56da27a8556678b1284",
+                  "type": "DeviceKeyAdd"
+                }
+              ]
+            }
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1798848000",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "5",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": true,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1798848000",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "5",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": true,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0x1441ea7fdd200f9d384398750d4a4800776482aa54b3195051f8f8b55c1cd87f"
+        }
+      ]
+    },
+    {
+      "localMs": 1798761600000,
+      "name": "rc10-code-b-and-r-mode5-min-1s-short-refused",
+      "section": "rc",
+      "steps": [
+        {
+          "call": "rcUnlock",
+          "code": "208H44RM2MB1E60S38DHR78Y3YVJ",
+          "expect": {
+            "code": 0,
+            "dkGiven": true,
+            "out": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "createdAt": "1798761600",
+              "env": "test",
+              "freshSession": "0x6ac4c443fa147ea24bd06fa526fc133d",
+              "gen": null,
+              "hasPassword": true,
+              "origin": "generated",
+              "rcLockPub": "0x0471f82b76e962d478ef1b1a641e696facf63c88ae0c5cbc5ec24c80c686a5ee5979bc329666be9c482ad9a2b11973839283f4eb4f6a19eb548b106f74580c2d8c",
+              "rcSignPub": "0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd",
+              "seq": "1",
+              "signKeyId": "0x6175db443929f52cf86906fdd83221dc66248bcdc29d571127dd758438ccdbbb"
+            }
+          },
+          "request": {
+            "env": "test",
+            "expectAddress": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+            "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+            "nowMs": 1798761600000
+          },
+          "seed": "0xe5cd8efbe8752df16c5cf16f632382891a1e36ebe080a983357db636c1b5aaab"
+        },
+        {
+          "call": "stmtSign",
+          "expect": {
+            "code": 2
+          },
+          "request": {
+            "chainId": 9989,
+            "devicePubs": {
+              "approve": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+              "request": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032"
+            },
+            "freshSession": "$freshSession",
+            "items": [
+              {
+                "cosign": [
+                  "approve"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1798847999",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.approve.keyId",
+                  "mode": "5",
+                  "pubKey": "$device.approve.pub",
+                  "role": "1",
+                  "seq": "5"
+                },
+                "recovery": true,
+                "type": "DeviceKeyAdd"
+              },
+              {
+                "cosign": [
+                  "request"
+                ],
+                "message": {
+                  "account": "$account",
+                  "activatesAt": "1798847999",
+                  "approverKeyId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+                  "issuedAt": "1798761600",
+                  "keyId": "$device.request.keyId",
+                  "mode": "5",
+                  "pubKey": "$device.request.pub",
+                  "role": "2",
+                  "seq": "5"
+                },
+                "recovery": true,
+                "type": "DeviceKeyAdd"
+              }
+            ],
+            "nowMs": 1798761600000,
+            "sealed": {
+              "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+              "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+              "env": "test",
+              "payload": {
+                "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+                "nonce": "0x111111111111111111111111"
+              }
+            }
+          },
+          "seed": "0xd1de5488c7ea851b9cdd738734ece52fbd4f9c678d0ac9fe9e5a0570229d62f4"
+        }
+      ]
+    }
+  ],
+  "description": "钥匙第 10 轮块 4（公链 4f38e5c ㉚ 乙第 4 条【建议】；docs/23 第 35 节，说明在 SOURCES-fresh-wait-1.md）：整套找回的 FreshDk 会话和 A 解的 DK 也照 rebuild-b-3 那一道核 activatesAt——mode 4：issuedAt + 7 天 ≤ activatesAt ≤ issuedAt + 7 天 + 30 天（两头都含；不是十进制整数、溢出都 NotAllowed）；mode 5（24 小时）照旧。和后端 keylog/engine.ts deviceKeyAdd 的 KEY_RULE 是同一条，只是在手机上先拒；拒了会话照旧用掉。",
+  "note": "只作测试，永远不能存钱：DK、熵、恢复码、密码都是公开的固定值。写法同 rebuild-b-2 / rebuild-b-3（每条先 seedRng、固定本机时钟 localMs、清空会话表；$freshSession 换成前一步回的；random 里的键只比形状）。不顶替任何一条（supersedes 一条都不带；rebuild-b-1 / 2 / 3 和别的冻结向量照现在的代码重算一字不差）。",
+  "nowMs": 1798761600000,
+  "setup": {
+    "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+    "code": "208H44RM2MB1E60S38DHR78Y3YVJ",
+    "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+    "env": "test",
+    "file": "{\"backupId\":\"0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\",\"createdAt\":\"1798762200\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x01010101010101010101010101010101\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":{\"keyVersion\":\"1\",\"mode\":\"1\",\"serverPub\":\"0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e\",\"suite\":\"ristretto255-SHA512\"},\"payload\":{\"ct\":\"0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480\",\"nonce\":\"0x111111111111111111111111\"},\"pw\":{\"ct\":\"0x23087ecb0262492322016c93691bf46d4ae42de252414227226f71dd050e652c3b1f8f747604ed7189807551133ed098\",\"nonce\":\"0x121212121212121212121212\"},\"rc\":{\"ct\":\"0xb12390236268b3fd4db0cb908bbdb5c1cefd6adda47a8709ffaba16ca19c4f0910074138dcfd345310776bee59b9fc39\",\"enc\":\"0x04668bda4d1d64dc1c2e2590a0c39364dc466125704d3f0f2a06812338af740872e206c5e8cdd476242359d7b558d9cca3eb2728dec32a8bc2a391fcf1644aa265\"},\"rcLock\":{\"hpke\":\"16-1-2\",\"lockFingerprint\":\"0x19f76b810f69916f70e8f22612cd99d99469b83ec62a2b70fc592f422e106062\"},\"seq\":\"1\",\"updatedAt\":\"1798762200\",\"v\":\"1\"}",
+    "fileSeq": 1,
+    "fileSha256": "0x4cb7c26b0885d0f2608f9b16d4e9f5b8d40914df355d4d53fff8399b3fd27a49",
+    "newApprovePub": "0x046b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c2964fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5",
+    "newRequestPub": "0x045ecbe4d1a6330a44c8f7ef951d4bf165e6c6b721efada985fb41661bc6e7fd6c8734640c4998ff7e374b06ce1a64a2ecd82ab036384fb83d9a79b127a27d5032",
+    "oprf": {
+      "keyInfo": "74657374206b6579",
+      "proofRandomScalar": "419c4f4f5052c53c45f3da494d2b67b220d02118e0857cdbcf037f9ea84bbe0c",
+      "seed": "a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+      "serverPub": "0xc803e2cc6b05fc15064549b5920659ca4a77b2cca6f04f6b357009335476ad4e"
+    },
+    "otherAddress": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+    "password": "correct horse battery staple",
+    "sealed": {
+      "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+      "backupId": "0xb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+      "env": "test",
+      "payload": {
+        "ct": "0xc838a23d736b8ec5373a94a68eb38ea9a2432440242ba2fd6a3167e03d45154d74a9b2a2ec55ed5cb57cfa3e2c6feac7b6a3ca6de754d849960b1f02af500dbeb83000019ddc0c6b1f122dfed8ba1769ebeffce62d3d608dcc12f757cba4e57b70c475daaf51f985a420157937bb1b9dc78cb1fa6fc15b603ef7eb4b1c785b90ef4f39685aa6c17fe0a84cefa0ab37f9e303837af2d3a1f93d15941e0c4a10a83a64522eeeb9f88aad4f3a146e0e0eccd779d5f18daec1d7b200f89862421fdff32a49f659469a308b32c632795c7bbdd9641d106251c85af25ccf705b3871d4abdc8e11573292cd61bd77fa7021516bf4f8359382dc116d7727b0fc64e538f46bce046273127983d6a1ae5ee17ed131ea0afb05a6fef1b3a72bcd41bfe4dabd2c71c3ace52ceba7ed55eb845e83afa532f25669cf04aac055acc7d610aeb2c499990422002d0ce2fbc883dd10b69dd899c1554ae6015b1aaafb332d0b2403a1ee4f7dbd75b80b83cc6d44c6f65a0d4908e5f47ff2e1691f3ae04053383c3d264527261d619e7e5c97926b81f877900b06f0f3cea6c34678c93d55a7cae925041ffd9556ded22453f940a5fef1328d905504d3f3899a25c05e4aaa755aca687ed7c0eae7bbeeceaf01b007b3db58ca83c60a517f6c29a6387af63394652f68b86f09330c2c49376d67c425710d93a17d4f30b24e96f904b879a67a3c88865b0efd7c6b247ed4393fd1a89e417ab99fe880d2afeed124cb6928c8e4ff9c14ec5576edb913e016ba0ac566599f0a2b82ec68f35aa96d47c3fe1b2a4a641557e4c13520a0291279a8cf0e701f59237078afd9bac6e821727486d2dbac71b121e0462ceaa28471c0d7e480",
+        "nonce": "0x111111111111111111111111"
+      }
+    },
+    "source": "frontend/test/fixtures/keys/backup_full.json cases[1]（testFirst，冻结）"
+  },
+  "source": "cargo run --example gen_k10_vectors --features test-hooks（rust/eggy_keys_core/src/ops/vecgen_k10.rs）；Dart 经 C 接口对拍：frontend/test/k10_fresh_wait_vectors_test.dart"
+}

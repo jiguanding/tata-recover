@@ -1,0 +1,5 @@
+# Pinned for reproducible builds (release/build.sh refuses another rustc). Targets are added by release/build.sh and CI.
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

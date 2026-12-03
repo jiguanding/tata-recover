@@ -1,0 +1,40 @@
+# Subset of the app's key core: only the modules that open a backup file. Every .rs / .txt file under src/ except
+# lib.rs and the mod.rs files of backup/, account/, sol/, recovery/, config/ is a byte-for-byte copy
+# (eggy_recover/sync/core-files.sha256; eggy_recover/tests/sync.rs checks it).
+[package]
+name = "eggy_keys_core"
+description = "Key core subset used by Tata Recover (backup file, recovery code lock, BIP-39 / BIP-32 / SLIP-0010)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+# The copied files carry the app's own unit tests, which need app-only fixtures; the tool's tests are in eggy_recover.
+test = false
+doctest = false
+
+[dependencies]
+k256.workspace = true
+p256.workspace = true
+sha2.workspace = true
+sha3.workspace = true
+hmac.workspace = true
+hkdf.workspace = true
+pbkdf2.workspace = true
+aes-gcm.workspace = true
+hpke.workspace = true
+curve25519-dalek.workspace = true
+zeroize.workspace = true
+rand_core.workspace = true
+getrandom.workspace = true
+subtle.workspace = true
+base16ct.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+unicode-normalization.workspace = true
+
+[lints.rust]
+# The copied files mention the app's build switches and test-only features; none of them exist here (all off).
+unexpected_cfgs = { level = "allow" }

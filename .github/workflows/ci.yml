@@ -1,0 +1,83 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15-intel: the Intel runner (macos-13 was retired in 2025-12).
+        os: [ubuntu-24.04, macos-14, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain || rustup toolchain install
+      - run: cargo fetch --locked
+      - run: cargo build --locked --offline
+      - run: cargo test --locked --offline
+      - if: runner.os != 'Windows'
+        run: sh ci/offline_check.sh
+
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show active-toolchain || rustup toolchain install
+      - run: sh ci/offline_test.sh
+
+  reproducible:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Every released target is built twice and compared.
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+          - os: ubuntu-24.04
+            target: aarch64-unknown-linux-musl
+          - os: macos-14
+            target: aarch64-apple-darwin
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: a
+      - uses: actions/checkout@v4
+        with:
+          path: b
+      - run: cd a && rustup show active-toolchain || rustup toolchain install
+      - run: cd a && sh release/build.sh ${{ matrix.target }}
+      - run: cd b && sh release/build.sh ${{ matrix.target }}
+      - run: diff a/dist/SHA256SUMS b/dist/SHA256SUMS && cat a/dist/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tata-recover-${{ matrix.target }}
+          path: a/dist/tata-recover-*
+
+  independent:
+    # independent/run is a Node.js script (tested with Node.js 24 only); Linux and macOS, not Windows.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --version
+      - run: rustup show active-toolchain || rustup toolchain install
+      - run: cargo build --release --locked -p eggy_recover
+      - run: sh ci/independent.sh

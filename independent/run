@@ -1,0 +1,1042 @@
+#!/usr/bin/env node
+// Independent reader for Tata `eggy-seed` v1 backup files (recovery-code lock only).
+//
+// Usage: run <backup-file> <code-file>
+// Prints exactly what `tata-recover --json --rc-file <code-file> <backup-file>` prints
+// (see ci/INDEPENDENT.md) and exits with the same code: 0 opened, 2 could not open,
+// 3 could not read a file.
+//
+// Usage: run <backup-file> -        (or: run <backup-file>)
+// Reads the recovery code from standard input instead, line after line until it has
+// 28 characters (see readCodeStdin). This way of input is not compared in CI.
+//
+// Written separately from the tool and the app (no code shared or read), from the
+// wallet specification and FORMAT.md. Only Node.js built-in modules are used;
+// secp256k1 and Keccak-256 are implemented here with BigInt. Needs Node.js >= 18.
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+// ---------------------------------------------------------------------------
+// Errors
+
+class Fail extends Error {
+  constructor(code, exit) {
+    super(code);
+    this.code = code;
+    this.exit = exit === undefined ? 2 : exit;
+  }
+}
+const fail = (code) => { throw new Fail(code); };
+
+// ---------------------------------------------------------------------------
+// Strict JSON reader (RFC 8259 grammar). Keeps the first value of a duplicated
+// key and records that a duplicate was seen; records whether any string used a
+// backslash escape.
+
+class JsonSyntax extends Error {}
+
+function parseJson(text, maxDepth) {
+  const st = { dup: false, esc: false };
+  let i = 0;
+  const n = text.length;
+  const bad = () => { throw new JsonSyntax(); };
+  const ws = () => {
+    while (i < n) {
+      const c = text.charCodeAt(i);
+      if (c === 0x20 || c === 0x09 || c === 0x0a || c === 0x0d) i++;
+      else break;
+    }
+  };
+  const hex4 = () => {
+    if (i + 4 > n) bad();
+    const h = text.slice(i, i + 4);
+    if (!/^[0-9a-fA-F]{4}$/.test(h)) bad();
+    i += 4;
+    return parseInt(h, 16);
+  };
+  const str = () => {
+    // text[i] === '"'
+    i++;
+    let out = '';
+    let esc = false;
+    for (;;) {
+      if (i >= n) bad();
+      const c = text.charCodeAt(i);
+      if (c === 0x22) { i++; break; }
+      if (c < 0x20) bad();
+      if (c !== 0x5c) { out += text[i]; i++; continue; }
+      esc = true;
+      i++;
+      if (i >= n) bad();
+      const e = text[i];
+      i++;
+      switch (e) {
+        case '"': out += '"'; break;
+        case '\\': out += '\\'; break;
+        case '/': out += '/'; break;
+        case 'b': out += '\b'; break;
+        case 'f': out += '\f'; break;
+        case 'n': out += '\n'; break;
+        case 'r': out += '\r'; break;
+        case 't': out += '\t'; break;
+        case 'u': {
+          const u = hex4();
+          if (u >= 0xd800 && u <= 0xdbff) {
+            if (text[i] !== '\\' || text[i + 1] !== 'u') bad();
+            i += 2;
+            const l = hex4();
+            if (l < 0xdc00 || l > 0xdfff) bad();
+            out += String.fromCharCode(u, l);
+          } else if (u >= 0xdc00 && u <= 0xdfff) {
+            bad();
+          } else {
+            out += String.fromCharCode(u);
+          }
+          break;
+        }
+        default: bad();
+      }
+    }
+    if (esc) st.esc = true;
+    return { t: 's', v: out, esc };
+  };
+  const numRe = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
+  const value = (depth) => {
+    ws();
+    if (i >= n) bad();
+    const c = text[i];
+    if (c === '{') {
+      if (depth + 1 > maxDepth) bad();
+      i++;
+      const keys = [];
+      const map = new Map();
+      ws();
+      if (text[i] === '}') { i++; return { t: 'o', keys, map }; }
+      for (;;) {
+        ws();
+        if (text[i] !== '"') bad();
+        const k = str();
+        ws();
+        if (text[i] !== ':') bad();
+        i++;
+        const v = value(depth + 1);
+        if (map.has(k.v)) st.dup = true;
+        else { map.set(k.v, v); keys.push(k.v); }
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === '}') { i++; return { t: 'o', keys, map }; }
+        bad();
+      }
+    }
+    if (c === '[') {
+      if (depth + 1 > maxDepth) bad();
+      i++;
+      const arr = [];
+      ws();
+      if (text[i] === ']') { i++; return { t: 'a', v: arr }; }
+      for (;;) {
+        arr.push(value(depth + 1));
+        ws();
+        if (text[i] === ',') { i++; continue; }
+        if (text[i] === ']') { i++; return { t: 'a', v: arr }; }
+        bad();
+      }
+    }
+    if (c === '"') return str();
+    if (text.startsWith('true', i)) { i += 4; return { t: 'b', v: true }; }
+    if (text.startsWith('false', i)) { i += 5; return { t: 'b', v: false }; }
+    if (text.startsWith('null', i)) { i += 4; return { t: 'z' }; }
+    numRe.lastIndex = i;
+    const m = numRe.exec(text);
+    if (!m) bad();
+    i += m[0].length;
+    return { t: 'n', raw: m[0] };
+  };
+  const root = value(0);
+  ws();
+  if (i !== n) bad();
+  return { root, st };
+}
+
+function utf8(buf) {
+  // fatal: invalid UTF-8 is an error; ignoreBOM: a BOM stays a character (and is not JSON).
+  return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
+}
+
+const isObj = (x) => x !== undefined && x.t === 'o';
+const isStr = (x) => x !== undefined && x.t === 's';
+const isNull = (x) => x !== undefined && x.t === 'z';
+const noneOrNull = (x) => x === undefined || isNull(x);
+const strIs = (x, s) => isStr(x) && x.v === s;
+const onlyKeys = (o, allowed) => o.keys.every((k) => allowed.includes(k));
+const hasKeys = (o, need) => need.every((k) => o.map.has(k));
+
+// "0" or digits without a leading zero, below `limit`.
+function decStr(x, limit) {
+  if (!isStr(x) || !/^(0|[1-9][0-9]*)$/.test(x.v)) return false;
+  return BigInt(x.v) < limit;
+}
+const LIM63 = 1n << 63n;
+const LIM32 = 1n << 32n;
+const LIM64 = 1n << 64n;
+
+// 0x + lowercase hex of exactly `len` bytes.
+const hexLower = (x, len) => isStr(x) && x.v.length === 2 + 2 * len && /^0x[0-9a-f]*$/.test(x.v);
+// 0x + hex in either case, whole bytes, at least `min` bytes (`min` may be 0).
+const hexAny = (x, min) => isStr(x) && /^0x(?:[0-9a-fA-F]{2})*$/.test(x.v) && (x.v.length - 2) / 2 >= min;
+const unhex = (s) => Buffer.from(s.slice(2), 'hex');
+
+// ---------------------------------------------------------------------------
+// Hashes and key derivation helpers
+
+const sha256 = (...parts) => crypto.createHash('sha256').update(Buffer.concat(parts)).digest();
+const hmac = (alg, key, data) => crypto.createHmac(alg, key).update(data).digest();
+const B = (s) => Buffer.from(s, 'utf8');
+
+function hkdfExtract(salt, ikm) {
+  return hmac('sha256', salt.length ? salt : Buffer.alloc(32), ikm);
+}
+function hkdfExpand(prk, info, len) {
+  const out = [];
+  let t = Buffer.alloc(0);
+  let total = 0;
+  for (let c = 1; total < len; c++) {
+    t = hmac('sha256', prk, Buffer.concat([t, info, Buffer.from([c])]));
+    out.push(t);
+    total += t.length;
+  }
+  return Buffer.concat(out).subarray(0, len);
+}
+const i2osp = (v, len) => {
+  const b = Buffer.alloc(len);
+  for (let k = len - 1; k >= 0; k--) { b[k] = v & 0xff; v = Math.floor(v / 256); }
+  return b;
+};
+
+// JCS (RFC 8785) for the small header objects used in the context values:
+// string values only (they are ASCII hex, names and digits), keys sorted.
+function jcs(obj) {
+  const keys = Object.keys(obj).sort((a, b) => Buffer.compare(B(a), B(b)));
+  return '{' + keys.map((k) => {
+    const v = obj[k];
+    return JSON.stringify(k) + ':' + (typeof v === 'string' ? JSON.stringify(v) : jcs(v));
+  }).join(',') + '}';
+}
+
+// ---------------------------------------------------------------------------
+// RFC 9180 HPKE, base mode, DHKEM(P-256, HKDF-SHA256) / HKDF-SHA256 / AES-256-GCM
+
+const P256_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+const KEM_ID = 0x0010;
+const KEM_SUITE = Buffer.concat([B('KEM'), i2osp(KEM_ID, 2)]);
+const HPKE_SUITE = Buffer.concat([B('HPKE'), i2osp(KEM_ID, 2), i2osp(0x0001, 2), i2osp(0x0002, 2)]);
+
+const labeledExtract = (suite, salt, label, ikm) =>
+  hkdfExtract(salt, Buffer.concat([B('HPKE-v1'), suite, B(label), ikm]));
+const labeledExpand = (suite, prk, label, info, len) =>
+  hkdfExpand(prk, Buffer.concat([i2osp(len, 2), B('HPKE-v1'), suite, B(label), info]), len);
+
+const bytesToBig = (b) => (b.length ? BigInt('0x' + b.toString('hex')) : 0n);
+const bigTo32 = (x) => Buffer.from(x.toString(16).padStart(64, '0'), 'hex');
+
+// RFC 9180 7.1.3 DeriveKeyPair for P-256: returns { sk (32 bytes), pk (65 bytes) }.
+function p256DeriveKeyPair(ikm) {
+  const dkpPrk = labeledExtract(KEM_SUITE, Buffer.alloc(0), 'dkp_prk', ikm);
+  for (let counter = 0; counter <= 255; counter++) {
+    const bytes = labeledExpand(KEM_SUITE, dkpPrk, 'candidate', Buffer.from([counter]), 32);
+    bytes[0] &= 0xff;
+    const sk = bytesToBig(bytes);
+    if (sk !== 0n && sk < P256_N) {
+      const ecdh = crypto.createECDH('prime256v1');
+      ecdh.setPrivateKey(bigTo32(sk));
+      return { sk: bigTo32(sk), pk: ecdh.getPublicKey(null, 'uncompressed') };
+    }
+  }
+  throw new Error('DeriveKeyPairError');
+}
+
+function aesGcmOpen(key, nonce, aad, ctAndTag) {
+  if (ctAndTag.length < 16) throw new Error('short');
+  const d = crypto.createDecipheriv('aes-256-gcm', key, nonce);
+  d.setAAD(aad);
+  d.setAuthTag(ctAndTag.subarray(ctAndTag.length - 16));
+  return Buffer.concat([d.update(ctAndTag.subarray(0, ctAndTag.length - 16)), d.final()]);
+}
+
+// Single-shot HPKE Open (sequence number 0).
+function hpkeOpen(skR, pkR, enc, info, aad, ct) {
+  // DeserializePublicKey: 65-byte uncompressed point only (no compressed or hybrid forms).
+  if (enc.length !== 65 || enc[0] !== 0x04) throw new Error('enc not an uncompressed point');
+  const ecdh = crypto.createECDH('prime256v1');
+  ecdh.setPrivateKey(skR);
+  const dh = ecdh.computeSecret(enc); // throws on an invalid point
+  const kemContext = Buffer.concat([enc, pkR]);
+  const eaePrk = labeledExtract(KEM_SUITE, Buffer.alloc(0), 'eae_prk', dh);
+  const shared = labeledExpand(KEM_SUITE, eaePrk, 'shared_secret', kemContext, 32);
+  const pskIdHash = labeledExtract(HPKE_SUITE, Buffer.alloc(0), 'psk_id_hash', Buffer.alloc(0));
+  const infoHash = labeledExtract(HPKE_SUITE, Buffer.alloc(0), 'info_hash', info);
+  const ksc = Buffer.concat([Buffer.from([0x00]), pskIdHash, infoHash]);
+  const secret = labeledExtract(HPKE_SUITE, shared, 'secret', Buffer.alloc(0));
+  const key = labeledExpand(HPKE_SUITE, secret, 'key', ksc, 32);
+  const nonce = labeledExpand(HPKE_SUITE, secret, 'base_nonce', ksc, 12);
+  return aesGcmOpen(key, nonce, aad, ct);
+}
+
+// ---------------------------------------------------------------------------
+// Recovery code: 28 Crockford characters = 16 bytes entropy || 12-bit check.
+
+const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+// Only the first 1,024 bytes of a code file are read (a byte-order mark counts
+// among them); the rest of the file is never read.
+const CODE_LIMIT = 1024;
+
+// The code is read byte by byte, so it need not be UTF-8: spaces, '-', tabs and
+// line breaks are dropped, a-z count as A-Z, O as 0, I and L as 1. The first byte
+// that is none of these is "code-char" at once, however long the code is; the
+// values of the others are appended to `vals`.
+function codeValues(bytes, vals) {
+  for (const b of bytes) {
+    if (b === 0x20 || b === 0x2d || b === 0x09 || b === 0x0a || b === 0x0d) continue;
+    let ch = String.fromCharCode(b >= 0x61 && b <= 0x7a ? b - 0x20 : b);
+    if (ch === 'O') ch = '0';
+    else if (ch === 'I' || ch === 'L') ch = '1';
+    const v = b < 0x80 ? CROCKFORD.indexOf(ch) : -1;
+    if (v < 0) fail('code-char');
+    vals.push(v);
+  }
+  return vals;
+}
+
+// After the characters: fewer than 28 is "code-short"; more than 28, or a wrong
+// check, is "code-typo".
+function decodeCode(buf) {
+  return codeEntropy(codeValues(buf, []));
+}
+function codeEntropy(vals) {
+  if (vals.length < 28) fail('code-short');
+  if (vals.length > 28) fail('code-typo');
+  let x = 0n;
+  for (const v of vals) x = (x << 5n) | BigInt(v);
+  const check = Number(x & 0xfffn);
+  const entropy = Buffer.from((x >> 12n).toString(16).padStart(32, '0'), 'hex');
+  const h = sha256(B('EGGY-RC-CHK-V1'), entropy);
+  if (((h[0] << 4) | (h[1] >> 4)) !== check) fail('code-typo');
+  return entropy;
+}
+
+function recoveryKeys(entropy) {
+  const prk = hkdfExtract(B('EGGY-RC-V1'), entropy);
+  const lock = p256DeriveKeyPair(hkdfExpand(prk, B('EGGY-RC-DEC-V1'), 32));
+  const sign = p256DeriveKeyPair(hkdfExpand(prk, B('EGGY-RC-SIGN-V1'), 32));
+  return { lock, sign, fingerprint: sha256(lock.pk) };
+}
+
+// ---------------------------------------------------------------------------
+// secp256k1 (BigInt, Jacobian coordinates)
+
+const SP = 2n ** 256n - 2n ** 32n - 977n;
+const SN = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+const SG = [
+  0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,
+  0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n,
+  1n,
+];
+const md = (a) => { const r = a % SP; return r < 0n ? r + SP : r; };
+function inv(a) {
+  let [r0, r1] = [md(a), SP];
+  let [s0, s1] = [1n, 0n];
+  while (r1 !== 0n) {
+    const q = r0 / r1;
+    [r0, r1] = [r1, r0 - q * r1];
+    [s0, s1] = [s1, s0 - q * s1];
+  }
+  return md(s0);
+}
+function jDouble(p) {
+  const [X, Y, Z] = p;
+  if (Z === 0n || Y === 0n) return [0n, 1n, 0n];
+  const YY = md(Y * Y);
+  const S = md(4n * X * YY);
+  const M = md(3n * X * X);
+  const X3 = md(M * M - 2n * S);
+  const Y3 = md(M * (S - X3) - 8n * YY * YY);
+  const Z3 = md(2n * Y * Z);
+  return [X3, Y3, Z3];
+}
+function jAdd(p, q) {
+  if (p[2] === 0n) return q;
+  if (q[2] === 0n) return p;
+  const [X1, Y1, Z1] = p;
+  const [X2, Y2, Z2] = q;
+  const Z1Z1 = md(Z1 * Z1);
+  const Z2Z2 = md(Z2 * Z2);
+  const U1 = md(X1 * Z2Z2);
+  const U2 = md(X2 * Z1Z1);
+  const S1 = md(Y1 * Z2 * Z2Z2);
+  const S2 = md(Y2 * Z1 * Z1Z1);
+  if (U1 === U2) return S1 === S2 ? jDouble(p) : [0n, 1n, 0n];
+  const H = md(U2 - U1);
+  const R = md(S2 - S1);
+  const HH = md(H * H);
+  const HHH = md(H * HH);
+  const V = md(U1 * HH);
+  const X3 = md(R * R - HHH - 2n * V);
+  const Y3 = md(R * (V - X3) - S1 * HHH);
+  const Z3 = md(Z1 * Z2 * H);
+  return [X3, Y3, Z3];
+}
+function mulG(k) {
+  let r = [0n, 1n, 0n];
+  for (let bit = 255n; bit >= 0n; bit--) {
+    r = jDouble(r);
+    if ((k >> bit) & 1n) r = jAdd(r, SG);
+  }
+  const zi = inv(r[2]);
+  const zi2 = md(zi * zi);
+  return [md(r[0] * zi2), md(r[1] * zi2 * zi)];
+}
+const compressed = ([x, y]) => Buffer.concat([Buffer.from([(y & 1n) ? 3 : 2]), bigTo32(x)]);
+const uncompressedXY = ([x, y]) => Buffer.concat([bigTo32(x), bigTo32(y)]);
+
+// ---------------------------------------------------------------------------
+// Keccak-256 (original Keccak padding, as used by Ethereum)
+
+const M64 = (1n << 64n) - 1n;
+const KRC = (() => {
+  // Round constants from the LFSR in the Keccak reference.
+  const rc = [];
+  let r = 1;
+  const step = () => { const out = r & 1; r = (r & 0x80) ? ((r << 1) ^ 0x71) & 0xff : (r << 1) & 0xff; return out; };
+  for (let round = 0; round < 24; round++) {
+    let c = 0n;
+    for (let j = 0; j < 7; j++) if (step()) c |= 1n << BigInt((1 << j) - 1);
+    rc.push(c);
+  }
+  return rc;
+})();
+const KROT = [
+  [0, 36, 3, 41, 18],
+  [1, 44, 10, 45, 2],
+  [62, 6, 43, 15, 61],
+  [28, 55, 25, 21, 56],
+  [27, 20, 39, 8, 14],
+];
+const rotl = (v, s) => (s === 0 ? v : ((v << BigInt(s)) | (v >> BigInt(64 - s))) & M64);
+function keccakF(s) {
+  const C = new Array(5);
+  const Bt = new Array(25);
+  for (let round = 0; round < 24; round++) {
+    for (let x = 0; x < 5; x++) C[x] = s[x] ^ s[x + 5] ^ s[x + 10] ^ s[x + 15] ^ s[x + 20];
+    for (let x = 0; x < 5; x++) {
+      const D = C[(x + 4) % 5] ^ rotl(C[(x + 1) % 5], 1);
+      for (let y = 0; y < 5; y++) s[x + 5 * y] ^= D;
+    }
+    for (let x = 0; x < 5; x++) {
+      for (let y = 0; y < 5; y++) Bt[y + 5 * ((2 * x + 3 * y) % 5)] = rotl(s[x + 5 * y], KROT[x][y]);
+    }
+    for (let x = 0; x < 5; x++) {
+      for (let y = 0; y < 5; y++) {
+        s[x + 5 * y] = Bt[x + 5 * y] ^ ((~Bt[(x + 1) % 5 + 5 * y] & M64) & Bt[(x + 2) % 5 + 5 * y]);
+      }
+    }
+    s[0] ^= KRC[round];
+  }
+}
+function keccak256(msg) {
+  const rate = 136;
+  const padLen = rate - (msg.length % rate);
+  const p = Buffer.alloc(msg.length + padLen);
+  msg.copy(p);
+  p[msg.length] ^= 0x01;
+  p[p.length - 1] ^= 0x80;
+  const s = new Array(25).fill(0n);
+  for (let off = 0; off < p.length; off += rate) {
+    for (let k = 0; k < rate / 8; k++) s[k] ^= p.readBigUInt64LE(off + 8 * k);
+    keccakF(s);
+  }
+  const out = Buffer.alloc(32);
+  for (let k = 0; k < 4; k++) out.writeBigUInt64LE(s[k], 8 * k);
+  return out;
+}
+
+function eip55(addr20) {
+  const lower = addr20.toString('hex');
+  const h = keccak256(B(lower)).toString('hex');
+  let out = '0x';
+  for (let k = 0; k < 40; k++) {
+    const c = lower[k];
+    out += (c >= 'a' && parseInt(h[k], 16) >= 8) ? c.toUpperCase() : c;
+  }
+  return out;
+}
+const isEip55 = (s) => /^0x[0-9a-fA-F]{40}$/.test(s) && eip55(Buffer.from(s.slice(2), 'hex')) === s;
+
+// ---------------------------------------------------------------------------
+// Base58 (Bitcoin alphabet)
+
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function b58encode(buf) {
+  let x = bytesToBig(buf);
+  let out = '';
+  while (x > 0n) { out = B58[Number(x % 58n)] + out; x /= 58n; }
+  for (let k = 0; k < buf.length && buf[k] === 0; k++) out = '1' + out;
+  return out;
+}
+function b58decodeLen(s) {
+  // Returns the decoded byte length, or -1 if not base58.
+  let x = 0n;
+  let zeros = 0;
+  let leading = true;
+  for (const ch of s) {
+    const v = B58.indexOf(ch);
+    if (v < 0) return -1;
+    if (leading && v === 0) { zeros++; continue; }
+    leading = false;
+    x = x * 58n + BigInt(v);
+  }
+  const body = x === 0n ? 0 : Math.ceil(x.toString(16).length / 2);
+  return zeros + body;
+}
+
+// ---------------------------------------------------------------------------
+// BIP-39, BIP-32, SLIP-0010
+
+// The official BIP-39 English list; refuse to run with any other file.
+const WORDLIST_SHA256 = '2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda';
+const WORDS = (() => {
+  const raw = fs.readFileSync(path.join(__dirname, 'english.txt'));
+  if (crypto.createHash('sha256').update(raw).digest('hex') !== WORDLIST_SHA256) {
+    process.stderr.write('english.txt is not the BIP-39 English word list\n');
+    process.exit(70);
+  }
+  return raw.toString('utf8').split('\n').filter((w) => w.length);
+})();
+
+function mnemonicOf(entropy) {
+  const cs = sha256(entropy)[0] >> 4; // 128 bits of entropy -> 4 check bits
+  const x = (bytesToBig(entropy) << 4n) | BigInt(cs);
+  const words = [];
+  for (let k = 11; k >= 0; k--) words.push(WORDS[Number((x >> BigInt(11 * k)) & 0x7ffn)]);
+  return words.join(' ');
+}
+const seedOf = (mnemonic) => crypto.pbkdf2Sync(B(mnemonic.normalize('NFKD')), B('mnemonic'), 2048, 64, 'sha512');
+
+const HARD = 0x80000000;
+const ser32 = (i) => { const b = Buffer.alloc(4); b.writeUInt32BE(i >>> 0); return b; };
+
+function bip32Master(seed) {
+  const I = hmac('sha512', B('Bitcoin seed'), seed);
+  const k = bytesToBig(I.subarray(0, 32));
+  if (k === 0n || k >= SN) throw new Error('invalid master key');
+  return { k, c: I.subarray(32) };
+}
+function bip32Child(node, i) {
+  const data = i >= HARD
+    ? Buffer.concat([Buffer.from([0]), bigTo32(node.k), ser32(i)])
+    : Buffer.concat([compressed(mulG(node.k)), ser32(i)]);
+  const I = hmac('sha512', node.c, data);
+  const il = bytesToBig(I.subarray(0, 32));
+  const k = (il + node.k) % SN;
+  if (il >= SN || k === 0n) throw new Error('invalid child key');
+  return { k, c: I.subarray(32) };
+}
+function slip10Master(seed) {
+  const I = hmac('sha512', B('ed25519 seed'), seed);
+  return { k: I.subarray(0, 32), c: I.subarray(32) };
+}
+function slip10Child(node, i) {
+  const I = hmac('sha512', node.c, Buffer.concat([Buffer.from([0]), node.k, ser32(i)]));
+  return { k: I.subarray(0, 32), c: I.subarray(32) };
+}
+function ed25519Pub(seed32) {
+  const der = Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), seed32]);
+  const key = crypto.createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
+  const spki = crypto.createPublicKey(key).export({ format: 'der', type: 'spki' });
+  return spki.subarray(spki.length - 32);
+}
+
+const COIN = { main: { evm: 60, sol: 501 }, test: { evm: 1, sol: 1 } };
+const evmPath = (env, i) => `m/44'/${COIN[env].evm}'/0'/0/${i}`;
+const solPath = (env, i) => `m/44'/${COIN[env].sol}'/${i}'/0'`;
+const IDX = '(0|[1-9][0-9]?)';
+const evmPathRe = (env) => new RegExp(`^m/44'/${COIN[env].evm}'/0'/0/${IDX}$`);
+const solPathRe = (env) => new RegExp(`^m/44'/${COIN[env].sol}'/${IDX}'/0'$`);
+
+class Wallet {
+  constructor(entropy, env) {
+    this.env = env;
+    this.mnemonic = mnemonicOf(entropy);
+    this.seed = seedOf(this.mnemonic);
+    this.evmCache = new Map();
+    this.solCache = new Map();
+  }
+  evm(i) {
+    if (!this.evmCache.has(i)) {
+      if (!this.evmParent) {
+        let node = bip32Master(this.seed);
+        for (const c of [44 + HARD, COIN[this.env].evm + HARD, 0 + HARD, 0]) node = bip32Child(node, c);
+        this.evmParent = node;
+      }
+      const child = bip32Child(this.evmParent, i);
+      const pub = uncompressedXY(mulG(child.k));
+      this.evmCache.set(i, eip55(keccak256(pub).subarray(12)));
+    }
+    return this.evmCache.get(i);
+  }
+  sol(i) {
+    if (!this.solCache.has(i)) {
+      let node = slip10Master(this.seed);
+      for (const c of [44, COIN[this.env].sol, i, 0]) node = slip10Child(node, c + HARD);
+      this.solCache.set(i, b58encode(ed25519Pub(node.k)));
+    }
+    return this.solCache.get(i);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Backup file header (FORMAT.md section 1)
+
+const TOP_KEYS = ['format', 'v', 'env', 'backupId', 'seq', 'createdAt', 'updatedAt',
+  'kdf', 'oprf', 'rcLock', 'pw', 'rc', 'payload'];
+// The five lock fields may be left out; a missing one counts as null.
+const LOCK_KEYS = ['kdf', 'oprf', 'rcLock', 'pw', 'rc'];
+const NEED_KEYS = TOP_KEYS.filter((k) => !LOCK_KEYS.includes(k));
+const KDF_KEYS = ['alg', 'ver', 'mKiB', 't', 'p', 'salt'];
+
+function readHeader(buf) {
+  if (buf.length > 65536) fail('too-large');
+  let parsed;
+  try { parsed = parseJson(utf8(buf), 16); } catch (e) { fail('not-backup'); }
+  const { root, st } = parsed;
+  if (st.dup || !isObj(root)) fail('not-backup');
+  const g = (k) => root.map.get(k);
+  if (!strIs(g('format'), 'eggy-seed')) fail('not-backup');
+  if (!strIs(g('v'), '1')) fail('version');
+  if (!strIs(g('env'), 'main') && !strIs(g('env'), 'test')) fail('env');
+  if (!onlyKeys(root, TOP_KEYS)) fail('not-backup');
+
+  const kdf = g('kdf');
+  if (isObj(kdf)) {
+    const kg = (k) => kdf.map.get(k);
+    if (!strIs(kg('alg'), 'argon2id') || !strIs(kg('ver'), '19')) fail('unsupported-header');
+    if (!onlyKeys(kdf, KDF_KEYS)) fail('not-backup');
+    for (const k of ['mKiB', 't', 'p']) if (!decStr(kg(k), LIM32)) fail('not-backup');
+    if (!hexLower(kg('salt'), 16)) fail('not-backup');
+    const m = Number(kg('mKiB').v);
+    const t = Number(kg('t').v);
+    const p = Number(kg('p').v);
+    if (m < 65536 || t < 3 || p !== 4) fail('unsupported-header');
+    if (m > 262144 || t > 8) fail('unsupported-header');
+  }
+
+  // Shapes and lengths.
+  const shape = (ok) => { if (!ok) fail('not-backup'); };
+  shape(hasKeys(root, NEED_KEYS));
+  shape(hexLower(g('backupId'), 16));
+  for (const k of ['seq', 'createdAt', 'updatedAt']) shape(decStr(g(k), LIM63));
+  const objOrNull = (x, keys, check) => {
+    if (noneOrNull(x)) return;
+    shape(isObj(x) && onlyKeys(x, keys) && hasKeys(x, keys) && check((k) => x.map.get(k)));
+  };
+  objOrNull(kdf, KDF_KEYS, () => true); // contents checked above
+  objOrNull(g('oprf'), ['suite', 'mode', 'keyVersion', 'serverPub'],
+    (o) => isStr(o('suite')) && strIs(o('mode'), '1') && decStr(o('keyVersion'), LIM63) && hexAny(o('serverPub'), 0));
+  objOrNull(g('rcLock'), ['lockFingerprint', 'hpke'],
+    (o) => hexLower(o('lockFingerprint'), 32) && strIs(o('hpke'), '16-1-2'));
+  objOrNull(g('pw'), ['nonce', 'ct'], (o) => hexLower(o('nonce'), 12) && hexLower(o('ct'), 48));
+  objOrNull(g('rc'), ['enc', 'ct'], (o) => hexLower(o('enc'), 65) && hexLower(o('ct'), 48));
+  const pl = g('payload');
+  shape(isObj(pl) && onlyKeys(pl, ['nonce', 'ct']) && hasKeys(pl, ['nonce', 'ct'])
+    && hexLower(pl.map.get('nonce'), 12) && hexAny(pl.map.get('ct'), 16));
+
+  // Lock combination.
+  const has = (k) => !noneOrNull(g(k));
+  shape(has('pw') || has('rc'));
+  shape(has('kdf') === has('pw'));
+  shape(!has('oprf') || has('kdf'));
+  shape(has('rc') === has('rcLock'));
+
+  if (!has('rc')) fail('no-code-lock');
+
+  const s = (k) => g(k).v;
+  const rcLock = g('rcLock');
+  return {
+    format: s('format'), v: s('v'), env: s('env'), backupId: s('backupId'),
+    seq: s('seq'), updatedAt: s('updatedAt'),
+    hasPasswordLock: has('pw'),
+    rcLock: { lockFingerprint: rcLock.map.get('lockFingerprint').v, hpke: rcLock.map.get('hpke').v },
+    rcEnc: unhex(g('rc').map.get('enc').v),
+    rcCt: unhex(g('rc').map.get('ct').v),
+    plNonce: unhex(pl.map.get('nonce').v),
+    plCt: unhex(pl.map.get('ct').v),
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Content (FORMAT.md section 4)
+
+const CONTENT_KEYS = ['v', 'address', 'secret', 'keys', 'rcLockPub', 'rcSignPub', 'chainsOn',
+  'exports', 'origin', 'createdAt', 'gen'];
+const CHAINS = {
+  main: { evm: ['1', '56', '196', '999', '4663', '9988'], sol: ['solana:mainnet'] },
+  test: { evm: ['9989'], sol: ['solana:devnet'] },
+  both: { evm: ['11155111', '97', '1952', '998', '46630'] },
+};
+
+// A JSON integer token that is a non-negative 32-bit integer.
+const u32Num = (x) => x !== undefined && x.t === 'n' && /^(0|[1-9][0-9]*)$/.test(x.raw) && BigInt(x.raw) < LIM32;
+
+function decodeContent(pt, fileEnv) {
+  const damaged = () => fail('damaged');
+  let parsed;
+  try { parsed = parseJson(utf8(pt), 128); } catch (e) { damaged(); }
+  const { root, st } = parsed;
+  // 1. version
+  if (!isObj(root)) damaged();
+  const g = (k) => root.map.get(k);
+  const ver = g('v');
+  if (!isStr(ver) || ver.esc) damaged();
+  if (ver.v !== '1' && ver.v !== '2') fail('content-version');
+  const v2 = ver.v === '2';
+
+  // 2. shape
+  if (st.dup || st.esc) damaged();
+  if (!onlyKeys(root, CONTENT_KEYS) || !hasKeys(root, ['v', 'address', 'secret', 'keys'])) damaged();
+  if (!isStr(g('address'))) damaged();
+  const secret = g('secret');
+  if (!isObj(secret) || !onlyKeys(secret, ['kind', 'entropy']) || !hasKeys(secret, ['kind', 'entropy'])) damaged();
+  if (!isStr(secret.map.get('kind')) || !isStr(secret.map.get('entropy'))) damaged();
+  const keysV = g('keys');
+  if (!keysV || keysV.t !== 'a' || keysV.v.length < 1 || keysV.v.length > 200) damaged();
+  const keys = keysV.v.map((e) => {
+    if (!isObj(e) || !onlyKeys(e, ['curve', 'path', 'address']) || !hasKeys(e, ['curve', 'path', 'address'])) damaged();
+    const [curve, p, address] = ['curve', 'path', 'address'].map((k) => e.map.get(k));
+    if (!isStr(curve) || !isStr(p) || !isStr(address)) damaged();
+    return { curve: curve.v, path: p.v, address: address.v };
+  });
+  if (!v2 && keys.length !== 1) damaged();
+  for (const k of ['rcLockPub', 'rcSignPub']) {
+    const x = g(k);
+    if (x !== undefined && !isNull(x) && !isStr(x)) damaged();
+  }
+  const chainsOn = g('chainsOn');
+  const chains = [];
+  if (chainsOn !== undefined && !isNull(chainsOn)) {
+    if (!isObj(chainsOn) || !v2) damaged();
+    for (const name of chainsOn.keys) {
+      const c = chainsOn.map.get(name);
+      if (!isObj(c) || !onlyKeys(c, ['on', 'sync']) || !hasKeys(c, ['on'])) damaged();
+      if (c.map.get('on').t !== 'b') damaged();
+      const sync = c.map.get('sync');
+      if (sync !== undefined && (sync.t !== 'a' || !sync.v.every(u32Num))) damaged();
+      chains.push({ name, sync: sync === undefined ? undefined : sync.v.map((x) => BigInt(x.raw)) });
+    }
+  }
+  const exportsV = g('exports');
+  const exps = [];
+  if (exportsV !== undefined) {
+    if (exportsV.t !== 'a' || exportsV.v.length > 1000) damaged();
+    for (const e of exportsV.v) {
+      if (!isObj(e) || !onlyKeys(e, ['at', 'kind', 'path', 'address']) || !hasKeys(e, ['at', 'kind'])) damaged();
+      for (const k of e.keys) if (!isStr(e.map.get(k))) damaged();
+      exps.push({
+        at: e.map.get('at'), kind: e.map.get('kind').v,
+        path: e.map.has('path') ? e.map.get('path').v : undefined,
+        address: e.map.has('address') ? e.map.get('address').v : undefined,
+      });
+    }
+  }
+  // origin, createdAt and gen written as null count as left out (exports may not be null).
+  for (const k of ['origin', 'createdAt', 'gen']) if (!noneOrNull(g(k)) && !isStr(g(k))) damaged();
+
+  // 3. secret kind, keys[0]
+  if (secret.map.get('kind').v !== 'bip39') damaged();
+  if (keys[0].curve !== 'secp256k1' || keys[0].address !== g('address').v) damaged();
+
+  // 4. environment from keys[0].path
+  let env;
+  if (keys[0].path === evmPath('main', 0)) env = 'main';
+  else if (keys[0].path === evmPath('test', 0)) env = 'test';
+  else fail('content-mismatch');
+
+  // 5. gen, entropy
+  const gen = isStr(g('gen')) ? g('gen') : undefined;
+  if (gen !== undefined && !/^eggy-keys-core\/[1-9][0-9]{0,3}$/.test(gen.v)) damaged();
+  const ent = secret.map.get('entropy').v;
+  if (!/^0x[0-9a-f]{32}$/.test(ent)) damaged();
+  const wallet = new Wallet(unhex(ent), env);
+
+  // 6. address of EVM index 0
+  if (wallet.evm(0) !== g('address').v) fail('content-mismatch');
+
+  // 7. curves of keys[1..]
+  for (const k of keys.slice(1)) if (k.curve !== 'secp256k1' && k.curve !== 'ed25519') damaged();
+
+  // 8. chainsOn
+  const knownEvm = CHAINS[env].evm.concat(CHAINS.both.evm);
+  const knownSol = CHAINS[env].sol;
+  for (const c of chains) {
+    if (knownEvm.includes(c.name)) {
+      if (c.sync === undefined) damaged();
+      let prev = 0n;
+      for (const s of c.sync) {
+        if (s <= prev || s > 99n) damaged(); // strictly increasing, no 0, at most 99
+        prev = s;
+      }
+    } else if (knownSol.includes(c.name)) {
+      if (c.sync !== undefined) damaged();
+    }
+  }
+
+  // 9. exports
+  for (const e of exps) {
+    if (!decStr(e.at, LIM64)) damaged();
+    if ((e.path === undefined) !== (e.address === undefined)) damaged();
+    if (e.path !== undefined && !v2) damaged();
+    if (e.kind === 'mnemonic') {
+      if (e.path !== undefined) damaged();
+    } else if (e.kind !== 'privkey') damaged();
+    if (e.path !== undefined) {
+      if (evmPathRe(env).test(e.path)) {
+        if (!isEip55(e.address)) damaged();
+      } else if (solPathRe(env).test(e.path)) {
+        if (b58decodeLen(e.address) !== 32) damaged();
+      } else damaged();
+    }
+  }
+
+  // 10. rcLockPub, rcSignPub
+  for (const k of ['rcLockPub', 'rcSignPub']) {
+    const x = g(k);
+    if (isStr(x) && !/^0x[0-9a-f]{130}$/.test(x.v)) damaged();
+  }
+
+  // 11. environment of the content = environment of the file
+  if (env !== fileEnv) fail('content-mismatch');
+
+  let createdAt = '0';
+  const ca = g('createdAt');
+  if (isStr(ca) && /^\+?[0-9]+$/.test(ca.v) && BigInt(ca.v.replace(/^\+/, '')) < LIM64) {
+    createdAt = BigInt(ca.v.replace(/^\+/, '')).toString();
+  }
+  const sign = g('rcSignPub');
+  const lock = g('rcLockPub');
+  return {
+    v: ver.v,
+    env,
+    wallet,
+    keys,
+    gen: gen === undefined ? null : gen.v,
+    origin: isStr(g('origin')) ? g('origin').v : 'generated',
+    createdAt,
+    rcSignPub: isStr(sign) ? sign.v : null,
+    rcLockPub: isStr(lock) ? lock.v : null,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Open
+
+function listKeys(content) {
+  const { wallet, env } = content;
+  const matched = new Set();
+  return content.keys.map((k) => {
+    let m = null;
+    let derive = null;
+    if (k.curve === 'secp256k1') { m = evmPathRe(env).exec(k.path); derive = (i) => wallet.evm(i); }
+    else if (k.curve === 'ed25519') { m = solPathRe(env).exec(k.path); derive = (i) => wallet.sol(i); }
+    if (!m) return { address: k.address, curve: k.curve, index: null, path: k.path, status: 'unknown' };
+    const index = Number(m[1]);
+    let status = derive(index) === k.address ? 'match' : 'mismatch';
+    if (status === 'match') {
+      const id = k.curve + '/' + index;
+      if (matched.has(id)) status = 'duplicate';
+      else matched.add(id);
+    }
+    return { address: k.address, curve: k.curve, index, path: k.path, status };
+  });
+}
+
+function open(fileBuf, readCode) {
+  const h = readHeader(fileBuf);
+  const entropy = readCode();
+  const rk = recoveryKeys(entropy);
+  if ('0x' + rk.fingerprint.toString('hex') !== h.rcLock.lockFingerprint) fail('wrong-code');
+
+  const ctxRc = sha256(B('EGGY-SEED-RC-V1'),
+    B(jcs({ format: h.format, v: h.v, env: h.env, backupId: h.backupId, rcLock: h.rcLock })));
+  const ctxPl = sha256(B('EGGY-SEED-PL-V1'),
+    B(jcs({ format: h.format, v: h.v, env: h.env, backupId: h.backupId })));
+  let dk;
+  try { dk = hpkeOpen(rk.lock.sk, rk.lock.pk, h.rcEnc, B('EGGY-SEED-RC-V1'), ctxRc, h.rcCt); } catch (e) { fail('damaged'); }
+  if (dk.length !== 32) fail('damaged');
+  let pt;
+  try { pt = aesGcmOpen(dk, h.plNonce, ctxPl, h.plCt); } catch (e) { fail('damaged'); }
+
+  const content = decodeContent(pt, h.env);
+  const w = content.wallet;
+  const listed = listKeys(content);
+  const warnings = [];
+  if (h.env === 'test') warnings.push('test-env');
+  if (content.gen === null) warnings.push('no-gen');
+  if (content.rcSignPub !== '0x' + rk.sign.pk.toString('hex')) warnings.push('rc-sign-mismatch');
+  // The lock key in the content must be the one this code derives (null or left out
+  // does not match): otherwise the content may be an older one under this header.
+  // A warning only; the seed is still given.
+  if (content.rcLockPub !== '0x' + rk.lock.pk.toString('hex')) warnings.push('rc-lock-mismatch');
+  if (listed.some((e) => e.status !== 'match')) warnings.push('list-mismatch');
+
+  return {
+    backupId: h.backupId,
+    content: { createdAt: content.createdAt, gen: content.gen, origin: content.origin, v: content.v },
+    derived: [
+      { address: w.evm(0), chain: 'evm', index: 0, path: evmPath(content.env, 0) },
+      { address: w.sol(0), chain: 'solana', index: 0, path: solPath(content.env, 0) },
+    ],
+    env: h.env,
+    fileSha256: '0x' + sha256(fileBuf).toString('hex'),
+    format: h.format,
+    hasPasswordLock: h.hasPasswordLock,
+    listed,
+    mnemonic: w.mnemonic,
+    outputVersion: '1',
+    seq: h.seq,
+    updatedAt: h.updatedAt,
+    v: h.v,
+    warnings,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Output: one line of JSON, keys sorted by bytes, serde_json string escaping.
+
+function jsonString(s) {
+  let out = '"';
+  for (const ch of s) {
+    const c = ch.codePointAt(0);
+    if (ch === '"') out += '\\"';
+    else if (ch === '\\') out += '\\\\';
+    else if (c === 0x08) out += '\\b';
+    else if (c === 0x0c) out += '\\f';
+    else if (c === 0x0a) out += '\\n';
+    else if (c === 0x0d) out += '\\r';
+    else if (c === 0x09) out += '\\t';
+    else if (c < 0x20) out += '\\u' + c.toString(16).padStart(4, '0');
+    else out += ch;
+  }
+  return out + '"';
+}
+function toJson(v) {
+  if (v === null) return 'null';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'number') return String(v);
+  if (typeof v === 'string') return jsonString(v);
+  if (Array.isArray(v)) return '[' + v.map(toJson).join(',') + ']';
+  const keys = Object.keys(v).sort((a, b) => Buffer.compare(B(a), B(b)));
+  return '{' + keys.map((k) => jsonString(k) + ':' + toJson(v[k])).join(',') + '}';
+}
+
+function emit(obj, code) {
+  const buf = B(toJson(obj) + '\n');
+  let off = 0;
+  while (off < buf.length) {
+    try {
+      off += fs.writeSync(1, buf, off);
+    } catch (e) {
+      if (e && e.code === 'EAGAIN') { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); continue; }
+      process.exit(3); // could not write the output
+    }
+  }
+  process.exit(code);
+}
+
+// ---------------------------------------------------------------------------
+// Reading the recovery code
+
+// A code file: its first CODE_LIMIT bytes, whatever they are. A file that opens and
+// reads is never "io", however long it is and whatever bytes it holds.
+function readCodeFile(codePath) {
+  const buf = Buffer.alloc(CODE_LIMIT);
+  let got = 0;
+  let fd;
+  try {
+    fd = fs.openSync(codePath, 'r');
+    while (got < CODE_LIMIT) {
+      const n = fs.readSync(fd, buf, got, CODE_LIMIT - got, null);
+      if (n === 0) break;
+      got += n;
+    }
+  } catch (e) {
+    throw new Fail('io', 3);
+  } finally {
+    if (fd !== undefined) { try { fs.closeSync(fd); } catch (e) { /* read already */ } }
+  }
+  return decodeCode(buf.subarray(0, got));
+}
+
+// Standard input: one line (up to LF) at a time. A line with a character that is
+// not in the code is "code-char" at once; when the lines so far hold fewer than 28
+// characters, say how many are missing and read the next line; at the end of the
+// input (or after CODE_LIMIT bytes in all) still fewer than 28 is "code-short".
+function readCodeStdin() {
+  const one = Buffer.alloc(1);
+  const readByte = () => {
+    for (;;) {
+      try {
+        return fs.readSync(0, one, 0, 1, null) === 0 ? -1 : one[0];
+      } catch (e) {
+        if (e && e.code === 'EAGAIN') { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5); continue; }
+        if (e && e.code === 'EOF') return -1;
+        throw new Fail('io', 3);
+      }
+    }
+  };
+  if (require('tty').isatty(0)) process.stderr.write('recovery code: ');
+  const vals = [];
+  let used = 0;
+  for (;;) {
+    const line = [];
+    let end = false;
+    for (;;) {
+      if (used >= CODE_LIMIT) { end = true; break; }
+      const b = readByte();
+      if (b < 0) { end = true; break; }
+      used++;
+      if (b === 0x0a) break;
+      line.push(b);
+    }
+    codeValues(line, vals);
+    if (vals.length >= 28 || end) return codeEntropy(vals);
+    const left = 28 - vals.length;
+    process.stderr.write(`${left} more character${left === 1 ? '' : 's'} to go, keep typing; `
+      + 'if you typed one wrong, press Ctrl+C and start over\n');
+  }
+}
+
+function main(argv) {
+  if (argv.length !== 1 && argv.length !== 2) {
+    process.stderr.write('usage: run <backup-file> <code-file>\n'
+      + '       run <backup-file> [-]    (recovery code from standard input)\n');
+    process.exit(1);
+  }
+  const [filePath, codePath] = argv;
+  try {
+    let fileBuf;
+    try { fileBuf = fs.readFileSync(filePath); } catch (e) { throw new Fail('io', 3); }
+    const fromStdin = codePath === undefined || codePath === '-';
+    const readCode = () => (fromStdin ? readCodeStdin() : readCodeFile(codePath));
+    emit(open(fileBuf, readCode), 0);
+  } catch (e) {
+    if (e instanceof Fail) emit({ error: e.code, outputVersion: '1' }, e.exit);
+    process.stderr.write('internal error: ' + (e && e.stack ? e.stack : e) + '\n');
+    process.exit(70);
+  }
+}
+
+if (require.main === module) main(process.argv.slice(2));
+
+module.exports = { keccak256, eip55, mnemonicOf, Wallet, recoveryKeys, decodeCode, toJson, parseJson, b58encode };

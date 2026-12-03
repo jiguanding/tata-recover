@@ -1,0 +1,891 @@
+{
+  "cases": [
+    {
+      "about": "v1（正式环境、带 gen）：两个解码器都照读，再写一遍逐字节一样（仍是 v1）",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "decode": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {},
+        "code": 0,
+        "exports": [],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+        "reencodedV": "1",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {},
+        "code": 0,
+        "exports": [],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+        "reencodedV": "1",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "env": "main",
+      "name": "v1-read-main",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x2a27a963807a7bb9c2016d041fa759b483cbfc311ea6c20e92df19bcbea092f0615d59bc87a66f46710cce8d0579638fda5a31c8211197a6ecc1176c7ed15b24acd689d5b915ac8c9e775a7c866c2595816db7273ff80327e39200ff9bef087951022d4917842dbaf23c2ea9c77e0018c57399676984abd640fdd02b4bc410dbef34a8d8c2a64e22caaa1e7afa65ce7f5c8c145edf5da0ac64eb825c48617d7fe0ac12002ac1d0182acd7d1af16d8ec4bc09411e9a90de8acd009099f17b6b0201fd17ee0750376b4225d1f920b3755334521cdbfe2126d03aa6671129eac256d06000f45eb65866308fccde229f07e7b1a55969c1d444e8e937c10c28532ce817570bad403b7ab8f7c082c0556d8095c60e30d2230389b6e3616c76003ac253793e3b148990c0450acc09885fc3bdef8fd566b28ba3fa1b54279fabedea0729010568413117140a4589eea0b571aeb1102158068d054a09dafe1facd9b7e8fd193cf5d2918e8ca837ac0e6e7c510078d695cde97782fae02827f2592929f6",
+          "nonce": "0x000000000000000000000001"
+        }
+      }
+    },
+    {
+      "about": "v1（测试环境、没有 gen，Dart 时代那种）：照读，写回去照旧没有 gen",
+      "content": "{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"createdAt\":\"1798761600\",\"exports\":[],\"keys\":[{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "decode": {
+        "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+        "chainsOn": {},
+        "code": 0,
+        "exports": [],
+        "gen": null,
+        "keys": [
+          {
+            "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/0"
+          }
+        ],
+        "reencoded": "{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"createdAt\":\"1798761600\",\"exports\":[],\"keys\":[{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+        "reencodedV": "1",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+        "chainsOn": {},
+        "code": 0,
+        "exports": [],
+        "gen": null,
+        "keys": [
+          {
+            "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/0"
+          }
+        ],
+        "reencoded": "{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"createdAt\":\"1798761600\",\"exports\":[],\"keys\":[{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+        "reencodedV": "1",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "env": "test",
+      "name": "v1-read-test-no-gen",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xe7e4addc2b8c04dcf7d32e30e6dba372c1256429889f49bc5a3fcb5f3e884e9df8b0b4911a54e66978ea89f4f787fad62368e5467f3e9a8e28a3489ccb297ba0168a88e80575ef5ed9c8c40e0c56ebe15c0b640eea0259cd06dbf866dda0e476006b2c4914c9ff1fbb3afcf31a4d9c4106f6b8ae951c5535e6c4f4c38db0985eaeadf591f32850cfc82726e36dbd02176fb13e8303c7d28ace71870ed194d84cf70539cc0748e18e7c2ab3f1c9ad25536f0a701554a95446241d2909fcb73ebcfac60da2303bac2cb02052192a79cab9be5c671fbaa7d2ddccf026e172b04bd7140978732b56596b724358881736e41ff7f10393c375f6b080bec5175070ae8e7afcec6c246551ba14a589357de1b78a6144d2d7ecb4251dc495b75bbdbcfcda7011528f99807fa4dbeba8dc9820baf7579d841deec0c3d0e18cbde6693e28067a4aac4dfe4a3171499e91c0574dd7c1df2860970dfa7e8a6e0ca46ba7d802d83fb7f4963a",
+          "nonce": "0x000000000000000000000002"
+        }
+      }
+    },
+    {
+      "about": "v2：EVM 0–2、Solana 0–1，chainsOn 带同步下标和 \"9988\" 键、关着的 999、Solana 键不写 sync，exports 带导私钥的路径和地址；只认 v1 的解码器回 Version；写回去逐字节一样",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "4663": {
+            "on": true,
+            "sync": [
+              1
+            ]
+          },
+          "56": {
+            "on": true,
+            "sync": [
+              1,
+              2
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": [
+              2
+            ]
+          },
+          "999": {
+            "on": false,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true,
+            "sync": []
+          }
+        },
+        "code": 0,
+        "exports": [
+          {
+            "at": "1798761700",
+            "key": null,
+            "kind": "Mnemonic"
+          },
+          {
+            "at": "1798761800",
+            "key": [
+              "m/44'/501'/1'/0'",
+              "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb"
+            ],
+            "kind": "Privkey"
+          },
+          {
+            "at": "1798761900",
+            "key": [
+              "m/44'/60'/0'/0/2",
+              "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A"
+            ],
+            "kind": "Privkey"
+          }
+        ],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb",
+            "curve": "ed25519",
+            "path": "m/44'/501'/1'/0'"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+        "reencodedV": "2",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-read-main-full",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x1d0ee8c0f6ed902ee948750905396ba1a6a6a312f7f38e3672c9ecb49a02186e911d9e86f79973b6e5c6a4d42ef7f9401ada7066f8d3884465292f15b1936686dbe859b8172e6f90a9e68f86285705da4608c75dfc998b35be56824dd84e414071d7b606f9a637e53ef847527454246492d28267ab7d077ebe559e3a4c99cb857351d891c06cd0133e30aaeec5328efc0bc325092d4c30cb7b8df147ea9a921e36ea0d601c5fb726fff5d2aa3f88dd70b45a0a0d6813231088981f917d4c7e7799d8d2517215e1a501940d171aa5f252686cb8f3c4846e0d0bfa91bf437bc242b376a3feefa849e530308e18e45001879e3e442d8366a4cf396833cfc2f9a1d949577ac7e6b7515f2b67add480a8c7ebab8ca6a447bfba1d84ec58bfb0c9569faea4baffaf07da115c5c7f1a85f4360045a2d01572fd531689c50baa3a5686d85bf9e540717a081fc6d45fabe01bdabada80d9e136be4a1a7a33ac272dbb6f1c01bb11eceb7f3a5bde9b99502b5b1b16bd500fa37868ae9074acc795b8c228e9c46b2f6752c5708e915d7e9186f9666a9b17985309b719e40213cf36d4c96d846a9e8c5f527152e697034d5275775969b70e0446a38b4e7eba41df31f0aed08cb5a422da0e96590019996f0bf4f1622449a831d9329ace63529775baf8601ce5660b67a6491cd250c30783f2ea998dd224154e8254c51e7b37771caca3f7415bea38293612b6b7ae606ef9e17842bdca65e22a1335b3525107507c50320fd550fbac29590fdd64539edff0482d9c0d27fc5c537e73f6b23d7486cbfac6e526b4964d13d40d81e35547f79549125ab5bfc92753caded04a510985676e82e342a3eb36aafe912267ff440d5904ad1690c49acef0b1f7af1e62e5ed376697b0584e4741327cf0b38815ac5ec6e9d4f64add07f523fbb591b42236b41deab607873c2051e13ff1d91846ff7d7d06a8e5b80e10ec996ff8a40275da6b5ac4cceee59c06b0103b7dd4039621c325ad34f9dc744f900502002285eaef5bfe66ae12377351831f78fc7457869f0d93459a467e540dfee647f83a363755d22d638b0b74e45a1925e939fa384757196108ffed7f1ce5b5eb9b3b99e951936635234b6e1d510321f63a1a32f8405791c33170b9823c63e794404ce036ada980a27bb99814ded1261f7ad3f5af096e279e605d4e296bdeb25e9844964367fbf9e9f6457b49f5d695b8b756a2460728ab43c9488ae878ea9551654d44ada0c2942b2b2971f60d3ffe4bb37e01ad6fec2a0d862442a51c9b4eaa6332b9472269dd19ec79518a5f0d96f42f0e790a60d41e664a628e8857228c1ec63b79bbfec0fa7cc001efd93338ec824740defe005da88dd0d998177c4f3ab6a6550350f4396e75a2aae74c29b364c618b46b1776c887889ce45ee2fca824f4de9758965f69b5b85610c0131ae0ce1054fb0bdaeb73b7f95be265e036f1d5360e23da67823df9e608707747f26752d15ee10b22aa395faaf9d3ad0e5c91665828056a7a489358950beaed3afd3f918c372027b3604a30cf807b5ff646f3e6566114d57e5a1f999db5429569fd9604f8073a5e98f8f9364740d8aa095b130055a69342456cd60aeae3d6ebfec1d16666801af2903e06787131cc4334c773a923c7baa4136963501a27501dc038c17aa694d5557cb4a39fc5d2c7eb26e65f20389b9641061ec9dfa764911d88c62c7fd4e73bed6f95d42a94fcb85240660c03e9b186db711121a12429885e3aa9798be71322c50f6853421628aec68713a7da355ccbaa1ed08a6c6fe2ad4367fc465c94f611",
+          "nonce": "0x000000000000000000000003"
+        }
+      }
+    },
+    {
+      "about": "v2 测试环境：测试路径（币种 1）、\"9989\" 键、998、solana:devnet",
+      "content": "{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"chainsOn\":{\"97\":{\"on\":true,\"sync\":[]},\"998\":{\"on\":true,\"sync\":[1]},\"9989\":{\"on\":true,\"sync\":[1]},\"solana:devnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/0\"},{\"address\":\"0xC6D7A4DaC16fc817126D0184C53CfF8C7D0D21dc\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/1\"},{\"address\":\"9BbGG7UMnNRJGMk1m52F4Q4gCSUnSVBosiT9kJhmgWvQ\",\"curve\":\"ed25519\",\"path\":\"m/44'/1'/0'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+        "chainsOn": {
+          "97": {
+            "on": true,
+            "sync": []
+          },
+          "998": {
+            "on": true,
+            "sync": [
+              1
+            ]
+          },
+          "9989": {
+            "on": true,
+            "sync": [
+              1
+            ]
+          },
+          "solana:devnet": {
+            "on": true,
+            "sync": []
+          }
+        },
+        "code": 0,
+        "exports": [],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/0"
+          },
+          {
+            "address": "0xC6D7A4DaC16fc817126D0184C53CfF8C7D0D21dc",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/1"
+          },
+          {
+            "address": "9BbGG7UMnNRJGMk1m52F4Q4gCSUnSVBosiT9kJhmgWvQ",
+            "curve": "ed25519",
+            "path": "m/44'/1'/0'/0'"
+          }
+        ],
+        "reencoded": "{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"chainsOn\":{\"97\":{\"on\":true,\"sync\":[]},\"998\":{\"on\":true,\"sync\":[1]},\"9989\":{\"on\":true,\"sync\":[1]},\"solana:devnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0xb157E208264FF9eDeBbCB1D36E66d156Df8Afa6c\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/0\"},{\"address\":\"0xC6D7A4DaC16fc817126D0184C53CfF8C7D0D21dc\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/1\"},{\"address\":\"9BbGG7UMnNRJGMk1m52F4Q4gCSUnSVBosiT9kJhmgWvQ\",\"curve\":\"ed25519\",\"path\":\"m/44'/1'/0'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+        "reencodedV": "2",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "test",
+      "name": "v2-read-test",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xa7917893c784671807d3e1a79a1eb78d95e7b8499025803e61015e2f527a4f6cb5652810297c9577a9b78d29e999fe80d95b438b230fef4294cf6c44efcae2f05600fda7519576aede5413c8d5e08b159c448f4b2b5ee1a75c3cdeb2ba3e122bd478509bc418e821cbff8768560304c48a573cc67ea829f25a5734a52ea2a94e23d1eb69ba9f1585c83dab170eafeb2111a0843de6c1608921b8e083a385453d542b08e10a4d8ca60563711a119c9484c2b0b1a605fbe7a5b042c2692bd9b6cfcf5a51e0c834dbe8bc6895efb9c83bd3020619fd4872ef40d3a152fe5628b3ad914fbf506e7a1a9debcf8adc582e3cd7460d701cde678dd1267c09f0d9599de65a98cdb387ee69557e979ec8c8aa55005d8ae464d11accb481eb17df9c1ae2f9e1772a7d40d0a8e6cee6340830c6ae0daa489b9d182cb717713f89c0f396728783ffb13e38cb521ac0957ab0c87bf817ddc08fb4e9571f372ae0180019b846b465232c2fbe1de61ca4c35ad33a6727eaa5fef0c80938917ce52d4794b438a66c9a6c8053255eae442687a6900a588e343f1efef05eae04b849f68afb444bd28ae3c8c6b7f7b12c8ab9b7d8a0afa5998e2c4ec9a39b5525e01cfa7f65b11fccfd24cdc6a82af9b8443b7274b040b5f243744ab8e8992987356fbd53274b35162d4a62d2b0b9722650f7c9367860f25542f05afe975e13b7aab09b5b4525ed0064fd127942371597fb29baae70e54a8180aa28736d92086b34f6d37f639adea652c25c9668e48518534dcc7f7d5dfc54b95a86bb6596ae7860a0bb53a87a451278e8f8704d40bfb74b89c120860fda590e87b44fdc10c9299d88eb4d37ec8dd10e5867dd67483d7fc4f28df5901a2a21c0416ab8eb7a0c425c82d492e2060e73fdf8df116c0308fa03c63e1350468c842f8b4851aa025f9a8f98cbc0b3aa34912b3f94cd88274cafc32410f5799906154d364155e0f53c943fba3510f6a86420f9362d1a684b16b039",
+          "nonce": "0x000000000000000000000004"
+        }
+      }
+    },
+    {
+      "about": "v2 里 4 条派生不对的丢掉（地址是别的下标的、测试路径、和前面重了、路径有前导 0），keysDropped 4，别的照读；写回去不再有它们",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/1'/0'/0/3\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/01\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "4663": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": true,
+            "sync": [
+              2
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": [
+              2
+            ]
+          },
+          "999": {
+            "on": false,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true,
+            "sync": []
+          }
+        },
+        "code": 0,
+        "exports": [
+          {
+            "at": "1798761700",
+            "key": null,
+            "kind": "Mnemonic"
+          },
+          {
+            "at": "1798761800",
+            "key": [
+              "m/44'/501'/1'/0'",
+              "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb"
+            ],
+            "kind": "Privkey"
+          },
+          {
+            "at": "1798761900",
+            "key": [
+              "m/44'/60'/0'/0/2",
+              "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A"
+            ],
+            "kind": "Privkey"
+          }
+        ],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb",
+            "curve": "ed25519",
+            "path": "m/44'/501'/1'/0'"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+        "reencodedV": "2",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 4
+        }
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-bad-keys-dropped",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x35c7e94cce9c7fc0421fd75336c291bb5f536e38e5ea038be559a06e9320ecccd72ce6361ed378aeaffccdf847939bdc1295ef4048b1517f62cd74734be5006f6674061eae593f069688ba69904bb5f8930a78b31e5ebbf1899ec9d7f8cc4c9526643ac32a922cb4d3c8085dd58641955efad1954cc9862ff81455f5660e7b5a5ef101151aa945e7991bc354566da167b9804ee88cdd64e903aa8f005764edf23e91cb0ca3377621d315c00147915d2d4306bbabf0d3a70e661ea3a8eb5bed23c490673e597eea5e72850aea3b7065c5a6520248b1af390eb4f3d3c8fc31a42bf856aef905979ff651ad9a25d86cc5494eeb896d30f5eb01821d55ac4f84ce82b6ac339381e35ab63e25fab757633691187c41559792e52f125a322bb03577180e319c4dad9a9c3b99836261ab680bb54695ea112e19af7e2a5f7ded8e80a72474b2806ec28f6566c157a3af8ad0cec27ba3fa3744c1590140e2b3c675ff44201501b25b47f8d977c86f94377cc092d7c0a770412ecc9382404026e3373a72cdc3b0d1fc06be732ffd053d98e4bb091001f736bddeb91d455c36d4f7987c6744da016267e87624465c204dcb919cb56507e0ff095fca2273468c3f3a1fac1424b1984a3b26675c445d11d156aaf51592ba8b41ea9ea1434abdc91f761415b82c823542f7d82e579cb86bef388efd9889c95c70dc92a57121e9fc05828e1d171e265926ff3335071af09f40f67aa5fdb13b23b37b93b3aae988aec693461af99105a209968b783577164383e8ba1f922849c76ae057196d73ea581589d1acc5f36e6a85f2b5aea548f4541c9913352a39bd43a053ec464440eeb7ba7a0f35ae0bb0cea645a9029c6e96b8d5067ddfbd95f49bcda2c331e600b2ffd9307a8c046b55dd1d0ecc32616cdeafaa9c14c0ea24b19d5f7d0f26eedd859a192bf81dbcf7dfbed28c6d534f38ed4d1d2c6ad45cf1ec52cac1d54be37f25092b3f2e708520037a8e47fa5275fd3b3a157f9ff5fec11dc08191795afbfb1a247336f3a0242c10cda093db97678a5e336ace449f6f3d4376d885bde1f3f7942a24706fc81c56727e10070a433a57c0a69943af984a1a3fe6dde82aa1431889b351130a008f4d92229a08ed618b121e2ba6d451f93b0583afa117fa34157efe6b9dd764100b2ac599cd42601748eab4d0b7362aebf8e0579430eee55830d2b2e18e652da4b20841a3cbfa66c8b4fb93afe07da279d36f35f9ee40c710dc877bb6116cf485ce3b59ba4635c84072808fca6bc4d36b4c211a8acd9bf148f1115a78114dd224825bd30f45b5052d6bd5afb1ba1c0f30750e8150c34746e5da375bde3432f96ee6642797ab3b5af9d9d71a3ee9c4a214315cf891e7d60769defa63bcabda45af68342bfc0e280830625f87788759671a40b7c4aab6d589f5cac7ab79edcc30cb0e36cc25f665b211325d978a8f8b28d3db1d352eefd507fbc67a0c28d54f756e60f4be209a5d8c2dd4b071ecdeffb52c98a1104cea98a9106b4830763c6ea486c4a5c7ad9830d6069ad2db2a2acc526db3ec1d2a50e05458454f31b48efa8b9161f5c9d76e4ea5ee35d4009c59f67982a01a00d923f7e85a620854452d982ecc455c58b76da01b7092c8ab8fe7b9ef5ba6684ac4a95b7bfba4057c5fec7e1b249718d16b13532ac8a0d9b045601597586598e1b54e2dae7257bd63260ef2bd34ae21424c372d2b6bac2a158b0469a2786c5e0a99464847945ed4fe4e8e6f1e09ab6cd88bf20514bb299d3d9f0847af2a9165fc1e1ec5de1a9b48e86c218bf1b96828d5c3c598131a6635e9cd42073d20b8f3fe34e5f574ce36516d380c7adedd40e0534debb5c8aeac05da638af10862bb7fc8f0165e0bc10837e702bdcafbbf82a06f0d9d2718b368421f9fc5ef27db700990db04c334a3e4cd91180d39ddebf036a78bc396a1bbe8643b1c3919264f882071aecb7242d08a7a74aff7dc85949208b68b74c9a2edc38e27fde44534c1801184c741a3b5a2b34dcc0702da8d85c99f232215407565af7894b13894c67e20b3322694863a66e814bf6740bfc6a7e4881486a21e31e47fdabd632db7d12871c58fb932f24398c3299e21b1dd2f3fb1034f44eb42fa2f286a68173a98ca25f39085f2aa6b463fbd3cf98fe15ebe7b798a5d61de5d4e4af7bb7428e4767f4341bec5ac2ae24292ed4620ba8da852f0f22eec0299f7f78ed0e3c044f5652eb33a0df4b24a0efb978c",
+          "nonce": "0x000000000000000000000005"
+        }
+      }
+    },
+    {
+      "about": "chainsOn 里认不得的键（8453，以后的链；9989 是测试环境的键）丢掉、chainsDropped 2，不让整份失败",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"8453\":{\"on\":true,\"sync\":[]},\"9988\":{\"on\":true,\"sync\":[2]},\"9989\":{\"on\":true,\"sync\":[1]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "4663": {
+            "on": true,
+            "sync": [
+              1
+            ]
+          },
+          "56": {
+            "on": true,
+            "sync": [
+              1,
+              2
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": [
+              2
+            ]
+          },
+          "999": {
+            "on": false,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true,
+            "sync": []
+          }
+        },
+        "code": 0,
+        "exports": [
+          {
+            "at": "1798761700",
+            "key": null,
+            "kind": "Mnemonic"
+          },
+          {
+            "at": "1798761800",
+            "key": [
+              "m/44'/501'/1'/0'",
+              "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb"
+            ],
+            "kind": "Privkey"
+          },
+          {
+            "at": "1798761900",
+            "key": [
+              "m/44'/60'/0'/0/2",
+              "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A"
+            ],
+            "kind": "Privkey"
+          }
+        ],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb",
+            "curve": "ed25519",
+            "path": "m/44'/501'/1'/0'"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+        "reencodedV": "2",
+        "warn": {
+          "chainsDropped": 2,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-unknown-chain-dropped",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xbd6e96b729bfeefcc06fb7650bce561ae0ea012a76b5d3d384cf5aded2b74959c5b9d89d683f30e285cb00792db05cad32d9afb13e7e789cc812719d6116c3b8f6b824134f85fa0703678bba6e04f71e317bf78e3e884ce0962069e6b66d6eb7ed38865c523fe9c52455df53d3aa68545c201a96bb2b848b740317631b813fb9ecf68301cba4fac89e65ded822bcc825c33983f5367eadaffcabba6370cac3d885fd6d01ddd770bc6c6b111c9a9d194ce1f3c1c5b4cad80c5184add986796fc83173a647c16f06230897117204c5e8c57635f7a00df298e6be209276f7921ec614af2c5f63a06ac5a951ed5269cd34ff066a5647c828af2cf794bdcb779f29be5c940e894436927ed71cab4e14ba9f1f7974632a62fc7dcbbd0ce9846aef296b40e530825041dd5f4987d2eea354f0395af5e0136eedab1e3cf7f7233080940d8093ae334c5de27b94c638820fb287e1e0c869d4c19324ec6a4f37a2a20be36c8ac02f541c2b4a80daccad068701ef02a76150c8658c79a850d23d7eeb66a61ba0f4e520f4d7f69b4709bf0f9a164be08eb41382aaebc8450427c0f1da19f70e67bae12243f8103451e4bf9d7d17ae02dce296f4fc8d04f036f2c18e4653163f8c24cbecf63cf824b122ab00b99c4246f7545ba85cb91bcbb0927feab8fdcd0411b8ff134877124e35de479b85b57101c1d57a5b859361b944f6408260c6ca53ff36a289e73658c487cc52a094d20fa5f1dea4a617eb7320b4352fffdba8638a039c9236eab60187e5a8261c4bf8aca8b0b48a964cd2026487864a3df2afe8105a484456e7e7110339ac499439178726f02c3b415b452a253ceceb04abae7e21ed849245bce3e5f811d2e788ab40cb30304ff40c880192d6701f1121f235c77a08bfb869fcba6ae56035ac4c06609fef63a3f0a46a4222f1ea5381b89d8f113629cf1e2ce9aca83d3aa313ef8017166d0b800a917af6efef7175cd6e4302099da3f87a4e4dbddb71684db1c3bd08934247cc9c48fff76fae5eb88d3ff5ed6c1f71960da54395c8a01f7b6f24265b143be7359e3d951fa41831700d3be8794272f2d820b7271a00bd229170e6782b737736398994b85cdc94ec37337c7b731fb4e6431d2b07af8a813e107d71e1a25f9bc61f08b3c6a0e92031dd6532f810d7d1337d5ffa86daaac0fcd163be6cf0a1733298ce9d3b4972757c0da03131052eb19504ac107a6c15b6b8ee33305d35d87c08cc261af9d44948cd02589b28ba8da50d1c5d9d176641129d5bbe056d7fcb086a7435cfe74fbf40cce15929ff6b9d2feb72b5315698f2550de79d317ae726974ac22ebdccdeb14f28952a79dce1048c2cbfa6a0275731fba5f7c96145f273284a89a827ead11f9f0e7e68fd9e1aa6d9f8924f6ca9d213a5959ae13538d199940c668612d489c3e793179e859052d1ba03e5c466af8f383cfef4ca6be7d24491895ec2e03210aefaf46d95ab75282f09ce20be0415487784175e0a592d615c43254187704d7404daecaa6f4e4ed838c8591ba74f3d70c4f497f69edd1a535df5a7eb8746dd3b7d5bc3f9172a2bc30f17ca07381a920dd4f0b8f2f6619ac28114f178d7db2f4e4a2c14475cc953917ebf9aef6102ebeddf275dd2cde653f40e89a289b77056c9f9490dff67e860ed3d1d0cf67c3abd7bccc750a56e65a50d82a2c0e6b1e641dc7b691935b0ca9f489b2339902f0ce0c55769aad017b6c27303fb64323940092a428a1f273cfd25a4f65262e182bfcd05de2395e00be42d9112b5c4299bffce0b997409031a67af3f7e6a719baa85e5e03947ec8b833858d74097f310cb45b94455df731b3cb54e51c4129d8f88e428891a7fa8fb2d1f528149b09e0c7e10c427f7de39e3d580d4c16539",
+          "nonce": "0x000000000000000000000006"
+        }
+      }
+    },
+    {
+      "about": "v2 只有一个钥匙、chainsOn 空、exports 空：照读，按需写回去是 v1",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "chainsOn": {},
+        "code": 0,
+        "exports": [],
+        "gen": "eggy-keys-core/1",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          }
+        ],
+        "reencoded": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+        "reencodedV": "1",
+        "warn": {
+          "chainsDropped": 0,
+          "keysDropped": 0
+        }
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-minimal-writes-v1",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x49e8e19aa5aae4e63615a142b268cc5fc84d6649b0b7c7fa92551331a513de36bbb46277e62b49f2a2b717576aa17629ac28ab95b952483c80692999999d715552618efb9915b43369c8f21709391ab8f3d72bfc14b91989f9c5892cad1a33bcc34fa2d6b92d4cefa92b19862ce4a8b61d8d97bb89a2456cc6d770eb4efa71ea2160e4bbd12cfbd5ed51bc499d0271b51766aed8f05e84ea737f44ab92c4e6b488a04ae4394fa6b2620c357272a2cc1fed72821647bfc3ec375804be3a515238213826d891ce694b5a2b25cd6e19b4debd229a06206fc216c1611aa4dc966c1fb178b684cbdf691eb4eb8075207e9af3c58363f5e084fac234e8ed4dbb2d705eb0e6079e84c7027e3c351c9cbd6ea2612675cf6e7b8c07f0d29a44c18b4bc6985b69e3375baa0a22c190002d72a22e114ff06334503c3a53a25be8ec3c016b9109ea86160363dd2f0a697c90e80242988a3feb0c0f35acec390a6df6e09c9aaa1a79c831651eed48187ce4d6a106a4d21cc6042d4146977fe182ae29701bc8adc8b8a7ecb5d555936c53fd3f9e",
+          "nonce": "0x000000000000000000000007"
+        }
+      }
+    },
+    {
+      "about": "v 是 3：两个解码器都回 Version（6）",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"3\"}",
+      "decode": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v3-version",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xbfb34cccc2887179d9dbba404478ff2df07579c945433db2489fcc9ee49cf884296ad68afafa50f75c906b5510232bdca2e95cbd755e0f54786f4008fdabc7012ba2fac51c1f95946f383acac1346dae64d5cb6b70b39fb9f06d9e14fafadcb2fd1dbcb64939d83ae747d433d65d6a8e3140c0fd716bac3d3012cb42846b7de18feb50b7deed494173db46aa2549152580705d10818601564b25e3d6fa557973feae793e3a1072ea8b471759f60b1594f1da6216bf99e22568a2ea69b9ffdddaffd27a70ee9a6937cec36798ce63e48c7e31eb856d2644b3e00a5623ff1f2b6efb372f0f74cb6ddce7ebd812bc016052956e127550c79e3c43ad107d8605b4ce83a209bed58b0856d8a6a7c19f7be6a8b7f38ec39adea6fa5282ca04fe4dc7b0b4bcbc1ec7bed51f9f09c072b2e6dd6993519efb54308850a34398349a63ee68cf07d91a93553c87df6d7eaf7b656e9c985dbc8b9ded3dc214bf59afef4e681d33e6fde27283f5b4231811d6728092864a7159885a4bcaf61f349cb7e30187330275197c061d2131f2bb0e9e10f227f4f0d276a62570e982c8b82b121b310367686a9d530a4ecae76bc0d101bc16d635b8dd74afcdbc334c47c84be61d19806bcbfd87ec7ece78c7c39fc76e3f93697da518c1c97d00df64d24087160fdbfd2afb6cb151a9433d5a370f174e928a08ece726f0f12918ce7d9f385b09b326591e1070671eb001527d157ab8a4b9252d7e9909f1d8f544cf90bc6bd7c0f4ee340dbdf8ab32aa4c898cec700cbf178fde94630fd2d61cc74f4cef4935b0299ccd7896dc290140aedcfd7db5d9309d6284b8c4e093ff308ae64cacbde8bbfe38070ac2bc9c831b903280bfac11907261b0256a8e60c0306fc5b7c4ac8666602116237ef910529ede23042540e1242813f91a019098f56408b77c911231a9785ed8deed10e8b7c4db280c5ac1c94ee92883c5084ec8ab19e62e821bfd8d856c85008e622a0afb197fde082ee64253661d10097eab5ca29d86006a4156702d592a44bdf6069e113630ce1867ce67dc045aa68b3223f793b59f283b6d39f184784686c3c4d71fd9202664b9616307ce21fd6b97e7054ba164c36739ce3d6e7f84c660e7cc5bf45b8e8233b51ad769e031dc7cbf389b8277b8eb1abe26a4609aed2ea43c8b4697fe85f0dae036023d139ccfb180d40f276994f996b16896d1fdf77cb8cfb81eee1b93b508e633153703858f4f16c2fffde3816cc623513cc806dee6ad81f0236f66e5f412ac491240a6d59d9d146e469cce39059e008c53d49e035e2532c9a4b2e1597d146234ed5bd4fef332aab66571a51bbdf342a372567de0ccd935aaf0a3e59676344c86b24c23c5509ba0e8fc8a23b0b869cd2238a1843d3b277722cfffda0ad71e28ca1f5c85c381c85e116a2a4e5419db5f641d461ac39a88bb03223bdf63677c374075c4a7fdbea8b3ad9d74e57f685d88ce7dfb4d23c9da356ae1f600f871f238186d6531f1d13807fb19c851045d473bc5537d9a0fda0a665a675640a52adc0b9653cba70b51348dd35411b165142012a5f173515c644230dd4140e47c91619275fa3a76b33a37c8317de6dccd4c8c0721f32d2eff7f3b904ecb1b5515958d24e9a037335589e239495eb0230ceea6bbd7d26ccd57a6c2a3ddb8c8e31fe196122c537216af9477eb2aa9e6019e66a35b862393412050bb0680b3b770cf1b291d4faf06486848950b28b0b42e5928db7b2dfb610812cb987e936ba6539f35321003092fb5a4ab383f3b289c7f811809ae7c2f65cce2bd7aeb67733693ee",
+          "nonce": "0x000000000000000000000008"
+        }
+      }
+    },
+    {
+      "about": "keys[0] 的地址和 address 不一样：Shape（7），照 v1",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-key0-address-mismatch",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x3bc03b562f03a10f2e4e8940b84979f0983e0658fab3650caf717033ee354460b40a6c44a4d5071dfadc71ca918810a260ec6fab3fc05a95a049b4995f9f12974db6daeca1a82798703b1d082c2712659bb8b3cc055ab8f5fde79052614c2560755263759c3370946d71c2bf97ff34fdba3e9fda687a18a6b8f218ed50042123ed3a1f8a355eae3e5d4f2910a9cc972082eb9c7d45d8d93a8437984ce96d65494c59a3e7cd7efd3beeb4eb3bca368ffa6c646b25d133dcb39e785dab9433fccc6a022eee7a0283e9e01b937fa551f6ca5b60bf8053a1730ea9781820ee670d7d59488bbb0a0d2e833694b4f8f8664f46063fe1f727e0fdb7b91cc5bda3db48fcda76c2bd751a2bc2126fb309123bc14f9553e8b14bafa458ab5cda33b886fb3959cab1c4ce73cacd01e6d4d75642cebd63c8c21365c1e590e20459ffec865726661237992d7f6c117381bc00b5cefb234be5fd3dd876269845e84bd508adcc9fe65c88e358a62ad8280c2ffc2d7c6b1ae0792a0b1ac8c200572ce4ee2832230a01b181feba934c3884069612a4f1b95610e55b7d669b6c46f002aad3b1942b526e284b17a30ae29a1a980a663b124e78ca86f14b3d9d6b02086e73b912f6d8d56ea03eb09cc58c490b28e1a45425bb69fabe1ec8e112466a33abe0ac1437397d98124a26efb7ee79fcd5d5548e62b1d47e695c82856c0dded0c03e814a9d40cfb1c2012f2b1588dfa0b8dff2fa2d6caead7f6b29b685a55a5dfa317af731a85c423e87944751688650fe05581ebb59c29d1360de9b4ba42e6a270aa16a162ebdc47dc393d28927afab2a9340fdbb99b4364ed522ba3dc0046bb2d5fd6b3614b4dcf077a047793152771dfbba95853ad38bac018400f740bcbc08a7086746b77580a7dcfce92032b5505888d2a646d437476c45732d27ee522432de54e2a04b387322ee1ff129d711f5d365d14e425ca2995de170dc56b49a00da599abc822a93629318f0bdc12c6141439ab802dc3d1620aa877c3b77d285d87ddff3d4d1a261ff4d2a72a12e6b7d436aecb9da3f7bb5b30bc2d24d95310b67b47eedaa5d0c18aaecdfa83c1f02a3067ac5407dcf317db8ede3b9df7e72b342954f0ab82d5750ca8ce54b7e061da0ac3dbe5d6b7f57916fe1cd43ef888c69babcc76ceb43c41a2bb5bea62dfb8dfa4aed6e20e0e2e1c09042a7af2975e2018e41d8d57a8b23c7c248b1ba77152dde8a977606590855b140840d2d38c3940c58b52fd5150471601e94aad81edc9746280e0b343e07dbbf0dba317a5c846a442516fa10cb1ea8e12e0d3c2d2af18b1e1cc25c39a6d021d6baa29496c7eb6a95e803b94c4c07495782f90b4eeebdb08d88b5f80cfdba369cb80a01fd5007a93483e41e904f58bdedab487b08e3ff18e109bd848d3c13c3a36e7126ef584c36cb204e247f24b696303cdc843c3214ef98c6071c6779dd752ff7222222d9ed592a7f34e53e483ec6c6c6a1fb004103d4dbf7ee60c88bae64fbdfc9d4c777a8644648734d2e7aaea91f6b796405620516ee2548229252d4e22a9fd926886a5a47ec8701d55138c305442ad5984791b63dba63b56a7c32c1e5f603c1b7d8f738e46ddac0f901866c8d3471832174785349e4b0b485643d444865f6bf9123ea66f5c392a8941df29ec9d3cf793f14efa4572a753a023dde2099c68979c888a9c376e607a9cf9147c2074fabf4750c7e162e2c05625f22aa7d3448838567404d7e1590bfe9b6020a17cbbfd7e081948fe14075e997cedd24efc70a4edb2f404094b661327b70357312075802c66dad61",
+          "nonce": "0x000000000000000000000009"
+        }
+      }
+    },
+    {
+      "about": "address 和 keys[0] 一样、但不是种子派生的第 0 个：Address（8），照 v1",
+      "content": "{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 8,
+        "kind": "Address"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-address-not-from-seed",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xb1eeeb7186233be624629bc470d826bf9fa2646d2fc26bbf73558f7e26a85d179d8ada2d9f0720f9de3e10c9b28aa9fb40333d1c8879668bd068d9ca3f3c7fe15965e4cc5def41b814c048fc95331e8c8209bd8359cfc949fe17c38c0a5d2f29d3ab9e1d7e16d38514ed0ddf5edfc98950b4b1b62fa0db5b559d652524c36ffd45c7d1c55135027a7fa8fb16c20f6580213b713e3e8b8ee8783cdc258316b75e391341473e728776988a116f41be353688eb062a011b03a1286fcf697bda527ba6253f5b3d8cef65f1fa2c4ca9bce285939141c1b6d877ab1df14b32ff8e476b301a104ed0d595b309d20b3dccc8cfe1ae7b6f654696a5728958317b3bb6960d14b560b8ebc189b91beff1dcff784a0383ce3111c6db5ed798ffb8d82fd2f85aab56b76eb11f997251495d7c2bb20bd905f2d4f412eaf83fb4e6b5a8ba1d19e9301d663ffa6e9f0e5d84360402c2cf9dc47facc394bb67c51878c577e0a8834130f8f6a7900114c3be52a3cffcbe3bbfe302a3bc7fe7b4e1be3f09fe266eea1575b17c96bc3fce1f3ad3ec3507366085db67cfad5162d05c78d121420b3a40023c9c7ff89260613cfa7d40d5d4012e607d0f20da136c2cf2fb0e42d6c9360a719b2e234a656257255690e95926f972d84f30cba2baa7b83b1bc3fb5612c6e08a110184a4f6e244409ee68d275717ca2c887914d724b3adb1c55a64f63fd5ba6acbbc6ff7ff3bb37c598aaa4ac26ff772288ac9f95a44f19d3c490009921d3f8f28f16389b58f8f1a69f0f1b502a825bab57f4ca25fbc1ea0d7e0ef2ca1889939e30c7eda4a293a44ca14bd7375fcbac6d8157285189cda4f1d7ec1d6f83a8498740f00566d268eb2da38b96658fe525c164e4c4a5abd930b9817c9ffb2b1392b67f09394a8759d021495b4c91e047631f9b641668b6c268da0a02f88b819fe4308a6fd0ccad0742f6b85293a289e649eee0aea81fd47d371d6306368c891846debce993fb29bcd3a26dd71f15c823378b78c3ba795f430c7fe54fc36f3939a7e24bef8cd0ec369f0db81cb75e59369528ce347bf6be691a78868f021b93b382e215e0f086bad887a6bfd198b0073c7bccd2bf9127e9180bf25050a0c0d836360284f97f102568b428964b366f57269a358f5a264ef835091f1bc8b9b410b7454c139564c5ed6dfad3b3c913487c6377db0fe40a1440e33d30bd424579de5483f751ef27924e4f5c0826b203eae7feb4cd250e3570c593c7f78e5979291193f48984d67a4433df6d72ff778ac8b9bdb352cbd2096bade6835e87627698b6fd8b84ab535d78efc1998b6ec5bffd56124a2f601343ba80d4ab52993cc71f3e9e2014c2b501445386620d2fa52d3b6585c00698d89371564556256f38598970b17f6f9ca0e988f51c2dcda9322c7138839e52f3efca5c0c49ef3edcd40eb67ff9174ab33b259cfd565abbc47b8f702c93f5d241f5ec7e75bd078dab70adbd37bcfe41a876e69914ad0a2075e0bd93a66b1f56c332b9e7a7c50782f516d95177bf3b35b9362433e17f344f98bf8b91b84edefcebb9cc3f352940dd31df3f386fac5ad34ba218e66e5e75a1fa80f51dec55b382cb8cd5e5647f49a3c3c93c448aeb55e2270decc29609af511c527ba2f9f6f62675f306b24b863e63b63bae7e9aa071f958d6abe446bae0a9f00b8e0f73dbe34be56b42d41bdb60bea7e9aa9061f99be20c884b68bd48eff98d686bc49d3b910bbed7bc69599fbcdfb93323276451486dd035168fa4d134f5f9e76fa1e6bb4284a8b6ddcef3c13117743f0a858e14933a95e1c2b11",
+          "nonce": "0x00000000000000000000000a"
+        }
+      }
+    },
+    {
+      "about": "keys[0] 是 Solana：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-key0-not-evm0",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xb4ca3e35a4fff163c0e77a41f96da56aff45394aa6afafab2687f2533752e759587026098efe6d54ec52cb5d1e9f3bd7b0053a1cbe0c9e5010a3f1e0ae288d732598eb73e6b247cb2d86773fa1c960d535920d4d7afb9375bddd7734b0348a5a170b9c62bbacf56935b85bbbf605cfae6d69cd0d68e29efe52c658bd7976432e78182e1995d91aa6045bc72cb59e0d1ebc6dd2d8efa5a5474c4f0b6ff8d3f1f6ae2172955983af4595d221c453b38c65425184ed9977722b380bad4102ebd8fdd6c1d1b440e77c4f32cd601befbb5e0386fc456acbf8400304d3e4093d074943e482a1f5c5248b9cf07ccabc52db00617c9ceedbf8bccb1a19656a5712f41eaf31946f65e2a20b1975fb936405506011756dc1b6297ac730226e38f2d74a538360b4acd60c1ebd592821b2eb3a97513223d9efefa6ccc47466411157add3738d18ada6ae7502ee6aa0883cf041bb82da0b11338ff260e5954acce0de0564773a7bdb4d476d50cb0bf9d15d7fad43ed9c57e1e6028fce6710a4b21b8601cffa8fd1a7220db097cf3cf9aa32b25d1e22753983e11dadaa2622f7cb754432bb971cfd5c950cf6ad84cbab160d5a17b42cb6f4353b275e93972d298cb981c615a251996af2a999190a106359e7f864b5559cda17f32bd3ee41f7e5453d0a0e800e158fc049ecc2dcc883499f3fa9504efc6aa91b998e759ad07ba28ef9e623de27f216dbf8eeafd6e9c6591f4999b310e9bac1a94cb12063c15124929dc60a5fec30d0706eb94000f88078fd35e3e540b2bc5f5263878599a3871ad7596004fe03bb8782214f47c491f4647c6d1bccd82a236c53616784433cf2953a77ac8a8c83f0d3737a68cdd4269c10d4ccf9029fdc3d3dff40cdbddbb19ae9e568e21b780ba6132904cd6d98371743efedf6c0133d724d8f2e43e95a4777e9bbef395983c19c2b755fe7aa619755131aaa0415475ce99323de04b901dfe9341163cc407f6af3411378c9bcd3348e654d567790fd6702baa46ca9d1af246a57d84aa294aeed5977ec575b6c03177982b7e1896efa77c1bb2b4b8e3ebb026687af9a1d8227c7d2320ce692e53aeede826b91c0b5e49fa38705bfb06c4144cacba892eed99b51d3c32e43ebafc98bf963dce1e39833ea5cf4efdeb745e72321681ea475608872a8a0ea81bedcef4f61097e0904b225bbaa38037f62abeec8511638cd73e0c1a0930ca4a031304b270e7368e5b3cd06286e39d962c616a7c4670ec8c7e7475d370ba3e863324a3d0714165327c3565dce448d4b4728a1b2ae40664b75d93d45f881b1db5268ee345152afcaea23dbf45f1313c5a9fcc0fcbbe99dcbbf4597f86a07a20696c3b928d853ffde3a280d5d84940e179c96b600b2945f2b69d8c733bed12efbde8ac06946f3bf96f2a95cdcae4fe113e10f736f717cb7e8a8fbd7871ab5165c45ea841d401e93420395388abda1a1499b8fd9febdf10250fd253b4d60afda2a463e1e591e113f4e5cc66f59370b4257bfc24663f7a650263d6c83551285449735d33a636449e58312e08dd39472a8031cbca7c9a7244758a95c3477848fa136ba8e80f66b60080acface084ddb78e69014ae83cfd312c364c751ac3afec2025ae6cf9295534e3c72ee2c3e270bb7ce1a25509c61b7106c12fc48144526612c6487feb5d1fcb238e44320ecf2bebc0d6a7c95545dbfe0dad1fe2e19bb09d1162c674dbca7f14cb7d0ecf5ab170dd2d7e8871ea7715f77ab458e6d8176fd052dae89c17cd22c73cc7305d8532fb3fcaffb802de17d232b3722ef922d06f748d2e5a2397",
+          "nonce": "0x00000000000000000000000b"
+        }
+      }
+    },
+    {
+      "about": "Solana 键写了 sync：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true,\"sync\":[]}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-solana-sync",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xabde46e6a334ea79a21669238b1e6f222bdde6a188f6e518aade79c9778662b11bf425922fdf8d915b14d9235006e214fd55f884f9a4021291dc01a942fa7bf6a2b19efefec0b72658e24d24cd8d23e13eb2363ad5f6bbca27f782d05e11cdb12b6b22fc809de75429ceb4a103c01a17cfc0a4ed521c73ec397afb46fb9b3c6f66260720054403a00f1cffd25125864c95a7c5e26d15e5e1eb4277a7754446db4c04f94edb13d35c3b3b58be17720f37fe0c30be0d1b798d412aaa36c23eeb227b7a03a2adbaafc3eb42e5ee36942cbd4953cad954a3b9282b9bc0751e30809cf27aa8e053df728caec9b19dcd4616abbd54540a86281eb91ed19323ebe6afb031beca5c5964e07013054dff4b9a70f9d6d59c73a2e03dfafd24fe22e185d48a7ffb8350d838877889a2e62941f85114ce81eae5023282e2e452905f7d3fba077572fb4124ef04ab118f42b41940fdc57deac028558693b533a156bd9bd381ec8048716f3bafab2e112b217d772ee7bf3cd1bf638bab164e9679d980df6237afb1f582714187fa3e34a8e1054da01d985b0be3c4d2e4cc4d26fe523e660967ba7f43c90ecd3f3546949217324b290172d83c6a765167666c29b1b4aed5a69d8c839418868b01ec6c24be1bca4ab1b7f471d77c3b356402d2e9b58565ff18df545501545a64d6c7f946a252d18a506f6edd15aa17c1097f26356f3a99e8ee84c291cb73ea61eb698c15041e0b9aee2e3ee287db392f5be66147d85df641b4aa49d5b8d2aeba6fa10036eeee1704fc4bd2227ddfb95caa9094227f5f47f43113f0ff74254d4d682fc97d228008ecdcbd4204734679d278355cfd0c0816b60efdeb7696303f2abbf217e1dc6c2de9bcdd0c3207cb6a614aed21d214f620229792815318a37ee633f36da1ee6e430401955afa805774c0d22baa8266a975d1cc0f798aac4c17acf8601caf549b0a72f690c99a1a050a7fd75b9aa67f7e5eba4d21a19a8cdab28206e84a1e6c50da7c7adb9729d86176bdd6340f037f301e3cec83d096eb55f99e297adbb1eb6da0da512aa0ec8c2ad261b871a15d4b870a6e0c991da28cb4f3cac5c411fd74d616bb0ced37001965ddad8f504bdc101ab768484bb7e28d7c54b3dd1e5a9e2a4fe34f7046940f8d0693dff281a2cfd8ec76a1ace943ce7b096fcbcbd46a126fb4b551f6a2c43a630506e2f69dfb27050a4a5e1581eb7b3b5378e6e94f15c442da5aebf5d08b61ee9ab3210d5c34f963dbf55bb8bb253a8b814280f4e77742c87f69ab2947b3a5cddf9c994e5c9dea4c8e2914efd218aa78d2b26092e03cb3597bae1ef769f0478b6ec1eb1fa99b31caec236130bc894edcf669f6e14d1089766cb6808efbbee79ddb7c6ea34f101f96393f9f21446aa8f05be6352cf1495b30c0ea5913aee9b1b2be89da80f022a266c11a17e4809f48ab8652fbd1351c058398f93a718c6abf5d799c372ed232a366da881bd8ef560ba38e2394c6d5e63eba475a290aa2208083aeace2d4d848edae36397bb9ba727b57d100e6be94acdf55e35d74b8f188d204c6fda3041614b05d5c3d557aada70f51f4a550b5a507b16a6b5e296d9476f39730655da4f33699bdec5a1d9eca6f3a0af0d1ecffcb9bd5dbb43b337e49b8b104e001a5736849a8bc8ebafbe5c6835ae629286e34fb0383ffc9351cab01cc89b12802db2e14d2c3f3d05271e34cb11cd8446ae9cc05bd175dd8e89cacb26d7255d98c1fae74832f492fcd70a9340e892c0cfe084d84f2f6359e4ab0ee5fcecff264bda2ffa554603e1e3df892d9e0a13e21ecc4d060add10cb7a4042586",
+          "nonce": "0x00000000000000000000000c"
+        }
+      }
+    },
+    {
+      "about": "sync 不是升序：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[2,1]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-sync-unsorted",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x4faf1177b3e056e4fffdbc7b7fcb7deeaa0b4e53df5c53f104a485ca72343b630cb9cd914c653cb99c82165f24b55b14ae833ade11f2d536d1c0295fc54778c2f1e68b4b3d15dedd549d714479fee8c64da382ad2c9131262d28b080b3bd271bd1b37be9ae6835b353893ab01bafccf85d0b6318aec8512cefee7fa58df82d7dadc31f7eb7cc4c7da2a8509dd967f195ff23c5fc2666e29d61c3c692157d0ef5b689cc517ed51a818c8cec18c2427bcf2a68e584b8af951aa4f62ba01d40970e15649eb23ab925285a07e49e7ac049d52603261d5612d0af5c67e0f7dc41af797c7832b04936bbe23f0b84f27ec1d621aaf27455e556801e9aa5e0170a929543a10b39c1847fc290d877186f8d402bdf8b7d1ecb18c58b0175e9dfdd8a166b8dc5c5c01de6f02f4c1f346ccb44905cfc2ad9ad142e9a3fe675acecabb394de8147ddd8a48878711deec7c2e15e13933e09bc7aa8fa3f1c91729b95738caf4b1675b5bea731f06c8f4c78fe3d5f162057c1aba0117216f094a1fe6c541b6e5fb26fcefe2d0f6850a1045eb2bcc3c9c4fbf33e723a507c53d7f3ab45efa6ad5dbb263cb847d7e6e4e0973827423ffe95aec634f03615949d8b8357c9c8fbe1731717925fb6b76d0d7ea80c01676b9bdd3d735deb573bc0d230b5dfc7c1ba232b82c1da63aa384e959461794b851444f8c528fa3428695bd09398a1e7ba23baa4153bb50dfa3f15221a04b156af401d03366c5840fef6150f0e2f8626b131fb01adfe60180f06c753d897889caca4d83480c5b7565e17478fcd6206711e8c59ea332236c59da87bf63cd58bf147083871f6c85a988f5209091f6e1ddd2bd8b4ee820c791ab260812f2e41487067e53ba8331d3b96b20e23a26d14a5a72c34b9bf190229b0db090470011ea855914dd9e4e54909f3ed91e68b38dd4f750fbf3732c02d0d2ceb155684d5dc5c8329007a0b18ea76d16e5f8042940c59bc1bff45b521c4f0b304c6dc71e6f821cb6459228d5fc9f2abaf32a2788c4c375f1242997da5c7a9fcb8e67b92cef71f92579876250737256b07a0e1224abed07c3bb724b5cd3107dabaeffa72d8048c322bf6acae356b5cc7f2766b2f794589fda5bb1a6c5274e8c66427ce5f6736d86917d6d71a4d56a3096d8e1bbf1d449b4607c2e45a05c6c0a013e22e5f729d31f3af8c23537de08c54618269ef5ff1a3e439ac1756c9f9fe55727c271bbc652df45da6d8cdd2bfac72a011815985d3d471a40a573262e4fef2a5874771a2a686d3f0b6abd08d39f4352e166e0cf0ad68735c6cfe91c74136c380e50893ac39cf5726c3544ec115996e36c4bd756946dc14ef1bb46987fce13d94e1579ae9cbcf88fe116dba938df86164bf9461e9a1126806cf54f066e991607341c8424e45d545aaeda37f339f5db25f50a9029f6f383f8e3972b59a619bdf4c0e39b3fe447b56600f435421ca970d40453db419a68e627f7c9a78926ce38ac7b5cdb65d4d9af25de4942e16b215a2f9f4a5e1d03d4c92ece0878f926187a20cfd975bdf1a495e891c3fc98718bdf6ea901f49660c08c5c62c1ae81ab1efbff6e8d1ace4d273ce87dc9940917e1ab35e0be0ba90a030823982f90187c278ee3c4f699de0c3f915d980b0f1f526187f289a5ce55452f15a4187dc52a1ca28fd509e9f1e04035925a2e581f6e550e3ee20e25584b3f42c13188075c144173cb69c5601cd271e312fa5585ac6c54b8deb625d0df7ea6de00df887a6ed60ca2131c83200343836bcf972a7ae0995f86c3edbf35ff8152731f51ed07b9a883f837cdffd",
+          "nonce": "0x00000000000000000000000d"
+        }
+      }
+    },
+    {
+      "about": "sync 里有 0（第 0 个是算出来的，不存）：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[0,1]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-sync-has-0",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xb1c81c34c4c6c83b934004d22221fd70787cda1e88631f887af6600ff0323995e70201ea0561f09eb9ccb2f9ef0bb165bf2528ef242563759593637cda5b6885a68bab12af07297ef908ae7325d175541b7ebec40649749e4c2bf5eb1cd49136f31680cd6405a59ad132a8fa43fddab70c14996807c67a0015ea2d173e697ea911170d1f7ce2f2adddacfcbb1f3a505cd9c6171896ce02ed49d7c58f3b5616d6a9de75c898b5c3a1b83e689fd7da4c7babae09b67d3463c1fd28e7a7b5068aeb0ad4d0ca443a2dd48c58d4650eafe68ca4a05c3acf33713e0f7e161da5dbd6202d7f319d9c400302dc5f2538503c9ea9b39cf57ebea0878d36e0d5df046a1a43f9c4ed0ab11cb9917a1a26f6b20071c2172aec84ee7971ac5fa347b33d018c4ae63bd2012fed415d7ff47909870fa89bdee1151fa349f1a564683cfa6fa935534c861d756574b0c88815ea3ee56c9ab349dd0cef1834701f65b5459847d4054a3d44845b79d44f3471ee285ed7b5361380dadb5738a12bb9fbf1ba0b58d033d433d537092d45da356f06ab1863e8098b84deb34beea64e567eb7a938e4437ddba6680e72399bbdb6e6fa9b9cd820ca536037f2b70ae05a2a8efe1ce9ce852711079dc944f7221efce7671212eb9630d95c7f4bf40802a6338c778f89c93ffebf50e3808e819e08afabccef67b1d95b6f22a97b8f818f691ffa909d2c862ca234be4e433b98a4f900af8e636d9a11a565b6dc405f535b1b7fdb73b5fac8755a6d9f4cff9cbf2188f80ca83290216c1b84ba6d14bd2694de655a3a47fba01e36a77f61712711813f306e4aac9323a00179c5729d9af13e42a1519d661c78515b0f18b2a48065b736b0edf117c9c45a6b5ee4b608d42ca72428ef50b3da903227b51a0bf221ee6b246727ef4ba73373fee85f747e908c2b8c12f955d9286ea5475bd40c377cc59485104448346a4fd0c9e9bd7a3520188cf1dd7ade657650588b0e6366cf73cdfc7f66b1f7a4bb2b81f9a4bb770608615e84b40a98f6a4d79c1e76b2fdfe3eea55eae14e7d6bf2684661cc5f43868b7c8f40d4dd81a344aac57a0d747aa86158ed22131d1dce20febdd986c4aecc36b32f42851ecccac5b8b130b0540487ff14c9e863387cdcba9ab694fa8155eed95d837d2d1282135872352f6eafcea71c5d9cd8334c07034e084191d5163ff868558cb6ffb7bbbea86fcaba0d4143d0f332fe05f6978f102fae31ea3af58bdf5327694a8d9eb0c6d0e3876f3f3bbbef63db6613b74c43daf874022f0fb61ffc3876525b22dd7707e306f5d1616a887f7b8c49fa8245c0419cb24f287e6152b76eb0e97df6a3b29d85c85826f498e5745bdbe0c1edad9bdf1a75bf9c063e37f4f92dfd9afa1e3ee7247fd815c139964c13e7fb5fbf7ff2a9ea24c6dd39966613874d163f9fbe2b1a044b8c0526ab1ccd0b34476adc0a18a4bf2d298e64d9c6037c052342caa13ab8dc98bdf9120276e52456d8eb282a5bacca2eff5ccb8beefa92b41bc7f8672f1e4cd30e0015cc05b20323d8b5757a420b564dd155945cca032e54eada521b233050904255a305ec6bc60e0b42e00ae439cf5305a4e76006bf8d58f15ba0c7dec168d3a007098b671d299fcd04a112837978676cb72dc2e21113a66cd795ee3a6fa3a80777c60a4ab7287e9a8ecd2ed32c70b95fb5221240bdad4528e37b7fef1cdeca05014e74105e1d5d471c7dcd85cfdd2390b91266a2e40a4c8e0328bc1aac53d9d95ebc0450fbf399e759ec2daeb8acf2625d69932683dbedb0a56130e27130d7505e3a9816a87309",
+          "nonce": "0x00000000000000000000000e"
+        }
+      }
+    },
+    {
+      "about": "EVM 键没写 sync：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-evm-no-sync",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x5aa8d40270ef92da034799fd3bd311cb60c61442448a950a74933effb2bcc90aba64f09a5f6ad7930c131ef8de3bd976e8314a7ddeef3aaac60b7ed14ca9249bb0c3e4147818c0a0ce00a1aaade120f566eaa72c5251e2ad38d238f4087a79f61c212b0713706d772569cce5cae4e3f186880e618c10b2fe56abee9a0c662e0bdc263996359bd55bc198ab00252cdfe4a438770f4b2635b1ea182ea673c5f1b14bf730f73db8549069ff37f9c79616de89f447bcd710362100ce6c05d5630c25a0d37fc31d1f55b1c4690e1c65e363bbdc0d525daff596d9468848d6e75c098a47497784a771def2ab5e78959410eb4f39c80b03bde4a945943feda011e66f0b040ce624b00f558481f258857b841bb22fe61dff5419cf2f370f553194f1341732acd797d74cd779fb741456cdb89bd12f67ba636ae7e8113e4f8c7ad621ae6c36831128347ffe386ba52c81bb0c9286bfd728274b92178c723a16eb144c3ff0e8bccb920effa41099874bbbc6ce1bef490192da142ef68c563b81b933e158cb573f8c9c5defefc3cff5b7305061daf9944bb732ba380b2bfc89ed34bf7c953a858b17ca1c45e15906fa94a858713150b06a0efd80446f75108811d59a833547989cddea5b8414b9650322386af06a4dc93a9a71d787898b6739ece5e43556f9a3cba5af02be36dd06c251ee5c9f58df4806e6c5d9fc6484b13bb9b7efa6aa9377ba6895b6525aea2d64a8acc0f56907a67bf14cda597875ff02eec6cc236d6d4f7eb013b44441322e51d2738da8365a0a39ac5bf7c0d624b1cbda5380ad1ba80721c6600b3206e14c4e99ef7fc4b1a126539da5c3b9c985120d8df827f28d9e7fd78dcd1209fec799a738aced72b784e2e894760cd68cc3f5ddf5dbc2ff38edb149d0855f49b6fbc974ae1128b791f0fe46e2d25f74fbb4699089ccde746fa46c5ccc0ed46d3694f210876a5e51dc16af89ed78b49dec9d407c646f3833e1f46dcb2a9099e6151e0506a83bc5840fbf9dc5c0726c133ca7f42221bd2b94895a5b43714a2d7604e7645d9c2164dbd02857889a80f7878c9580312aef57fb39881967591ed94fa2b2cff08a08897c03ae0af816e866ffa08336da7ef86103c6a03c358c7b2cd225e1e62f8a4409f57bd1265592d9626245de0bf0bca4b86c3e4b2318d90f49f494529465e242da1cdc3f5f42ee13bf429496b4c10de664430530a02ad57e65c082cd2af5158b6915957be5f5ec35df56c6c03684bcd92ea0cb68fbffc526e98effa1e7a92d3215410bd92a3b22a65139c82a353353002ac75bb1118849baa2f290e2fc364514d560a0d6a4942702bad261daca423cef06f489c5bee27f2279ef0d5b49f9187127265c29c6e5c72d8a8181862f45a49f2cab24da8e0e487c4310f4ac13a5ce70ffc5893cd44a276cb1a7843a83f44ea4af6ca1c9c6aa45785ab6b23e517e669763ca2af94d5485096235fc4277730638a179cfc564d72280c2da407e6be533f5531cd561851e2f84b5224e0cba797fc09e7548fd6319ff78a2b4556d56cfd2a98a08547e6136eec6eb366188fac860cd41bdda5add78f9506dc100adb621610ba81f878d51c6a82b5f86e6845e8d14a360ea03c76c00d104533eea8998275bb3c4d78a4e0bb614bcacb35437921a73faed482ed14a255bc7d2e34b71c3b6ff98ca1b97f96a5e1a72af04b569fb0523d6ff0b5a90c6c07e96c1711e8c3b617d9e77240e038c1e03b8eb9a54bd93f41b99588fbed556090d626fa1daccba1211094111233969f79927c6db7d8d",
+          "nonce": "0x00000000000000000000000f"
+        }
+      }
+    },
+    {
+      "about": "chainsOn 里同一个键写了两次：Shape（不让后一个悄悄盖掉前一个）",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"1\":{\"on\":false,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-chain-dup-key",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x5dd98d26406aac7cf4c8f1568f8849e76797d28b6975d2c54d519ef572120d8e232a9d9a83d25cdaba4b0e3f5c55f141e8b150002966b449d752645ed5744bcfba3629cde358d234cb8c5699dcd97e02bacdb5766913914bf4dcbae84b54d704f056bd521fca88bf116febabca166885766fd11d44f43448d0812457f2ffdf2970a2b1ad6b2736b97af66660edb454da684a32be273fe1b964cec272053e8755fc020f765bb0688669301b277df95d99f5f326967e84e6d6c86420918dadf7b4f7361d838c9484da20a7b8f3d53037b2d5df0d8fb587b4efc38d53eb0d8e679fa5b63be0029727aa31eda393db37264621e66ca806ab07b2de8ae825934009c8e0b80d27ecd109023a93851cbae24c6d6129d7bccebce0a34297ae5fc6515fd5bf610521622ccfc6d93329bad8ec130f88a1bba1b0026cb0c9c6101a0b1b465be1ebf159817722df2ab33b137e9a8775fc064efb6018a2f9ca0816b32df3400ea98df92b4f8788ec014ea2b7780b7465cfa7187fb3d5e2ed5a753d8c0aaf4612879aeb3cb21c85fa8e885351b7f8f4ddae4456ab1e4b71034dd4b6fd62b279a436a8f4c27714a99193be19dbd7f12e5b5d22e64e65d9e9408afacdb6aaff1dd40b59834bb29a37ee5d6487f0ca142fd2c8ba390fd99a7eca849971b4446dc44fefdcf175c05089134f77f4cdfc6d95dc5da8a4651e2e84d6f83e87646111ed7ba048a26c42d51e3446d21fef8b0a038caf04e2fbb40d99965b4d25339cdc58e3ddf78decb1f048e5592fa9a71cecd4578fe16c4d2c4219750c7cee40c731d70fe77874ab21597210e8d57b4943e9357e780405284cfb23fa0bf5574d7868576d23a8ebafdb6ed0cedf40f316fd5a68806e7fc208867156f1908ed40efaa04e3166225c0b80f379915870686f7df61fb6d78615945b7a3e800182166650affcd214e1f7034260257f1b548217c137121f659c877eb962086745952301c2f135533fd2dcbec63f9e4f67a656e7cae014153deebc57d77d10984abfdd8daaca33497c7dcf1b5a123fc5bb85acae62881944a492088ce5481a4739959f83f43ed3a44e939ef91b6c9e8103cbda63a180e9bf2542201861243273cc1d7370a586c763fbea80d8ef95377072bc21cddff443af65038b1187d4c6bb2dd8495dcd3d9acb6563e435af7f177bf5fb146697ad1a4592210568860d579cde191888674db50958d3f41c543fed30d97a15117dd8cb27a4c0ed1ba64b6b48716dc980cc47c34349e26558dc3932e133795d6f0e7d3f159b42ff430639c6c5805506b448a75f99e6c0eff91d0e8b272c4a35948a64c24295cd3d41e8a0d89cc68c95b87355bf0b00658f0e60ac5f081cc4225d89143769d1711ed4895c6cbb8f4b0ba710dfe9d10cbd5b600b4c91211d90550386c6d4c1de298316dd57284a929c675f1879c1af6ab5cf1aa65da2558c9f25a39d145b7d7d31d8df9f898d7fde7da848c41176d19f97ab6ac126b3193073be7ea532e3655c943d159eb89c76efb872a2355d3f014c5f71495861c3f27c7907f2e132170797bd5acc494f40c9c86201f449448e803190e34c742a445d662cabce7092d933c4a7f81280401223005e2b00a27d6bb11cd57f22639da28859074835a3eb2e90850a57ecd32fe13894658034dc2b58b6357c93ae6577702139a0cfa9aabb47a8df1292ad51b4407c988dd6afb103ee9c82eef53becdd46372cb7ec1652708335053caa24a5c1648c2c738014fd465f2e33a07abd6ac16da7e405279b9522ca18202ee134267fa518c2a2a980683b0c11824cd969fd823f2b24e052887db3d0c0b2c327cc8ef88c5f0bc5168cc2757114",
+          "nonce": "0x000000000000000000000010"
+        }
+      }
+    },
+    {
+      "about": "导助记词那条带了 path：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"at\":\"1798761700\",\"kind\":\"mnemonic\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-export-mnemonic-with-key",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x0e25af8395edc3554b5a131a026fc1fcd0ae780514bde9828aacf5cf738d0d549e333f7867a047968bfa5fc4209cb96d35439541bdb094fcf92a52a57a017d7997c19ac8dc37d5b41214825bfe92aa2edc8df811b5d34583712a7eb57b659563dcd7c8e75dee8d2118311336323d875fc76f870c2f19b0a8b40f2b2cbdda64b71670ba814bc2a5ed58a9a6462556ab706ddab8356b88824f43bc411493d0823106027de2df42b25f3be5237548774143f665af04f558fbae6cf2b10ceae449ce2c609a4384dc44d0fee0e016e6b41043dd79ebc290ffe3344bcde4df685a90668b8b2f322596fa47ba85615ca0ee0ef62a5661d70bd37204eab6e71ba20e3d3a08889e1c8ccad1746f43d3afa638d76ff2ba14e48a64d39b01e77d97481a0014948e0fb28a199c0d385983911c1a066878157d37878f4b93821710ded433630bd2432faa139ffac3b0e05dc81d5a7d31dc31e2f31ccb97a38c7c0c2778f1fac199dabd40308672b5b50a4b2fd9e6f3179fdcca715b1705ec69bd07f828814f5355deba28fd1f51550ad89e6662831ee02cf9d6ac84841d7acb555d5be2c95072090c50ed3a6ec586cf496b9402d55814c563447ef140338a3826bd49cddbe31f993ff8f75f592877e943db1d0a2b0ee721e5c28200ac76d9fddd23e9b40741851f0b769737a72fce24ec11fed2dd0bf6c1e20d3795e68c323aabd0149964fc6c2502b3bdf9dc9f25e1745a5312b0f7bb38417d096152acc1a57f49e3b3034bc85b002da7967a3a9be9228764ba32abdc47d47ceec18ada9f5d07c15321c110453d8b4a36236d511b32002b7874d60bf07747ff0c5012aad00797a3cdbaac390a18e5b0e47641615ea890c11c0c82c6292fc0f9efcc85ba1a7664cb528451fd021d68bf41b5b8a1e01d7a3be94293ad8773fb9446ccc96b5173776e3880c1885808da944601bdbafb4650f031d8ae9d039c6b6df95c1ba009626d1db8795f51439cc929a3d8fd1b111c5e0e81edeb639028c1df8c82eada4769e8456b183573f4927d226cf81410eea755342bdeef986e36a122168da35a75e9767fc1e838568d1b30440e9599cd1d01ffb1acb03a7ebe206a0cf13d4dd2d27adf278bbd800de452de08b5e1995048c4430d65006a00bd907a7476dba9956ea410828ad8d0453a602fe7f76bf6ce2635905bed67daabe9c2f4aa153924f3cbff93456fbb01865773cd633e827e9048cbab5f4a6b879405d53c10968fd30b94dd2cf92183486099666b32222363b335832a0257a4d9a498373cf14e5148c4d89a403bb484f2d9217279cec03bbe9b5057d2a918170687972c5219c9494c0b463c6b58feaafb6996094358db8852737370f579bc684f8dda89fed292bc749f22c1a05b3b2ef2e6193cf638717cee1271fbaf3816241f90885572278277811ce835b9029ed84473ebb3741f10b39df62234d6a1f93ef63af57663815d3a1ec13b72a94caf43010f4be30e63b4c9783fd203d78aff99f6ec781c13eb1065cbb460a6218f7781d091a597b15160864d7ed397c207a4b3c11eb805a58e6889442d4b9a52b7dc2811a2450f7b7a6997497d03ceb579946d330ec1c89edab60189b59e69d52eb6463a21fd99743f83b9ee49038ba524c780df48003fb3b7be7e49a0a4b31a9e6d53d49a2c9c1c8abd46c2912ba8386942f2615af9a0a296b3345e7d4750ffdc74de86e70189b40572365d4af64794c01dde3f6dad0f11a3e6246725a546c8ea19a340d3992b15c8eeb7a65a092b22a445e69c2def8f4f73891d822b90fce280ae9cba9a19406dc905da2ebec823be8c3c997e54dc3a85d2273b0f3c372ee2788a5330192c2333d9a61027af3cbdf95a20caed0f7b86fe13a38c8d1c90a1ca7def95062ffb6f7482940a3fbd80f2d9792f6513a57fecac2b33251d",
+          "nonce": "0x000000000000000000000011"
+        }
+      }
+    },
+    {
+      "about": "v2 里多一个不认得的字段：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"extra\":1,\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 6,
+        "kind": "Version"
+      },
+      "env": "main",
+      "name": "v2-unknown-field",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xaa5d68bde1fdb4a7fedb9ad1890e1118f0a0c5fe829cdc7cffd39c7fd53d085cf1ce13c82c1adc10a1444304be637552f28e8e6a382fffb9f1d775a79eefed9ae6a9660ca788823b9fb7b166f32f748dd7bff79015f1ff6c9c67a249aca8d1f3f0fb8fe8e61ba7bd07c43ae441523aad933b1a31b503f8b720505f1149be057041d3cd19910ca25a96a3fc5f76cfa6d7a14fccc48b995d29657056c50e6b46766da191027690355ab5b66419e8f349398c57712aebf0e34310d60ac32752a0e5f76a15b67ec362bee70ebdc6b3a165d9b3da7710c720d0cfeb2e8b9842450eafb93e89fd4389b67cae9beee813997958a936a0c5e35e83aab57ccc2615899c16e802b96c4015898880fa0e87a7f53c5f16224a9d5ccca494fe0fcf2f2ff6b45c435a26e9efbb2eecef7a73d1204ad049ee81406f8dfef2607907c5bda598f49bc313031dd4d172b54c04b9a719a458bd6dd35ef7881b1d76b0b2f2b2b2ca823b4a593e6f772f2d3d68bad98de6afb6f5dff0d8576a6c83be0ee806adcaaf64d57e8e6b587436473ac0dd0e322998d4d13bcf77711a5e55d52b206ec6e6665f68bdb3233eca81169e0a0fc2bb9e377d9e6f1bc56d00a7c7deda9a6edc51fa70e7f7e79ac4f0e05e49c8abe1172b67ea479e2e85f9dde1ef5667762c751a3746df0ee3ab0c2af76531e21f4de86244f8939acd69a438a7fd5eb0800981c099ea6f50d3b7070a78276c028e6ef3360ca2841091d9e7bf84da25bf57433f6e59e99282980a47ba628c1e7cdd7464edcc07678c8baf70f78fbdf9dc842881dd5d648763589e0ae01c7f6c2e2f41683e4e09f4f157c4096c5d3124a5a8fc0ae368f4274002fb61e8e2f21b6763dfb00ab2312578b7c8d85ea97f566741f2e918eca11e6d0155907921020f983f83d9b1a399996c72d7d26229914dd0b9196ab38ef7166b0901f5d024e99263791bcedee325cb0c37f83f41d9902cfc6861f6ca002425ab0dc1f864faa43dd72986adc5aea30ea21544c59cbef177ff0957a7f089328958376ab8d76568b28bd494dffb2c7daeca9c8d997d47c8d6436fd5c03f27543c87f978b5762b9ae3e3ecc6c61f7acc1f9ba5ff4bed965ec6230d4ec8a23720fe95ccb98669fad1fe62d0511d3d3e45d23e7fa45500c6f70a65ceec9b7bf276449a40c4ca63bffdb64e9f117a068932b836d65cced8709613eb07765f63d38043d00f50ca9e728531a103962a09fe0985ea1c5ceb588ad109d8dea8e1724d09dd4149218c2bf78c202b8d1b217cf714496272bfe8c7111db9e29dfddb4199a09784533a378fe03f65afde68480bb46d37c7e4db50cca4c0ab70f21a633cd7c8eb7683a4bc0f0e080674104d107a92f6ebec6da89b13792f998fa32f06af5ea5ae1b763d98c23f83725f5f9b15ec6d791154ae716bb3b8bf82fc52ffda588b5ea8301265f3385e8a62667a4a144f68e8b7cb4825e0d21e82c522f9bf275218a06050e0e933a949abbfa4cf727e23e08f054c0599bb189462249f7416b542ee3ba04809a9df443df8fcac1cd327089e0435011ba1706dae9c542272634d71d1dfaac9087bd257ca156046ae697b762299da1fcf536502ca3019621430309e5408917d9b76775047b88ecf3bc7166e135e02c27f743e8e1286ed221406897acae2f026ca0862d867a191223c04778a4896eb06a7a6ec5ccf0787a94105c878cd7f20aaaadbad9da77800f56b02b83c3ccbdd96ada09ee040590ce91641a04e7bc2da5ea77e80c8da311df87df52068d3e5d94eafd4bd1242018f0888b35d859e2aa9a962aee803f5848f157fcb99589e26",
+          "nonce": "0x000000000000000000000012"
+        }
+      }
+    },
+    {
+      "about": "v1 带 chainsOn：Shape（v1 照旧拒未知字段）",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "env": "main",
+      "name": "v1-with-chainsOn",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x2b82fb38261eef6f0c501c6ccfd3f9b6bb7b7edca1100dc4a95b485ed2836502b2b044f6aaa9fceac52064c64777dc34e28830d0c30b719bb53f3a524095ee621d0e68400632f7eb8daadf4b3b92ed94911e0bee1af5338cbd85c9defd827e536162dd6bedf8bbf5f46d6f2e55fae31b2af51496987f9ba26241835519147846a1ce450c5d9eb5634d1fed01e28303e3e4e1e12681df3fd11cfda71e6341c013cab13375b8a64b28a5908f867f8e6d0a7e789809169bba6476c30a1db0cfef29b080a7cd32ceab8f12461d2ba057a5c0b6f495adf37f22af6806850c3331a94d86f97ae93fe6e092fbbc0a90034c131e2fd88bb3ecf0b3a02c5d21c6a40e25c5b8e965db7acb16635c7d19c53248db019519bdd01a027607840a772482759e67b29b93307f13d1ab4d594591ca0687e0a12155f2051b3e445a01cce70a20a68c06570cc0080542f4c37d87fd94a7211aa74069c023fece75a4d21b4b7f35ef93e5721158587fcfb2d48fa402a1a4df9b8cc14ec30c10d9aff8e6d383938be9e2f659e621625b80594eb40bf25f",
+          "nonce": "0x000000000000000000000013"
+        }
+      }
+    },
+    {
+      "about": "v1 的 exports 带 path、address：Shape（v1 只有 at、kind）",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"at\":\"1798761700\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/0\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "env": "main",
+      "name": "v1-export-with-path",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0xda5833a53940ef63836b963bad8920dcb19eebed8dbac4bc7320ad80745eaeca5e103ceabac038daadf549788a7ad07f64c03898e016a85f5218bdcae312ac0b6ed2c580e44dafa54f4aeee0c8ddd557525bf582934d7e5b40b60a5e71a0aff646e4c864ea1e59f0e6f20a71bccd93842898a4cd3d4789fd7824c598c836e70e370db833efb29bd7371d1cfa2bad244b97f1db8805adbac0f6266ebfcddcb9026172a2d34b586b2264bd0101b44a4f49f4057b84b7600c6aca46f5369ced462253b9c76e177225e600395dceed566f7d6c26870f250e12abfa04f4ca7141f0c528abe73fbfbaa3cf9194d8d72062874f5a4a2baed261e75af0a5a653b9a04d1e2b07fe2429118c7be024b46c7415fa37bbdcf3794774c4a25f02c26eb18e35739867369a6f9a48185420b9e31134180e80eb752432f8a1711f53b3ea879f6365e907f40e59018170cfcb6132c5ed1ec389e7477605eeb2ec13ead58bcf6db0466d74275054b162597979903671623e245ad96b6d0c87778466c902a407d49537ba6bbba495e0cc3cfb00315f6ae2931c6cc3be406a53e22c75da16fc5a9e58174378e9e510d775f932c8248ebbd0c27a42eda5af8af663d7843cc9b0303c9cc1ea965bb5d164eac57b3771d79c90cba5e56e4d60518820a804886d870158320b2a1c8e3018115e844452a4793844fc7fe9b94cc2",
+          "nonce": "0x000000000000000000000014"
+        }
+      }
+    },
+    {
+      "about": "v1 有两个钥匙：Shape",
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "decode": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "decodeV1Only": {
+        "code": 7,
+        "kind": "Shape"
+      },
+      "env": "main",
+      "name": "v1-two-keys",
+      "sealed": {
+        "backupId": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "payload": {
+          "ct": "0x794b09e68c3ba71e469ba5d0449d6b937d0550622d2abd9136df91643848e00767f8392078cdea0c64d560547e797fee47344140eae78d884ab03494163144e0d0ed38f3a0e55e03155c78b4ddc64e60e09095b0247300aeaa0dd5d16d51665680f49168cdcfef0677228357d6fab124553bf74bba3045fe1addc81d9046a2727e20736d5cca1f24dd1fa8ee333301113342ed5cf3e863d690055e6cf386a733052b4901776ce8a3ee04817a6c6f49b6448d880a4fa6adc1b2c8dc660a5eb1fbfb421d45ef2a58d5ce28283e1ef4252adff9359e433c512a1144da5dc7f20d9d4db5bfbb76920573cb6d4e60bf97170ccdf5c915288692f782b60e4e87457c24fce482be29153705ac334d9ccc651f9aec46a680da22da633c67be7540c7948a61a34065cd6916d3b7161c3b8ba94e21174da2ce48671e8c01b85023592f060ca581835da549b2f3a1d862794c1c2c26e938fc8d1150768b7b4b2c33e034f40c725d18f2bc1342934fe9fded7bde51db703b6858851fae7ceb4277e8d0b0053c7e4f282d35fbcc6dc73444b0649fca4edeeb0e21115da2983c37cb24502323a4fff0f95fb761a5a8749813f1c77bc26deaa11ea815ecc3c4d224f88be7c830806744a8759e18690d3755d5ca43a0dd14738e35ebada2536111b9de04daa83ac666b3dfade9a6a734797c64520685848a080a8b72cecb6dea4d01c1eef9d4cf019dbd59db4c16beb2d8d313e322b660bdc55e41a6ebcb5d875840dc9efb01b1b135732a5452bc43a2488304781a390a4e3a52baf19329dd5540ec79ac96e8d83e5791c9e132c6e0ffc0c3304bd3f16835c1f70d782565d10728eb461d39cb0e8b82becef118958e0bbb5831b9d2e2ac018f07d45052fa65ee503846d950dcff5e253f8cb3a581a6fd221b9b93b0f84bf1934b143f10f0d4fc5c5f31780512a448ba2c8beeb9e6c6ab222e6ad87493cdd1b9355be2b6b3641951ad6cdc0dcf88c75fd06763e1368d8f1a2847d54af616cc9b013362e5baba3338af7d3e2951f8e679b1d846d4da010bf81851d79640970bdb96885749e7654b11931b09e754cbba41b6f9175d42078a901740ec84e737873c7fbfae771f29dcda0d9b9072a4f3babfd1725658b711968981a54bfca1a346d391dc577d58ac48354f7e5324f508c6ae150114301dfe66c890899f1f15a97940f33e364b848d2182e090ee0939a3b52677ad8799266b1881ea3e72babaceb81ca0e4b24bfc31a3a542790dd85f13b57cb50d0c7c4277d45b9414336391068947f1a2e88d85ab68c66ef2a79132994c13aca49affc9c7c802d467b5a33e77953a083d32f89afdabfaf6edb161a32b8a7b280de0ad9b28a1345c543fd0e4697a53c711ea8312c5c03a1423ccf5f97385d718fb0e09516a3ee4331677920408a009696272f3d58d41e1668f1afaf03855810aeeedd99a913cc16b92b93578dfb189a6584fe9b56e5618d5bccd2072460c0393243b65cd52ecab90161543788c9360a9c7f880f8435f849e76e010aacbc540cf9849a752df8b9e4e7ef5af6f289aabdc76220d539b20257a7f700d3c7228f100553077adfb0343b63cd46b56a3b0bb047d7af3996c31d71153c278987457c872a7c05af47f4ff3690658c4de4a090b87442109020fa762f7a33626150a8a2d006a62645617ff06c5867856e66fb1830b3dd085d847c48330a3e8bf3c643d763d35a59a2b416df0313f083fda561f9e1d5b342645f50d7d3f8507f8f1be195f3c9d6c75b543166c96b4dedb551e7b1bee636e87e5a55305b57328fedb166f3037a4dcae",
+          "nonce": "0x000000000000000000000015"
+        }
+      }
+    }
+  ],
+  "description": "《首发钱包》2.6 五、十二、十四 ②⑦、附 1：备份内容 v2（keys 记全部派生地址、chainsOn 每条链 {on, sync}、exports 带导私钥的 path / address、gen 照抄）。按需升级：只有一个钥匙、chainsOn 空、exports 空照旧写 v1（逐字节和以前一样）。读：v1、v2 都读；只认 v1 的解码器（以前的版本）见 v 2 回 Version；v2 里派生不对的 keys 条目丢掉计数、认不得的链键丢掉计数，keys[0] 照 v1 核。",
+  "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+  "note": "只作测试，永远不能存钱：熵全 0（abandon×11 about），DK = 0x03..0x22，backupId 16 × 0xb2，nonce = 11 个 0 + 条目序号；AES-256-GCM(DK, nonce, 内容, aad = ctxPl(env, backupId))，ctxPl 照附 1。code：0 成功、6 Version、7 Shape、8 Address。chainsOn 链键：EVM 十进制 chainId 串、Solana solana:mainnet / solana:devnet、EGGY 只显示 \"9988\"（测试 \"9989\"）。",
+  "onDemand": [
+    {
+      "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[]},\"9988\":{\"on\":true,\"sync\":[]}},\"evm\":[0],\"sol\":[],\"v\":1}",
+      "build": {
+        "env": "main",
+        "walletNet": "mainnet"
+      },
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"1\"}",
+      "keys": 1,
+      "name": "default-book-single-key-stays-v1",
+      "v": "1"
+    },
+    {
+      "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]}},\"evm\":[0,1],\"sol\":[],\"v\":1}",
+      "build": {
+        "env": "main",
+        "walletNet": "mainnet"
+      },
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]}},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "keys": 2,
+      "name": "second-address-synced-on-bsc-v2",
+      "v": "2"
+    },
+    {
+      "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[]},\"9988\":{\"on\":true,\"sync\":[]},\"999\":{\"on\":true,\"sync\":[]}},\"evm\":[0],\"sol\":[],\"v\":1}",
+      "build": {
+        "env": "main",
+        "walletNet": "mainnet"
+      },
+      "content": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[]},\"9988\":{\"on\":true,\"sync\":[]},\"999\":{\"on\":true,\"sync\":[]}},\"createdAt\":\"1798761600\",\"exports\":[],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+      "keys": 1,
+      "name": "single-key-hyperevm-on-v2",
+      "v": "2"
+    }
+  ],
+  "reseal": {
+    "after": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":\"0x0471f82b76e962d478ef1b1a641e696facf63c88ae0c5cbc5ec24c80c686a5ee5979bc329666be9c482ad9a2b11973839283f4eb4f6a19eb548b106f74580c2d8c\",\"rcSignPub\":\"0x0498efa8bcdd13577a1f5e6278ba3c9c24712f3f859b500a711df188ad84bc0df50207bc12c40c6cbff71f9fbe1e5d12146718c8c32fdb476e49a57bfcd65eaafd\",\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+    "before": "{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"chainsOn\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[1]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[2]},\"999\":{\"on\":false,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"createdAt\":\"1798761600\",\"exports\":[{\"at\":\"1798761700\",\"kind\":\"mnemonic\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"at\":\"1798761800\",\"kind\":\"privkey\",\"path\":\"m/44'/501'/1'/0'\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"at\":\"1798761900\",\"kind\":\"privkey\",\"path\":\"m/44'/60'/0'/0/2\"}],\"gen\":\"eggy-keys-core/1\",\"keys\":[{\"address\":\"0x9858EfFD232B4033E47d90003D41EC34EcaEda94\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/0\"},{\"address\":\"0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/1\"},{\"address\":\"0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A\",\"curve\":\"secp256k1\",\"path\":\"m/44'/60'/0'/0/2\"},{\"address\":\"HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/0'/0'\"},{\"address\":\"Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb\",\"curve\":\"ed25519\",\"path\":\"m/44'/501'/1'/0'\"}],\"origin\":\"generated\",\"rcLockPub\":null,\"rcSignPub\":null,\"secret\":{\"entropy\":\"0x00000000000000000000000000000000\",\"kind\":\"bip39\"},\"v\":\"2\"}",
+    "name": "v2-set-recovery-code-copies",
+    "rcEntropy": "0x101112131415161718191a1b1c1d1e1f"
+  },
+  "source": "cargo run --example gen_dline_keys --features test-hooks（rust/eggy_keys_core/src/ops/vecgen_dline_backup.rs）"
+}

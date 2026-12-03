@@ -1,0 +1,2319 @@
+{
+  "backupId": "0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2",
+  "cases": [
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[]},\"9988\":{\"on\":true,\"sync\":[]}},\"evm\":[0],\"sol\":[],\"v\":1}",
+          "derived": [],
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            }
+          ],
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "v1-old-no-server",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd4f66759209f2ca0f9e8954c8804f2215ae766a65d1574e0b4249b23ff97e8df41120981118bac15a6d65498ece067d0be63507773f563a1bd227f3e15bcc0987d01ccb37d98ff1452d1c6f525e26969385bf6fce0d0b0ce2d4cc4cc0bb00572e0ecb4f7e4312cb67a46b7aa9e9bea3554bed07ff8c97f46571c6e3c39932b7da936e22f5854ffe2bc8490452f8589cfb69a2edc33265029f4274cb4e6738ca06b316753d4816e3924c8428ca2f0a3b8d739532ba632d485f088ab07c1b7c8fe7791abe1ecac0ae91f9070597b7f791d1c0f426d87e499eefe357558ca7a1e34fd324e9ced552d4b09e7c0d5a421fa636aee452ce28cfa33ba3e7be5265d36b0178f9a25efc9990822dee64819a1b5122af5dabb2caa10a3a0c06a29746574ce458946e2ff2461f0638310e41ed763afe72449bc89a59c8a100597565ddd1e694708d748078\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "v1 老账号（keys 只有第 0 个）、没有服务器下标：keys = [first_key]、地址簿默认、不重封"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2],\"sol\":[0],\"v\":1}",
+          "derived": [],
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            }
+          ],
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "v2-chainsOn",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "v2 内容（EVM 0/1/2、Solana 0；chainsOn 关 BSC 且 BSC 同步 1、开 Solana）：地址簿照 chainsOn 重建，没有补派生不重封"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2,3],\"sol\":[0],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 3
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x41c3000ac3c9cad3475c0812f62d5fa6dbca4a969a200fb5493f4699d01ec96b06600fbee07d0fbbb89f919747b7a036e891c7a4f02362ae5cb73975347d4a13ec8104da9f65efedd8071cf6c71f5f171d1827ab8c808291502bad4cc12518d572b43c9e3968d762e9193c83c93f57c7d096161055ec4a1c38142d0ff3fa08fcfc2aa5de995f497e61abf22c6977d6175e272dae1db8c78c18bc8af43e91578592cd28421070a8f93de3bc613fecf3c92af690e3e4739230f30a20fcafe1fea7321d1ae325a0f792afdff1d75ce39495cd38d26207c4628dcf41171de204d276a053162fb0dadfc42e8e617a58211754d6854cd5540c0f76579ae7834dbc392761b1a7320a97f16fbc9de923f71fdb730681797d3c0626dbacbc7d1b1e96a9e7b79178dc8549ba040439e4e9d7ae8c587b4faa19dcca2dcd0393dcb1521f4277315d9680045a51c28dbd8dc6491ed5bf3f1d2645457a70a0c108a733fff39465d1784115c3ebf8336a020827be07ce2d35b06e27c9122aa27e6ab9acdd7d26423f2d6e208803e666276747cad685e3b17bac05d51ead1b3de64eb39b9dffe9c861207cda1fa6064b3a1d59b7a828b1ee45fedffdee8a91fb8adeff0892c090572de43334f630033478be664bb19bdc74ea6285672421d984127174c6c0b7a3a4868dc0701f5aebe49f82b41cdaebf73525a3116d4d67313b74d4f24989b1cb0830e78138a844c8f7dd1924f942d909aadc3ca229cc6a13a8e16b1eed040518a3b9a1bd30b3c466891fef8fe7886dc01ca0603db6bd3c578b4b7688f4c222d499261d955f1ba88f6d8277221fbaf42a2e322df4f879912a581414c772c5e4975f2990ff0ce41f3b86ed09dee3097f17ae8b712f6227e5f15242ab301186fe2e3977358a514cd44b536a1bdc79cd5e808589d97d9959a03a7b0ccbe69c541ecec3f365b1350d0dde982b59e37eac2f9bd4f439d0fa5e86a915762c556eda5a7c8aeefea90a14517feb5a003739094836891de03a2a278c58809455f7b29065cc119f1be4640b34243057782d87478f24691ecaad9e151fbb3621c09634cc963a65f27b2e74e91562840ca294028e340d62690e47548169a398f4a307ea5c758688e6cbfdcd413f87b8c1465477de05adc3145b814e2c5cf83a68a82132be1474ab18a5ef0e1161562bc07ff655cc9de08f9e8a993fea202b0a1027c65e34ec67ce630f99f40e61b90622b3f250c1a70ae4e87782ddce9a5b03ff9dd4c9ec337d17bb3ddf91cdd7ffa64c59b353c075f8f269f1bb2a29bc20ceabe508f12ef04b3ad058954d9f2e8209cfb0bc54d987d648d5863de387\",\"nonce\":\"0x8cc3c13011f0dbb50ae8809c\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.v1.json",
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            },
+            {
+              "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/3"
+            }
+          ],
+          "payload": {
+            "ct": "0x41c3000ac3c9cad3475c0812f62d5fa6dbca4a969a200fb5493f4699d01ec96b06600fbee07d0fbbb89f919747b7a036e891c7a4f02362ae5cb73975347d4a13ec8104da9f65efedd8071cf6c71f5f171d1827ab8c808291502bad4cc12518d572b43c9e3968d762e9193c83c93f57c7d096161055ec4a1c38142d0ff3fa08fcfc2aa5de995f497e61abf22c6977d6175e272dae1db8c78c18bc8af43e91578592cd28421070a8f93de3bc613fecf3c92af690e3e4739230f30a20fcafe1fea7321d1ae325a0f792afdff1d75ce39495cd38d26207c4628dcf41171de204d276a053162fb0dadfc42e8e617a58211754d6854cd5540c0f76579ae7834dbc392761b1a7320a97f16fbc9de923f71fdb730681797d3c0626dbacbc7d1b1e96a9e7b79178dc8549ba040439e4e9d7ae8c587b4faa19dcca2dcd0393dcb1521f4277315d9680045a51c28dbd8dc6491ed5bf3f1d2645457a70a0c108a733fff39465d1784115c3ebf8336a020827be07ce2d35b06e27c9122aa27e6ab9acdd7d26423f2d6e208803e666276747cad685e3b17bac05d51ead1b3de64eb39b9dffe9c861207cda1fa6064b3a1d59b7a828b1ee45fedffdee8a91fb8adeff0892c090572de43334f630033478be664bb19bdc74ea6285672421d984127174c6c0b7a3a4868dc0701f5aebe49f82b41cdaebf73525a3116d4d67313b74d4f24989b1cb0830e78138a844c8f7dd1924f942d909aadc3ca229cc6a13a8e16b1eed040518a3b9a1bd30b3c466891fef8fe7886dc01ca0603db6bd3c578b4b7688f4c222d499261d955f1ba88f6d8277221fbaf42a2e322df4f879912a581414c772c5e4975f2990ff0ce41f3b86ed09dee3097f17ae8b712f6227e5f15242ab301186fe2e3977358a514cd44b536a1bdc79cd5e808589d97d9959a03a7b0ccbe69c541ecec3f365b1350d0dde982b59e37eac2f9bd4f439d0fa5e86a915762c556eda5a7c8aeefea90a14517feb5a003739094836891de03a2a278c58809455f7b29065cc119f1be4640b34243057782d87478f24691ecaad9e151fbb3621c09634cc963a65f27b2e74e91562840ca294028e340d62690e47548169a398f4a307ea5c758688e6cbfdcd413f87b8c1465477de05adc3145b814e2c5cf83a68a82132be1474ab18a5ef0e1161562bc07ff655cc9de08f9e8a993fea202b0a1027c65e34ec67ce630f99f40e61b90622b3f250c1a70ae4e87782ddce9a5b03ff9dd4c9ec337d17bb3ddf91cdd7ffa64c59b353c075f8f269f1bb2a29bc20ceabe508f12ef04b3ad058954d9f2e8209cfb0bc54d987d648d5863de387",
+            "nonce": "0x8cc3c13011f0dbb50ae8809c"
+          },
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "server-evm3-ok",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+            "family": "evm",
+            "index": 3
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "family": "evm",
+            "index": 1
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 0
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": false,
+            "sync": [
+              1
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/3"
+          }
+        ]
+      },
+      "why": "服务器多 EVM 第 3 个、地址对得上：派生 + 重封（file seq 7 → 8）"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2],\"sol\":[0],\"v\":1}",
+          "derived": [],
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            }
+          ],
+          "skipped": 1,
+          "zero": "restored"
+        }
+      },
+      "name": "server-evm3-bad",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0x51cA8ff9f1C0a99f88E86B8112eA3237F55374cA",
+            "family": "evm",
+            "index": 3
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "why": "服务器说 EVM 第 3 个是另一个地址（第 4 个的）：skipped 1、不派生、不写、不重封"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2,3],\"sol\":[0],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 3
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x4f7316785f57f56dcf3d84d9a9bd8c14ce77d23c9b85230725d13a85b844dda22b3c9fa74a31a78bfe403f6f27050a4a4e49cc6ae8628aeb4f5dbf3646bf760274c02eabac7cab5fc663e03689883c3b45c7259ea3ce320b3818538898b81d39cd7cd0842046fb2a782b7c59449102aad52028fd05faf73fbe87cfebf99b7731e219f8ff1ab70d3d08311fd7378a6e9ad848d2982a4501f8f121a04e1b12c3d408128bfbc5867220b17ca9ab3c4c407cb3bc0168b2ea9894ec92ff7a79cea8209e62abefbaee49180648cd0fcaafad32f20c2b8c328d42f04f192f0cab23c26999b0ac4e803456ac381a62fa45aab39dbea2fd62a84f2ef5b111a24e8b30d8baa735b23ca95d4705f977c18ef87a030d984fa1d81c46ffc7f22d292223eab7347a6f21a89ed7db4a2ca82bf3600f43a86ec421f52db93d869b4e49b873a9db4f609b9723032a49009caf0541a4c9048cf34de50d7354693798a27d4770761a08f1f53c2d368f7ea63d3bb72658391d03214abd292b85cbfbfc133d8e323740bf9cb351d7019925810a7262c13369a41cf10500a37e36ce4d985a1ff3e9a53ea0edc8050826ac4422c167467026ca490a97534057140c8f209fdf41541ea01138c9a026664ed5f1656eb74472e936f218c1806e6432935a3b9d8dc8931306d29fdcbfc679d70d23edbd974b25cd413a0245c89c4456fd7d4d76d54a539dabe6c936911f02c2faf459b794154193632e718b7035d21073ebf284625d57b57d8abab3e2faea012c7aa6c9cda9cb42ea5b75aa61989fdead2ab7992ab79beeb45412dcf11374815b9f0bd9bf8b5a670626d2ac0c95881fb406a4c7dd24bbbd5023f46c704deccb452854387926e779c1db20fbdf3a7488160037fd6254cac60a108f14e5afd556fdeeda9ae71aa8b188295f03d5408279116cab5e67abad0e3a8e389df2e466f9a3042fcac478db97b22c80ac61450c20fae9ab28fbbed967100e37e1a1fddffd668467bae112593716bf4ae82c3b405686e0ab9f899b48ff52eb2b4b9eb6180c03aa613b2d8e961c594b272efa41f5b92461ce4c892f9408de7d2b6ef7b1c2554cb908929b8cf397f8b5a74dc6194616ecaca94f842308763673fdb1523f6944fe068ea8ed7faac7307ae4bccd06633a0a6001782a95d75566554f7dbdc26ae93632b9649f326a755049eca4af221cc206ed40d8ea6a814847a6d0ede0dda7ea79b447951e527749a57ddf7c1a2e697c7e969a05e4d34877cd4e54a0c284c0f65d1800b8fffae6bfcebf60ea1b8a3f1cc81e7537e4cbac4df2ed0e8dd9d5c70112187ebd5436573c484f036905a986f7\",\"nonce\":\"0x1121f7df7eabaf3d58315e46\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.v1.json",
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            },
+            {
+              "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/3"
+            }
+          ],
+          "payload": {
+            "ct": "0x4f7316785f57f56dcf3d84d9a9bd8c14ce77d23c9b85230725d13a85b844dda22b3c9fa74a31a78bfe403f6f27050a4a4e49cc6ae8628aeb4f5dbf3646bf760274c02eabac7cab5fc663e03689883c3b45c7259ea3ce320b3818538898b81d39cd7cd0842046fb2a782b7c59449102aad52028fd05faf73fbe87cfebf99b7731e219f8ff1ab70d3d08311fd7378a6e9ad848d2982a4501f8f121a04e1b12c3d408128bfbc5867220b17ca9ab3c4c407cb3bc0168b2ea9894ec92ff7a79cea8209e62abefbaee49180648cd0fcaafad32f20c2b8c328d42f04f192f0cab23c26999b0ac4e803456ac381a62fa45aab39dbea2fd62a84f2ef5b111a24e8b30d8baa735b23ca95d4705f977c18ef87a030d984fa1d81c46ffc7f22d292223eab7347a6f21a89ed7db4a2ca82bf3600f43a86ec421f52db93d869b4e49b873a9db4f609b9723032a49009caf0541a4c9048cf34de50d7354693798a27d4770761a08f1f53c2d368f7ea63d3bb72658391d03214abd292b85cbfbfc133d8e323740bf9cb351d7019925810a7262c13369a41cf10500a37e36ce4d985a1ff3e9a53ea0edc8050826ac4422c167467026ca490a97534057140c8f209fdf41541ea01138c9a026664ed5f1656eb74472e936f218c1806e6432935a3b9d8dc8931306d29fdcbfc679d70d23edbd974b25cd413a0245c89c4456fd7d4d76d54a539dabe6c936911f02c2faf459b794154193632e718b7035d21073ebf284625d57b57d8abab3e2faea012c7aa6c9cda9cb42ea5b75aa61989fdead2ab7992ab79beeb45412dcf11374815b9f0bd9bf8b5a670626d2ac0c95881fb406a4c7dd24bbbd5023f46c704deccb452854387926e779c1db20fbdf3a7488160037fd6254cac60a108f14e5afd556fdeeda9ae71aa8b188295f03d5408279116cab5e67abad0e3a8e389df2e466f9a3042fcac478db97b22c80ac61450c20fae9ab28fbbed967100e37e1a1fddffd668467bae112593716bf4ae82c3b405686e0ab9f899b48ff52eb2b4b9eb6180c03aa613b2d8e961c594b272efa41f5b92461ce4c892f9408de7d2b6ef7b1c2554cb908929b8cf397f8b5a74dc6194616ecaca94f842308763673fdb1523f6944fe068ea8ed7faac7307ae4bccd06633a0a6001782a95d75566554f7dbdc26ae93632b9649f326a755049eca4af221cc206ed40d8ea6a814847a6d0ede0dda7ea79b447951e527749a57ddf7c1a2e697c7e969a05e4d34877cd4e54a0c284c0f65d1800b8fffae6bfcebf60ea1b8a3f1cc81e7537e4cbac4df2ed0e8dd9d5c70112187ebd5436573c484f036905a986f7",
+            "nonce": "0x1121f7df7eabaf3d58315e46"
+          },
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "server-evm3-lower",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0xf3f50213c1d2e255e4b2bad430f8a38eef8d718e",
+            "family": "evm",
+            "index": 3
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": false,
+            "sync": [
+              1
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/3"
+          }
+        ]
+      },
+      "why": "服务器给的 EVM 地址是全小写：照 address::same 认，keys 写的是种子派生的 EIP-55 那一串"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[1,2]},\"9988\":{\"on\":true,\"sync\":[]}},\"evm\":[0,1,2],\"sol\":[],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 2
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x7e8d113d9c092c52611de8d659763c9cdf8c0c9e5c10dc50c70c9f028dcab715c767243b8d0d933dcabee1b6ac633ee63a595c8fda17c16244c4af0dcf006110f6b2c005d5f5936bcf4f36713dafe5f09f9c7d030e70d41079b63e4dd3a3e2a249996571c6637f7e3af76eaf78264a03dd8122b924646c8d5ea4b33d324c37e9d826ad2ab98f22933ec81fdd27aabd95535ba2c2b442204ab12356ab8736da068832d670f3c5567e99e6c55936fb2210ef6ff0fe14203616f00448276d7d99a89d46c4930c41cb69bc4e3a014a7449eca30824b30d44dd4859adc33f4cac370efe2e15f962faeeb084720e87271a2bc3d2cfe763d142718cf9c14f31bdd1c91b31f2793f29244a22918a633e057165c008f7dfe80b5488f63f13203a41a5873d96845eef4213b2422e82938d6ee2a130f6c344768cc93a3a7d26344e17e6d42b75b61c0c121480b85e329055b8f8414250c61ef707a4acbd8a4b5120aa2a7a868d27c9eb52fccf903aeb9d4db7ee080ef071bcb9b966daf25e921abd15690789cdef0e614f4f453b2920ef8d831f1f8fa2b6bb6f80feb5d796d5a2a05d08ca0b54cd99f14ed0c4a6da35e0cc4caccb8ad2f42a3649be1ebe3065ba5f051492b4bd26e3d7f715e7a2e1cb1412a640ebb3507215d035eeff8a8e116d1027c9acef3afa6da6120ac979370cd0571b073871435a094394933e94d03c00c20f9df0c03f023be4b0a6b2c909f2e19e4dbd9972bce041d9242b14731b064522e2cd2a5d522667f619153ac10aed3b148a70457f5fe4a6580478ced645e40fba540a7c35887e53af519e088eddaf0a5a28e02c410c0b7211ecb06e82e9787708c2363038f64edbc29459aad93c3f45f8b7d633f591936e0cd1a60cd16ff14ee8325fae58c8d39bfd8e296d3653a51a410bca6947d183b6414106f48c58bd99776217c612479392be4257f79b6ea7b4360bb97687166da9b93871084641ab3805aeed788c2a05e9bf0c9d229c90cea3\",\"nonce\":\"0xa65c78efdd76904b040e712c\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.v1.json",
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            }
+          ],
+          "payload": {
+            "ct": "0x7e8d113d9c092c52611de8d659763c9cdf8c0c9e5c10dc50c70c9f028dcab715c767243b8d0d933dcabee1b6ac633ee63a595c8fda17c16244c4af0dcf006110f6b2c005d5f5936bcf4f36713dafe5f09f9c7d030e70d41079b63e4dd3a3e2a249996571c6637f7e3af76eaf78264a03dd8122b924646c8d5ea4b33d324c37e9d826ad2ab98f22933ec81fdd27aabd95535ba2c2b442204ab12356ab8736da068832d670f3c5567e99e6c55936fb2210ef6ff0fe14203616f00448276d7d99a89d46c4930c41cb69bc4e3a014a7449eca30824b30d44dd4859adc33f4cac370efe2e15f962faeeb084720e87271a2bc3d2cfe763d142718cf9c14f31bdd1c91b31f2793f29244a22918a633e057165c008f7dfe80b5488f63f13203a41a5873d96845eef4213b2422e82938d6ee2a130f6c344768cc93a3a7d26344e17e6d42b75b61c0c121480b85e329055b8f8414250c61ef707a4acbd8a4b5120aa2a7a868d27c9eb52fccf903aeb9d4db7ee080ef071bcb9b966daf25e921abd15690789cdef0e614f4f453b2920ef8d831f1f8fa2b6bb6f80feb5d796d5a2a05d08ca0b54cd99f14ed0c4a6da35e0cc4caccb8ad2f42a3649be1ebe3065ba5f051492b4bd26e3d7f715e7a2e1cb1412a640ebb3507215d035eeff8a8e116d1027c9acef3afa6da6120ac979370cd0571b073871435a094394933e94d03c00c20f9df0c03f023be4b0a6b2c909f2e19e4dbd9972bce041d9242b14731b064522e2cd2a5d522667f619153ac10aed3b148a70457f5fe4a6580478ced645e40fba540a7c35887e53af519e088eddaf0a5a28e02c410c0b7211ecb06e82e9787708c2363038f64edbc29459aad93c3f45f8b7d633f591936e0cd1a60cd16ff14ee8325fae58c8d39bfd8e296d3653a51a410bca6947d183b6414106f48c58bd99776217c612479392be4257f79b6ea7b4360bb97687166da9b93871084641ab3805aeed788c2a05e9bf0c9d229c90cea3",
+            "nonce": "0xa65c78efdd76904b040e712c"
+          },
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "gap-server-has",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27435f20d18585fc6e99561c0efc83a63aaff51e372307c044194d5e8d31fa7970eedffff73c2aad4ad48cd48b5a4d82aacd9773a6ca806c22b3fe19af748908015ef6039de975b0ad806a2f45dd1076960e203ddf6bde1d786a0a57f1875ec332f07a053f9a638176b72e650f175cc6f92c116d93f0790cc7178beda596e0320386b7f7dd94d4a132cf346fabc0c00b36cb87b7e912950db1d5931881e3dc2a3d4c4921c760f4d543c01dd2e038b5f5ea40369629472deba84cbfccc3c22feb62da9b094d30ef0cefead8ab18671302a692454317aa19c06b3ae00b46547624571ea03028ae2d15d9c8dd650c2379b1fff26fb1fa775c5feaaa9761fb908078bd5f047eaffac59386f683d727466d51a748aaf682906e404865a3eca90cb4fc6849e7a67fe932b3db771d66881c24b6e5d3a82598aa5246d506063dca04640f0bfed96ac0f699839746731c3e3b031d9a205dc1a966b2d69705bb89676cf30dad5ea4dbb6a301723a467c4ce2448b16fb66cd65a3b2b4fac5aef87f14c622f5a7a18f874766ecf459988e1e8461b4764a383a0809c1ca6655250ff9e6a2cdefe68f99f60b9c53694668d1eb1da3a86d6d99916b97846e7e23dc2f08509c64057aaad6c99e73b8a5e9d2c70908fcee8548cbd93f3766009839fe0a3a790e2068\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "family": "evm",
+            "index": 2
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": []
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": true,
+            "sync": [
+              1,
+              2
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": []
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          }
+        ]
+      },
+      "why": "同步下标里有（BSC 同步 1、2）、内容 keys 没有第 2 个、服务器有：先补派生并进去，BSC 的同步 [1, 2] 保住"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":true,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]}},\"evm\":[0,1],\"sol\":[],\"v\":1}",
+          "derived": [],
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            }
+          ],
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "gap-server-not",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27435f20d18585fc6e99561c0efc83a63aaff51e372307c044194d5e8d31fa7970eedffff73c2aad4ad48cd48b5a4d82aacd9773a6ca806c22b3fe19af748908015ef6039de975b0ad806a2f45dd1076960e203ddf6bde1d786a0a57f1875ec332f07a053f9a638176b72e650f175cc6f92c116d93f0790cc7178beda596e0320386b7f7dd94d4a132cf346fabc0c00b36cb87b7e912950db1d5931881e3dc2a3d4c4921c760f4d543c01dd2e038b5f5ea40369629472deba84cbfccc3c22feb62da9b094d30ef0cefead8ab18671302a692454317aa19c06b3ae00b46547624571ea03028ae2d15d9c8dd650c2379b1fff26fb1fa775c5feaaa9761fb908078bd5f047eaffac59386f683d727466d51a748aaf682906e404865a3eca90cb4fc6849e7a67fe932b3db771d66881c24b6e5d3a82598aa5246d506063dca04640f0bfed96ac0f699839746731c3e3b031d9a205dc1a966b2d69705bb89676cf30dad5ea4dbb6a301723a467c4ce2448b16fb66cd65a3b2b4fac5aef87f14c622f5a7a18f874766ecf459988e1e8461b4764a383a0809c1ca6655250ff9e6a2cdefe68f99f60b9c53694668d1eb1da3a86d6d99916b97846e7e23dc2f08509c64057aaad6c99e73b8a5e9d2c70908fcee8548cbd93f3766009839fe0a3a790e2068\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "同步下标里有第 2 个、内容和服务器都没有：只去掉这个下标，BSC 链和开关保住（from_content 会整条丢）"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[]},\"196\":{\"on\":true,\"sync\":[]},\"4663\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"999\":{\"on\":true,\"sync\":[1,2]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2],\"sol\":[0],\"v\":1}",
+          "derived": [],
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            }
+          ],
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "server-chains",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverChains": {
+          "1": [
+            2
+          ],
+          "12345": [
+            1
+          ],
+          "4663": [],
+          "56": [
+            1,
+            2
+          ],
+          "999": [
+            0,
+            1,
+            2,
+            7
+          ]
+        },
+        "walletNet": "mainnet"
+      },
+      "why": "serverChains：备份没提到的 HyperEVM 照开、同步取 服务器 ∩ 已知 EVM 去 0（[0,1,2,7] → [1,2]），Robinhood 照开；备份关的 BSC 照关；这个构建不认的链键不收；没有补派生不重封"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[3]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2,3],\"sol\":[0],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 3
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x09912139abe9af6eca00f4e4fd9cb598e26fc63d3a1124b370553ab550277961e4eaa375c905e926a1f891158d1e0bac0961e9338d663f02dcf03a657da989ae73c2c71abf67633a4fef2c8ad924444bef7c9075716789c2d4f6c6efea6b7394ef826d819824197734317a2ca059b823fabebbd2bbe155e36c803ecdf3a531adc357f0e6bae8b011742ebccfa344af87598972da102fc3fc218346dbfc32e75b614cb274f5a2ed158096c72dcbf2cc531dee592fcb1e7cbaa7767f9d9d5cd8cce26cac6c1bd415a59954f83fc91178a3305781712e9a828fa88332f30d04041d30c2ff027a2b4397a3132ffbc7f5dcaae6af02f655f22e4ec3285d75a9cd4797c7fb03d291e327ae7da84dab2046c742c568c5a7d142bbd5ce68452683376f82bbff4fb50b11f2aef15a63611c06cc7756e680797a0b6e0c212550c39b31b8ce5623d4a9af5694ba2663e78039941dfa9888082321aeacae28b4d94168f73781861db60a5c7cd89d5671b65eacdd481cefd49537403c959bf9453d8854edd5708a5415c3633a0aa7ebf0e79807822faa7eeffc0ab18ed3b0ec6d5c0bd9c37af95d6b3226193983677428bb89ab9f5fb5bb771e8c8f22f72ba102a8949f592d60383b01d6de833d4c65598d68c46209da2ffe55429de4cbdcfd6890f16e05a52215c7c4f26e08dcbc4e97b2161c8b8542377a8f34d6f6c476ae7171869fde819486a6f3cbbe7cdd5e14ea435ef0446c15cf98c92b865e5109ebae57301d90a6ea7a12881a0b3124dc4e5480c63508e94dc5f0bd6d740f5884e788f80d92e7f3193b6ee0977d0e2a521e5d06fdcc062dd3442a7303f9fec0b1d53a9896a0061c7ea530bd2d33eebcb42ed7427ace359f23d044814834e7f8836d7c4c68135f9b804b1cabc52f2f47c57886b214dacafd2f4639d810ad5c29d2d05e87e154768491f1dc68639d26d9df58d84085cbb0793afdd870b16ea58fb23dcfa4b07e0657694fa3d0c218311d6437f0d7940bfe60c241f5ec9b48a4458d9cc0da92f2f6bb7e7a5d60e8910f705a823694fe9914ac47a34dc69d339baa77f2ae69df504e7b236314d8bdd9a5064f603167c17261682b0e4de992bb62811fc2f30ada376efd012dba2b8eb5a9b5ac3161be3778dff3089484dadaa030784022840c07c8b04a8321f740db887656a77aa0fee57d6775e5b0e14ca23970a0532017c8f87f6cddddd496808375c3a06a5b333eb5be68821d6203988fbfca0297fce7648e1e90feed2b6e794d331ab9cdf0e8bf1e1582a1048ac8c1cb884ed310083e1ef60dd2bf9ab1a0c3857cc057ff0f77b23cf5e43aab859a146656d5\",\"nonce\":\"0x687190219282aab19e9b22ec\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.v1.json",
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            },
+            {
+              "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/3"
+            }
+          ],
+          "payload": {
+            "ct": "0x09912139abe9af6eca00f4e4fd9cb598e26fc63d3a1124b370553ab550277961e4eaa375c905e926a1f891158d1e0bac0961e9338d663f02dcf03a657da989ae73c2c71abf67633a4fef2c8ad924444bef7c9075716789c2d4f6c6efea6b7394ef826d819824197734317a2ca059b823fabebbd2bbe155e36c803ecdf3a531adc357f0e6bae8b011742ebccfa344af87598972da102fc3fc218346dbfc32e75b614cb274f5a2ed158096c72dcbf2cc531dee592fcb1e7cbaa7767f9d9d5cd8cce26cac6c1bd415a59954f83fc91178a3305781712e9a828fa88332f30d04041d30c2ff027a2b4397a3132ffbc7f5dcaae6af02f655f22e4ec3285d75a9cd4797c7fb03d291e327ae7da84dab2046c742c568c5a7d142bbd5ce68452683376f82bbff4fb50b11f2aef15a63611c06cc7756e680797a0b6e0c212550c39b31b8ce5623d4a9af5694ba2663e78039941dfa9888082321aeacae28b4d94168f73781861db60a5c7cd89d5671b65eacdd481cefd49537403c959bf9453d8854edd5708a5415c3633a0aa7ebf0e79807822faa7eeffc0ab18ed3b0ec6d5c0bd9c37af95d6b3226193983677428bb89ab9f5fb5bb771e8c8f22f72ba102a8949f592d60383b01d6de833d4c65598d68c46209da2ffe55429de4cbdcfd6890f16e05a52215c7c4f26e08dcbc4e97b2161c8b8542377a8f34d6f6c476ae7171869fde819486a6f3cbbe7cdd5e14ea435ef0446c15cf98c92b865e5109ebae57301d90a6ea7a12881a0b3124dc4e5480c63508e94dc5f0bd6d740f5884e788f80d92e7f3193b6ee0977d0e2a521e5d06fdcc062dd3442a7303f9fec0b1d53a9896a0061c7ea530bd2d33eebcb42ed7427ace359f23d044814834e7f8836d7c4c68135f9b804b1cabc52f2f47c57886b214dacafd2f4639d810ad5c29d2d05e87e154768491f1dc68639d26d9df58d84085cbb0793afdd870b16ea58fb23dcfa4b07e0657694fa3d0c218311d6437f0d7940bfe60c241f5ec9b48a4458d9cc0da92f2f6bb7e7a5d60e8910f705a823694fe9914ac47a34dc69d339baa77f2ae69df504e7b236314d8bdd9a5064f603167c17261682b0e4de992bb62811fc2f30ada376efd012dba2b8eb5a9b5ac3161be3778dff3089484dadaa030784022840c07c8b04a8321f740db887656a77aa0fee57d6775e5b0e14ca23970a0532017c8f87f6cddddd496808375c3a06a5b333eb5be68821d6203988fbfca0297fce7648e1e90feed2b6e794d331ab9cdf0e8bf1e1582a1048ac8c1cb884ed310083e1ef60dd2bf9ab1a0c3857cc057ff0f77b23cf5e43aab859a146656d5",
+            "nonce": "0x687190219282aab19e9b22ec"
+          },
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "server-chains-fresh",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+            "family": "evm",
+            "index": 3
+          }
+        ],
+        "serverChains": {
+          "1": [
+            2,
+            3
+          ]
+        },
+        "walletNet": "mainnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": [
+              3
+            ]
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": false,
+            "sync": [
+              1
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "0xF3f50213C1d2e255e4B2bAD430F8A38EEF8D718E",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/3"
+          }
+        ]
+      },
+      "why": "备份开着的以太坊：只有这一步补派生的第 3 个照服务器的同步（备份写的时候还没有它），备份里有的第 2 个不加"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+          "book": "{\"chains\":{\"1\":{\"on\":true,\"sync\":[4]},\"196\":{\"on\":true,\"sync\":[]},\"56\":{\"on\":false,\"sync\":[1]},\"9988\":{\"on\":true,\"sync\":[]},\"solana:mainnet\":{\"on\":true}},\"evm\":[0,1,2,4,5],\"sol\":[0,1],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 4
+            },
+            {
+              "family": "evm",
+              "index": 5
+            },
+            {
+              "family": "solana",
+              "index": 1
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0xae276051f5d2104753384aa14bd388023dfc4eb2467d892abb689d09aa6388d18103a0e70411451dbb1b578ccd2409f4bfbdfa45681e5310c1169ec8ea445a1429d8906bd3ecd11a385d76c6d17c8f58c2ab2d6beb24c4cbe94b54e99eb8e4cc8017393b50f6272d83fc62690c14a848f1a3966cbe60e2e610849b9c11af508bdcae810ea2f57a28bba4611c41b60ed5522094c86c56c400c7810336883bf49a05d1e6c35392d035fdda943f42b8d897df3080ab64f07ddb01caf7a7cef5c71fab4ede76113cd517104e50c3e4a3fb39103cd25911f9ebda80bcb8cb0bce2eded7f3abab292f4789ea656760065f80ab9f2c35668f9cebd740ea0d6bfeb319d077dd13f53c22b3aa2aa33294db624de1961624ab63fab2aba57b3cb83cc9fea41e6a359dcd825ccbab6ef646168204fdc152dd2093b840026ff3edb650ef8657956ae26c5b6d8b26bdf9d62e2f643f03010725a6df3480457f8d69439db347a0de14b3d0004c19d2ab38513c76663674bc483142689eac3db331d491b77f576acdd2409e87de29cc680a3ed1f7ac45994560dea879a0418d5e96cc1a08812a72fcae1cde5d90c25a2b25cbf0c360c8ed8ef15fe43869e02ea07bc0ba68f7084bd69244d4f7588acbcc45edd7f5524d5d3b63633ab2fb262064007b5f0aa3c77118e0b916aaa761f9dca43e1fc4c44c41f13f5ec2851c52fce12ec87dc130c5194151725dc3d1fb4089bb2261b7ef01b07395bb2a71d7551abdedb1d5e36f9b4ebfb3c2efcd82316a7c0aeab9706cbea1d558adbe2ad7e6f1dad816ed7bb930754ff67c774a2fa56b576471e88e231fd948cab2d5c887a62371fd7994ce6733d732c7d9b94a1060d2c30dd5beed0d48bafab02f5338dcfef483afde5d55c711b9db837e0d42d91804dd7425d7e9770b6f9d7caf12234f5b4e0f9e61be8269c13d102e00484104b8bf2faf23f0e2cb14a9f27a5130675018602d83f4c03df571b571496d93a753c09b9233b3df5ee1e28fa9fad941f77fa670c64f270360be9bc804beb7d5ab77922b609aeeb2a325df915772ef961dc626fd143b211e5ce22db06921eead9c2ff7c1f3e17face608eb46d23311cd99d558fc4f197c6d6e25350da8a5d65fec8c3884d8b6267ac0a26c4b7da26d162ce9b44738d977c141f6512438f601032c8371b86f7761965106abc04e949564ca9dc3e7b57473a28be376fb8e5d0c57e5ce26b1b46d270df798c00e0068273c9e3e0e4757f6f1d9ec0adfcc75c9eac0beaf0dd2155bb56e11f3c9e2aae9ea39d87fd8f8c8a74828a94b1862667dd74ea9c3fa9c402c5d4f5b1ed0cfdffd6b87073181c4fa713d19a5b61782cb4f2d2ee159e74d70b80e7599c26869c6720532b55fde58f8aa194a3fbc5732c73c05a9c9d37354ce092fbdb51bb62adae8c383a5eee41be87e9be36c6a5297091bc9e6a004b5251af7811e1cebc4140af02da6e9b0bf5f579db13b8e69d34c292a2588d43b3ff50f29a4d7c227d6fd3b7c4cb6bea2741c996c73e3562876c03283bad0da41e25ef4fa59fad0413baeaf3264fe047717340292317a02c0b936e3d67c19ad4b56718ec5b5b2f077c4dd30abdd6dfa883d0bed3958f700316b9069c34af0\",\"nonce\":\"0xc58777c81bc55085b4bcd055\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.v1.json",
+          "keys": [
+            {
+              "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/0"
+            },
+            {
+              "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/1"
+            },
+            {
+              "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/2"
+            },
+            {
+              "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+              "curve": "ed25519",
+              "path": "m/44'/501'/0'/0'"
+            },
+            {
+              "address": "0x51cA8ff9f1C0a99f88E86B8112eA3237F55374cA",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/4"
+            },
+            {
+              "address": "0xA40cFBFc8534FFC84E20a7d8bBC3729B26a35F6f",
+              "curve": "secp256k1",
+              "path": "m/44'/60'/0'/0/5"
+            },
+            {
+              "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb",
+              "curve": "ed25519",
+              "path": "m/44'/501'/1'/0'"
+            }
+          ],
+          "payload": {
+            "ct": "0xae276051f5d2104753384aa14bd388023dfc4eb2467d892abb689d09aa6388d18103a0e70411451dbb1b578ccd2409f4bfbdfa45681e5310c1169ec8ea445a1429d8906bd3ecd11a385d76c6d17c8f58c2ab2d6beb24c4cbe94b54e99eb8e4cc8017393b50f6272d83fc62690c14a848f1a3966cbe60e2e610849b9c11af508bdcae810ea2f57a28bba4611c41b60ed5522094c86c56c400c7810336883bf49a05d1e6c35392d035fdda943f42b8d897df3080ab64f07ddb01caf7a7cef5c71fab4ede76113cd517104e50c3e4a3fb39103cd25911f9ebda80bcb8cb0bce2eded7f3abab292f4789ea656760065f80ab9f2c35668f9cebd740ea0d6bfeb319d077dd13f53c22b3aa2aa33294db624de1961624ab63fab2aba57b3cb83cc9fea41e6a359dcd825ccbab6ef646168204fdc152dd2093b840026ff3edb650ef8657956ae26c5b6d8b26bdf9d62e2f643f03010725a6df3480457f8d69439db347a0de14b3d0004c19d2ab38513c76663674bc483142689eac3db331d491b77f576acdd2409e87de29cc680a3ed1f7ac45994560dea879a0418d5e96cc1a08812a72fcae1cde5d90c25a2b25cbf0c360c8ed8ef15fe43869e02ea07bc0ba68f7084bd69244d4f7588acbcc45edd7f5524d5d3b63633ab2fb262064007b5f0aa3c77118e0b916aaa761f9dca43e1fc4c44c41f13f5ec2851c52fce12ec87dc130c5194151725dc3d1fb4089bb2261b7ef01b07395bb2a71d7551abdedb1d5e36f9b4ebfb3c2efcd82316a7c0aeab9706cbea1d558adbe2ad7e6f1dad816ed7bb930754ff67c774a2fa56b576471e88e231fd948cab2d5c887a62371fd7994ce6733d732c7d9b94a1060d2c30dd5beed0d48bafab02f5338dcfef483afde5d55c711b9db837e0d42d91804dd7425d7e9770b6f9d7caf12234f5b4e0f9e61be8269c13d102e00484104b8bf2faf23f0e2cb14a9f27a5130675018602d83f4c03df571b571496d93a753c09b9233b3df5ee1e28fa9fad941f77fa670c64f270360be9bc804beb7d5ab77922b609aeeb2a325df915772ef961dc626fd143b211e5ce22db06921eead9c2ff7c1f3e17face608eb46d23311cd99d558fc4f197c6d6e25350da8a5d65fec8c3884d8b6267ac0a26c4b7da26d162ce9b44738d977c141f6512438f601032c8371b86f7761965106abc04e949564ca9dc3e7b57473a28be376fb8e5d0c57e5ce26b1b46d270df798c00e0068273c9e3e0e4757f6f1d9ec0adfcc75c9eac0beaf0dd2155bb56e11f3c9e2aae9ea39d87fd8f8c8a74828a94b1862667dd74ea9c3fa9c402c5d4f5b1ed0cfdffd6b87073181c4fa713d19a5b61782cb4f2d2ee159e74d70b80e7599c26869c6720532b55fde58f8aa194a3fbc5732c73c05a9c9d37354ce092fbdb51bb62adae8c383a5eee41be87e9be36c6a5297091bc9e6a004b5251af7811e1cebc4140af02da6e9b0bf5f579db13b8e69d34c292a2588d43b3ff50f29a4d7c227d6fd3b7c4cb6bea2741c996c73e3562876c03283bad0da41e25ef4fa59fad0413baeaf3264fe047717340292317a02c0b936e3d67c19ad4b56718ec5b5b2f077c4dd30abdd6dfa883d0bed3958f700316b9069c34af0",
+            "nonce": "0xc58777c81bc55085b4bcd055"
+          },
+          "skipped": 0,
+          "zero": "restored"
+        }
+      },
+      "name": "scanned",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "scanned": [
+          {
+            "chain": "1",
+            "index": 4
+          },
+          {
+            "chain": "56",
+            "index": 5
+          },
+          {
+            "chain": "solana:mainnet",
+            "index": 1
+          },
+          {
+            "chain": "1",
+            "index": 0
+          },
+          {
+            "chain": "97",
+            "index": 6
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "1": {
+            "on": true,
+            "sync": [
+              4
+            ]
+          },
+          "196": {
+            "on": true,
+            "sync": []
+          },
+          "56": {
+            "on": false,
+            "sync": [
+              1
+            ]
+          },
+          "9988": {
+            "on": true,
+            "sync": []
+          },
+          "solana:mainnet": {
+            "on": true
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/0"
+          },
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/1"
+          },
+          {
+            "address": "0xb6716976A3ebe8D39aCEB04372f22Ff8e6802D7A",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/2"
+          },
+          {
+            "address": "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk",
+            "curve": "ed25519",
+            "path": "m/44'/501'/0'/0'"
+          },
+          {
+            "address": "0x51cA8ff9f1C0a99f88E86B8112eA3237F55374cA",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/4"
+          },
+          {
+            "address": "0xA40cFBFc8534FFC84E20a7d8bBC3729B26a35F6f",
+            "curve": "secp256k1",
+            "path": "m/44'/60'/0'/0/5"
+          },
+          {
+            "address": "Hh8QwFUA6MtVu1qAoq12ucvFHNwCcVTV7hpWjeY1Hztb",
+            "curve": "ed25519",
+            "path": "m/44'/501'/1'/0'"
+          }
+        ]
+      },
+      "why": "scanned：以太坊第 4 个、BSC 第 5 个、Solana 第 1 个照种子派生（不用比）；开着的以太坊当已同步 4，关着的 BSC 不写同步；EVM 第 0 个、不认的链键跳过"
+    },
+    {
+      "expect": {
+        "code": 0,
+        "out": {
+          "address": "0xdDF6112E51a962377C34DC0FC042427C9dE5aC47",
+          "book": "{\"chains\":{\"11155111\":{\"on\":true,\"sync\":[]},\"1952\":{\"on\":true,\"sync\":[]},\"97\":{\"on\":true,\"sync\":[1]},\"9989\":{\"on\":true,\"sync\":[]},\"solana:devnet\":{\"on\":true}},\"evm\":[0,1],\"sol\":[0],\"v\":1}",
+          "derived": [
+            {
+              "family": "evm",
+              "index": 1
+            },
+            {
+              "family": "solana",
+              "index": 0
+            }
+          ],
+          "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x0dd21e0c2a52fbeaadde8cc6a974983ea3d9077f89a49a48d02bcfc976163cfb5b90229f4c3bdb4b5256c1ac576760719e75d5050c82226cadfa31516d4cffe5f539db3772dd61d3ef17caabd380d02bd50a4c338ba5f88f7d98e720e80b9876b6eb73eee1187ea25b93f742566e27ef91ae216919cfd43832229e88343b05871d282e20b64716bc2eba2f0b6be158f6b86beff76f63745288b7b190563cc2886dfce55f281be1e4b66efe5b3e9486deec06bec7fbd91e8c5329c7e752545a05fe9dedf7eae8f34a050b7e6186cdb4a18c00dcf90b948c9c9e25a398926e48cee0faeda8a7c24cb938332a978b707272ab38e4997a2bbff0a3a590fba6ae24e6d9bfc2c83e9dd2ed51209bb8ee3153201859da93a37dfd0b21a8812e97a35c3a70a03699f2c3044add1004a32d540be2fc7100324ba6b3b461a62639543f71441cef78c270b9770f17f566d672addfb1d2295c683070136f7a122ba5fefae80bee23c81dbfdf519705e6f1fe2f66652cb18241920eca79f600e8829b1203c1f8101e6e9b419ffbf18471dc1c46b9222699c78a5e1e3c68305d2013a28bc37418f694a1df9cc0042f87d746ffbc31566f48d94ffb5d07532bd61bf51f1f024fb14a1c4d88ce0157a2218b84625ab262bf4cc9a75a9209154aab8e6c3f523e4f3dec3179bb211d498e3d29f4fd20612398040218fbd69da95343a1ca11d3a3eda07aa1128dad0443eaea6c3aa4b76339b637f476d9553ff0c3882b54a8284a9910dcb5e5aaf963a9329f959355c700d4e516258f6d3239fad3946e4e5a9a23dc29067802c94cb9b2d07e5fb06a3c6f310d23febd20ff404e2c724c42c6115e011f43c8516d4164f3bad7d1508e3c88f8220aee3f56e672f2d12f4572ec8312f69122840e7e72650ba319669b3845aada50140d4e5d5de280a6c08b8bb5a8547f4798042c51e525d091be75a0a84cb1ec959481e0608dc27742e307bfada31b1a6d512cff00045563934cecbe8c38c9ecb27b145a25e68f73a375dd6de7fad4efca18f8565656ed8b9972\",\"nonce\":\"0x72b3bd179105613868d689c5\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029c07b239c5d975e77ac1f8c9d1dbc4ea21\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"8\",\"updatedAt\":\"1798761600\",\"v\":\"1\"}",
+          "fileName": "eggy-backup-d2d2d2d2d2d2d2d2.test.v1.json",
+          "keys": [
+            {
+              "address": "0xdDF6112E51a962377C34DC0FC042427C9dE5aC47",
+              "curve": "secp256k1",
+              "path": "m/44'/1'/0'/0/0"
+            },
+            {
+              "address": "0x4CBdA766285321ceecbFaF533Dff2C54e6De4683",
+              "curve": "secp256k1",
+              "path": "m/44'/1'/0'/0/1"
+            },
+            {
+              "address": "DRwr9e1oRDBB2Y4p1VzKR7pmscmDVi6VSGXTNkPEjDup",
+              "curve": "ed25519",
+              "path": "m/44'/1'/0'/0'"
+            }
+          ],
+          "payload": {
+            "ct": "0x0dd21e0c2a52fbeaadde8cc6a974983ea3d9077f89a49a48d02bcfc976163cfb5b90229f4c3bdb4b5256c1ac576760719e75d5050c82226cadfa31516d4cffe5f539db3772dd61d3ef17caabd380d02bd50a4c338ba5f88f7d98e720e80b9876b6eb73eee1187ea25b93f742566e27ef91ae216919cfd43832229e88343b05871d282e20b64716bc2eba2f0b6be158f6b86beff76f63745288b7b190563cc2886dfce55f281be1e4b66efe5b3e9486deec06bec7fbd91e8c5329c7e752545a05fe9dedf7eae8f34a050b7e6186cdb4a18c00dcf90b948c9c9e25a398926e48cee0faeda8a7c24cb938332a978b707272ab38e4997a2bbff0a3a590fba6ae24e6d9bfc2c83e9dd2ed51209bb8ee3153201859da93a37dfd0b21a8812e97a35c3a70a03699f2c3044add1004a32d540be2fc7100324ba6b3b461a62639543f71441cef78c270b9770f17f566d672addfb1d2295c683070136f7a122ba5fefae80bee23c81dbfdf519705e6f1fe2f66652cb18241920eca79f600e8829b1203c1f8101e6e9b419ffbf18471dc1c46b9222699c78a5e1e3c68305d2013a28bc37418f694a1df9cc0042f87d746ffbc31566f48d94ffb5d07532bd61bf51f1f024fb14a1c4d88ce0157a2218b84625ab262bf4cc9a75a9209154aab8e6c3f523e4f3dec3179bb211d498e3d29f4fd20612398040218fbd69da95343a1ca11d3a3eda07aa1128dad0443eaea6c3aa4b76339b637f476d9553ff0c3882b54a8284a9910dcb5e5aaf963a9329f959355c700d4e516258f6d3239fad3946e4e5a9a23dc29067802c94cb9b2d07e5fb06a3c6f310d23febd20ff404e2c724c42c6115e011f43c8516d4164f3bad7d1508e3c88f8220aee3f56e672f2d12f4572ec8312f69122840e7e72650ba319669b3845aada50140d4e5d5de280a6c08b8bb5a8547f4798042c51e525d091be75a0a84cb1ec959481e0608dc27742e307bfada31b1a6d512cff00045563934cecbe8c38c9ecb27b145a25e68f73a375dd6de7fad4efca18f8565656ed8b9972",
+            "nonce": "0x72b3bd179105613868d689c5"
+          },
+          "skipped": 1,
+          "zero": "restored"
+        }
+      },
+      "name": "legal-test",
+      "request": {
+        "env": "test",
+        "expect": "0xdDF6112E51a962377C34DC0FC042427C9dE5aC47",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"test\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d266acc251838becb1726cef917d048097fd7cf1463624e32fe8614d44eb71600147a17f818d4bee281492194cd4f66759209f2ca0f9e8954c8804f2215ae766a65d1574e0b4249b23ff97e8df41120981118bac15a6d65498ece067d0be63507773f563a1bd227f3e15bcc0987d01ccb37d98ff1452d1c6f525e26969385bf6f937178029683b84dc7b9532c2c0ccb4b0c34169b1ad76b0cd99dbea0243ae970838bb3846053cbe0c39932b7da936e22f5854ffe2bc8490452f8589cfb69a2edc33265029f4274cb4e6738ca01a41e6a2a4009fc8d5edb08bb214726967d9b35f67b350d5d0381a76f0e6d8ea17714ee0fe5e3a299c22212d7afa38ac8c0b428886f79a4e1ea69709be7b9b754ca24a9c08444d2a1896d5b420346e13db4e24fd12194bb23b1aff10462856c577fafa508fbcf97d42ab863d79d4d5674a80bace4cdf70d6c0b50b099481e4ee352d27637b24d0645322a5110e3226ee66a578897474bdd73d51449bcf337d74a41b56ee0\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029c07b239c5d975e77ac1f8c9d1dbc4ea21\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0x4CBdA766285321ceecbFaF533Dff2C54e6De4683",
+            "family": "evm",
+            "index": 1
+          },
+          {
+            "address": "DRwr9e1oRDBB2Y4p1VzKR7pmscmDVi6VSGXTNkPEjDup",
+            "family": "solana",
+            "index": 0
+          },
+          {
+            "address": "FHoquQriBL3bdYeYVjT7ntb8jz6s3RhDgKidMn2sZGDq",
+            "family": "solana",
+            "index": 1
+          }
+        ],
+        "serverChains": {
+          "97": [
+            1
+          ],
+          "solana:devnet": []
+        },
+        "walletNet": "testnet"
+      },
+      "resealedContent": {
+        "chainsOn": {
+          "11155111": {
+            "on": true,
+            "sync": []
+          },
+          "1952": {
+            "on": true,
+            "sync": []
+          },
+          "97": {
+            "on": true,
+            "sync": [
+              1
+            ]
+          },
+          "9989": {
+            "on": true,
+            "sync": []
+          },
+          "solana:devnet": {
+            "on": true
+          }
+        },
+        "filePayloadSame": true,
+        "fileSeq": "8",
+        "keys": [
+          {
+            "address": "0xdDF6112E51a962377C34DC0FC042427C9dE5aC47",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/0"
+          },
+          {
+            "address": "0x4CBdA766285321ceecbFaF533Dff2C54e6De4683",
+            "curve": "secp256k1",
+            "path": "m/44'/1'/0'/0/1"
+          },
+          {
+            "address": "DRwr9e1oRDBB2Y4p1VzKR7pmscmDVi6VSGXTNkPEjDup",
+            "curve": "ed25519",
+            "path": "m/44'/1'/0'/0'"
+          }
+        ]
+      },
+      "why": "legal winner、测试路径 × 测试网、v1 内容：服务器 EVM 1、Solana 0 对、Solana 1 不对；serverChains BSC 测试网（默认开）只加补派生的 1、Solana devnet 照开"
+    },
+    {
+      "expect": {
+        "code": 8,
+        "reason": "address"
+      },
+      "name": "bad-expect",
+      "request": {
+        "env": "main",
+        "expect": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "expect 是别的账户：Address，什么都不出"
+    },
+    {
+      "expect": {
+        "code": 8,
+        "reason": "address"
+      },
+      "name": "bad-expect-lower",
+      "request": {
+        "env": "main",
+        "expect": "0x9858effd232b4033e47d90003d41ec34ecaeda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "expect 全小写：逐字比，Address"
+    },
+    {
+      "expect": {
+        "code": 7,
+        "reason": "content"
+      },
+      "name": "bad-keys0",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b480052c232a3a4649060d5b830b3e4f25117a563072ea8a55ef8909384299a3085ef1f5326de0fa2c1cab316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f5e6fe704f0c6f59f37690af658a2b107\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "密文里 keys[0] 被换成第 1 个的地址：解开时就拒（keys[0] 必须等于 address，Shape）；Internal 那一道是第二道"
+    },
+    {
+      "expect": {
+        "code": 3,
+        "reason": "payload"
+      },
+      "name": "bad-ct",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x0cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd4f66759209f2ca0f9e8954c8804f2215ae766a65d1574e0b4249b23ff97e8df41120981118bac15a6d65498ece067d0be63507773f563a1bd227f3e15bcc0987d01ccb37d98ff1452d1c6f525e26969385bf6fce0d0b0ce2d4cc4cc0bb00572e0ecb4f7e4312cb67a46b7aa9e9bea3554bed07ff8c97f46571c6e3c39932b7da936e22f5854ffe2bc8490452f8589cfb69a2edc33265029f4274cb4e6738ca06b316753d4816e3924c8428ca2f0a3b8d739532ba632d485f088ab07c1b7c8fe7791abe1ecac0ae91f9070597b7f791d1c0f426d87e499eefe357558ca7a1e34fd324e9ced552d4b09e7c0d5a421fa636aee452ce28cfa33ba3e7be5265d36b0178f9a25efc9990822dee64819a1b5122af5dabb2caa10a3a0c06a29746574ce458946e2ff2461f0638310e41ed763afe72449bc89a59c8a100597565ddd1e694708d748078\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "备份文件 payload 被改：DK 开不开，Locked"
+    },
+    {
+      "expect": {
+        "code": 5,
+        "reason": "env"
+      },
+      "name": "bad-env",
+      "request": {
+        "env": "test",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd4f66759209f2ca0f9e8954c8804f2215ae766a65d1574e0b4249b23ff97e8df41120981118bac15a6d65498ece067d0be63507773f563a1bd227f3e15bcc0987d01ccb37d98ff1452d1c6f525e26969385bf6fce0d0b0ce2d4cc4cc0bb00572e0ecb4f7e4312cb67a46b7aa9e9bea3554bed07ff8c97f46571c6e3c39932b7da936e22f5854ffe2bc8490452f8589cfb69a2edc33265029f4274cb4e6738ca06b316753d4816e3924c8428ca2f0a3b8d739532ba632d485f088ab07c1b7c8fe7791abe1ecac0ae91f9070597b7f791d1c0f426d87e499eefe357558ca7a1e34fd324e9ced552d4b09e7c0d5a421fa636aee452ce28cfa33ba3e7be5265d36b0178f9a25efc9990822dee64819a1b5122af5dabb2caa10a3a0c06a29746574ce458946e2ff2461f0638310e41ed763afe72449bc89a59c8a100597565ddd1e694708d748078\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "testnet"
+      },
+      "why": "env 写 test、文件头是 main：Env"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "serverAddrs index"
+      },
+      "name": "bad-index-100",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "family": "evm",
+            "index": 100
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "why": "服务器下标 100：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "too many"
+      },
+      "name": "bad-too-many",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 0
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 1
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 2
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 3
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 4
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 5
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 6
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 7
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 8
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 9
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 10
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 11
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 12
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 13
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 14
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 15
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 16
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 17
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 18
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 19
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 20
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 21
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 22
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 23
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 24
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 25
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 26
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 27
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 28
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 29
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 30
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 31
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 32
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 33
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 34
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 35
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 36
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 37
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 38
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 39
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 40
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 41
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 42
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 43
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 44
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 45
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 46
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 47
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 48
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 49
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 50
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 51
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 52
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 53
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 54
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 55
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 56
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 57
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 58
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 59
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 60
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 61
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 62
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 63
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 64
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 65
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 66
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 67
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 68
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 69
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 70
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 71
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 72
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 73
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 74
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 75
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 76
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 77
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 78
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 79
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 80
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 81
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 82
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 83
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 84
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 85
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 86
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 87
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 88
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 89
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 90
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 91
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 92
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 93
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 94
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 95
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 96
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 97
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 98
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 99
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 0
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 1
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 2
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 3
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 4
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 5
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 6
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 7
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 8
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 9
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 10
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 11
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 12
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 13
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 14
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 15
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 16
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 17
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 18
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 19
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 20
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 21
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 22
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 23
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 24
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 25
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 26
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 27
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 28
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 29
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 30
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 31
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 32
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 33
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 34
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 35
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 36
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 37
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 38
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 39
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 40
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 41
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 42
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 43
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 44
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 45
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 46
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 47
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 48
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 49
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 50
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 51
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 52
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 53
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 54
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 55
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 56
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 57
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 58
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 59
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 60
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 61
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 62
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 63
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 64
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 65
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 66
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 67
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 68
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 69
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 70
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 71
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 72
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 73
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 74
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 75
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 76
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 77
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 78
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 79
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 80
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 81
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 82
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 83
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 84
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 85
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 86
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 87
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 88
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 89
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 90
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 91
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 92
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 93
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 94
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 95
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 96
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 97
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 98
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 99
+          },
+          {
+            "address": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+            "family": "evm",
+            "index": 0
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "why": "serverAddrs 201 条：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "too many"
+      },
+      "name": "bad-scanned-21",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "scanned": [
+          {
+            "chain": "1",
+            "index": 1
+          },
+          {
+            "chain": "1",
+            "index": 2
+          },
+          {
+            "chain": "1",
+            "index": 3
+          },
+          {
+            "chain": "1",
+            "index": 4
+          },
+          {
+            "chain": "1",
+            "index": 5
+          },
+          {
+            "chain": "1",
+            "index": 6
+          },
+          {
+            "chain": "1",
+            "index": 7
+          },
+          {
+            "chain": "1",
+            "index": 8
+          },
+          {
+            "chain": "1",
+            "index": 9
+          },
+          {
+            "chain": "1",
+            "index": 10
+          },
+          {
+            "chain": "1",
+            "index": 11
+          },
+          {
+            "chain": "1",
+            "index": 12
+          },
+          {
+            "chain": "1",
+            "index": 13
+          },
+          {
+            "chain": "1",
+            "index": 14
+          },
+          {
+            "chain": "1",
+            "index": 15
+          },
+          {
+            "chain": "1",
+            "index": 16
+          },
+          {
+            "chain": "1",
+            "index": 17
+          },
+          {
+            "chain": "1",
+            "index": 18
+          },
+          {
+            "chain": "1",
+            "index": 19
+          },
+          {
+            "chain": "1",
+            "index": 20
+          },
+          {
+            "chain": "1",
+            "index": 21
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "why": "scanned 21 条：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "serverAddrs family"
+      },
+      "name": "bad-family",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "serverAddrs": [
+          {
+            "address": "0x6Fac4D18c912343BF86fa7049364Dd4E424Ab9C0",
+            "family": "tron",
+            "index": 1
+          }
+        ],
+        "walletNet": "mainnet"
+      },
+      "why": "serverAddrs 的 family 不认：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "restore with family"
+      },
+      "name": "bad-with-family",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "family": "evm",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "和 family 同给：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "restore with family"
+      },
+      "name": "bad-with-refresh",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "refresh": true,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "和 refresh 同给：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "restore with family"
+      },
+      "name": "bad-with-book",
+      "request": {
+        "book": "{}",
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": true,
+        "walletNet": "mainnet"
+      },
+      "why": "和 book 同给（原生不许塞地址簿）：BadInput"
+    },
+    {
+      "expect": {
+        "code": 1,
+        "reason": "restore"
+      },
+      "name": "bad-restore-false",
+      "request": {
+        "env": "main",
+        "expect": "0x9858EfFD232B4033E47d90003D41EC34EcaEda94",
+        "file": "{\"backupId\":\"0xd2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2\",\"createdAt\":\"1798000000\",\"env\":\"main\",\"format\":\"eggy-seed\",\"kdf\":{\"alg\":\"argon2id\",\"mKiB\":\"65536\",\"p\":\"4\",\"salt\":\"0x5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b\",\"t\":\"3\",\"ver\":\"19\"},\"oprf\":null,\"payload\":{\"ct\":\"0x5cd7bcccbea20a1fc7d707e14d2637b056164ce9bf1621ccaa6cd24a097ba5b810331f3d3288f660d44dc66704630610dc68d19cef82492194cd55627d881fd9e55986c854c8954c6107f128786f9507174c0b13b129e569dcec7026b81118ec9d026d6510c9c60f261cf9220b613e172610d96be0f92cb31fce8b5adf2fb88ff14b275a27514c39c7cc8bad648e5b5d169de9bb558fa4102c2306c05e010c07c030b6613ee8d8efbe327ba75dd9cdccea5c6dd3f592da7cb5c180222ab6d603e32bdf1b0c1cec5cc3fb7ff4efd723705d89427a961f326b8054c24578374d08e484449665a7331864dd36d03eac3178184c1ec6ef552724c8e43e58be568be9a695eb7a1b90ecbed2c7c3ea6fd53d08e1a4ef5c7c8ae7b9825a8429e1868544c2a0ce235b48005dbc66f8d546e71c84b233c3e3f65166a66f062cf0a25efc9ae4862c9b17829e6e0273da09fabbceb316285f43e0c30f571daf45952f65e211401d3a2a001eb13538b46a5c8887c873087c60c1aeb674c5ec600f49ebbad979b3f0a724ef4b003aececc68280baf1f572606d27a231abf6f0927f58594490a6e90ff7f17a0ebbf639ef43e184030b789e2d27fbcec1b02bd7e61300844c1237cf58314b54fcc36d89bae683975960013170571dcd2d0e90e02cf687c44fef8c647eae5fc34cebcbc4b70734724d7a53ac528b54e0579235fcd4f8afd1d5a56f1acf3693e7fd8db66750fefa118dd916c2219d600b7f3612098bbe61243713ebb5e78fa9b39d93e448c90029446dd7b01cb1b47f2dc8d533858e6e3f2e8372411b886e0037f381d5977ef7abb6889e114baaa88aa18780b7fac2a296049a6a969f7b85040afa04c338a286cda4b6ff5d21d37e1bd9d876f7ff62724bea6aef387b6d9eb39f8d5fd1651d34be0ae3c27d2184b49117b6246b70662bddd81694e6665b0dc97dc0ca3c0185f0ed448e314e06499a11c4ab6f3d7ef0ac11a3ef6c1dfd328453f92b3bfa8b7a4cf0663792b382a84a747a0bd35e70f83246cf81b53b2690a94d3d4ec9a705f3c784aed84956303db8baf762a69e7f2355b8675765b24357892c40a5c704f8a55cb3bd37fcae4ff1da6e818f65712028d81baecfae384dd8c527a0b607d6bd2bbee97860b68df50566a6962af492655717ff3a8f1a58536dfe5a7ed8ce7c031b3b086711\",\"nonce\":\"0x121212121212121212121212\"},\"pw\":{\"ct\":\"0x6de3332cf53b9237db9c9aef609cef8cef83264cec19c1016ed3189d84fa029ce50ac8bfbbf03f1a98fe8e56537585be\",\"nonce\":\"0x343434343434343434343434\"},\"rc\":null,\"rcLock\":null,\"seq\":\"7\",\"updatedAt\":\"1798000600\",\"v\":\"1\"}",
+        "nowMs": 1798761600000,
+        "restore": false,
+        "walletNet": "mainnet"
+      },
+      "why": "restore 不是 true：BadInput"
+    }
+  ],
+  "description": "addr0b 块 3：eggy_addr_derive 的 restore（找回同一步照备份写全：派生过的地址记录、地址簿；服务器记的 / 扫描扫出、备份里没有的下标照种子补派生）。每例 request 原样交 eggy_addr_derive（DK = dk），expect 是 {code: 0, out} 或 {code, reason}；带 payload 的例子 resealedContent 是用 dk 解开重封内容得到的 keys、chainsOn，fileSeq 是重封后文件的 seq，filePayloadSame = 文件里的 payload 和回包的 payload 一样。",
+  "dk": "0x030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122",
+  "note": "只作测试，永远不能存钱：熵是公开测试熵（全 0、0x7f×16），dk 是测试 DK（字节 3..=34），backupId 0xd2×16；重封 nonce 用 test-hooks 的确定随机数（每例种子 SHA-256(\"addr0b:restore:<name>\")）。",
+  "source": "cargo run -p eggy_keys_core --example gen_addr0b --features test-hooks（src/ops/vecgen_addr0b_restore.rs）；SOURCES-addr-restore-1.md",
+  "wallets": {
+    "abandon-about": "0x00000000000000000000000000000000",
+    "legal-winner": "0x7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f"
+  }
+}

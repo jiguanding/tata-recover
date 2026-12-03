@@ -10,11 +10,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-15-intel: the Intel runner (macos-13 was retired in 2025-12).
-        os: [ubuntu-24.04, macos-14, macos-15-intel, windows-2022]
+        # macos-15: Apple silicon; macos-15-intel: the Intel runner (macos-13 and macos-14 have been retired).
+        os: [ubuntu-24.04, macos-15, macos-15-intel, windows-2022]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: checkout is byte-for-byte (no CRLF conversion, see .gitattributes)
+        shell: bash
+        run: sh ci/checkout_check.sh
       - run: rustup show active-toolchain || rustup toolchain install
       - run: cargo fetch --locked
       - run: cargo build --locked --offline
@@ -25,7 +28,7 @@ jobs:
   offline:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: rustup show active-toolchain || rustup toolchain install
       - run: sh ci/offline_test.sh
 
@@ -39,7 +42,7 @@ jobs:
             target: x86_64-unknown-linux-musl
           - os: ubuntu-24.04
             target: aarch64-unknown-linux-musl
-          - os: macos-14
+          - os: macos-15
             target: aarch64-apple-darwin
           - os: macos-15-intel
             target: x86_64-apple-darwin
@@ -50,17 +53,28 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: a
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: b
+      - name: checkouts are byte-for-byte (no CRLF conversion, see .gitattributes)
+        run: sh a/ci/checkout_check.sh a b
       - run: cd a && rustup show active-toolchain || rustup toolchain install
       - run: cd a && sh release/build.sh ${{ matrix.target }}
       - run: cd b && sh release/build.sh ${{ matrix.target }}
       - run: diff a/dist/SHA256SUMS b/dist/SHA256SUMS && cat a/dist/SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      # Two equal builds can still both be broken (the first run built a Windows binary that opened nothing): run the
+      # built binary itself on every opentool-2 case, on each runner that can run it (all but aarch64 Linux).
+      - name: the built binary gives every opentool-2 case exactly as the vector says
+        if: matrix.target != 'aarch64-unknown-linux-musl'
+        run: |
+          bin=$(ls a/dist/tata-recover-*-${{ matrix.target }}*)
+          py=python3
+          if [ "$RUNNER_OS" = Windows ]; then py=python; bin=$(cygpath -w "$(pwd)/$bin"); fi
+          "$py" a/ci/independent.py "$bin" - a/vectors/backend/vectors/keys/opentool-2.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tata-recover-${{ matrix.target }}
           path: a/dist/tata-recover-*
@@ -70,11 +84,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14]
+        os: [ubuntu-24.04, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
       - run: node --version

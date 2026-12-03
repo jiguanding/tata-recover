@@ -33,7 +33,9 @@ pub(super) const fn zh(f: Fail) -> &'static str {
         }
         Fail::ContentVersion => "备份内容是更新的版本写的，这个版本的工具不认。请下载最新版工具。",
         Fail::ContentMismatch => "备份内容里的地址和助记词对不上，文件被改过，不要使用。",
-        Fail::Internal => "内部错误（不应该出现）。请带上工具版本反馈。",
+        Fail::Internal => {
+            "工具本身出错了（不是你的备份坏了）。请从发布页重新下载、核对签名；还不行请带上工具版本反馈。"
+        }
     }
 }
 
@@ -87,7 +89,8 @@ pub(super) const fn en(f: Fail) -> &'static str {
             "The address inside the backup does not match its phrase; the file was changed. Do not use it."
         }
         Fail::Internal => {
-            "Internal error (should not happen). Please report it with the tool version."
+            "The tool itself is broken (your backup is not the problem). Download it again from the release page and check \
+             its signature; if that does not help, report it with the tool version."
         }
     }
 }

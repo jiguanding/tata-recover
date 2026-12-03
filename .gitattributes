@@ -1,0 +1,6 @@
+# No line-ending conversion for any file: a checkout must be byte-for-byte what was committed, on every system.
+# Nearly everything here is checked by its bytes: the BIP-39 word list is compiled into the binary (include_str!),
+# eggy_recover/sync/core-files.sha256 hashes the key-core sources, the vectors are compared byte for byte, and
+# release builds are reproducible and signed. With Git's default core.autocrlf=true on Windows, a checkout without
+# this file turns every line into CRLF: the word list then gives different words and nothing opens.
+* -text

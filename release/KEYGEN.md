@@ -20,7 +20,9 @@ in three places, which must agree:
 3. the Recovery kit page in the Tata app (fingerprint).
 
 Each release, from a clean checkout of a commit that has that line:
-`sh release/release.sh ~/.config/tata-recover/release_ed25519 [windows binary from CI]`. The script refuses a key that is
+`sh release/release.sh ~/.config/tata-recover/release_ed25519 [windows binary from CI]`. A binary from CI also needs
+`EXTRA_SUMS=<file>` with the `SHA256SUMS` lines that CI job printed (the job that built it twice and ran it on every
+`opentool-2` case); a binary that does not match its line is refused. The script refuses a key that is
 not the committed one, refuses to release without the independent-implementation check (`ci/INDEPENDENT.md`; only
 `ALLOW_NO_INDEPENDENT=1` overrides, and says so in `dist/RELEASE-NOTES.txt`), and checks the signature against the
 committed `release/allowed_signers`. Then upload the binaries, `SHA256SUMS` and `SHA256SUMS.sig` from `dist/`.

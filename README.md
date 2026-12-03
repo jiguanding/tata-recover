@@ -106,6 +106,8 @@ file afterwards. **If you press Ctrl+C while typing the code**, the terminal may
 Exit codes: `0` opened, `1` wrong usage (or text output not going to a terminal), `2` could not open (wrong code,
 damaged file, ...), `3` could not read a file or write the output.
 Every failure has a plain message, and with `--json` a stable code such as `{"error":"wrong-code","outputVersion":"1"}`.
+`internal` means the tool itself is broken (for example its built-in word list is not the published one): your backup
+is not the problem; get the tool again from the release page and check its signature.
 
 ## After you have the phrase
 

@@ -47,7 +47,7 @@ pub enum Fail {
     ContentVersion,
     /// The content opened but its address does not belong to the phrase inside.
     ContentMismatch,
-    /// Anything else from the core (should not happen).
+    /// Anything else from the core, or a broken build (its word list is not the published one). Should not happen.
     Internal,
 }
 

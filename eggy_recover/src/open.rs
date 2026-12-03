@@ -141,13 +141,22 @@ fn parse_any(text: &[u8]) -> Result<file::SeedBackupFile, Fail> {
 /// Checks the file before the recovery code is asked for: a header this tool reads and a recovery-code lock. The same
 /// checks, in the same order, are the first steps of [open], so the result is the same either way.
 pub fn precheck(text: &[u8]) -> Result<(), Fail> {
-    parse_any(text)?.rc.map(|_| ()).ok_or(Fail::NoCodeLock)
+    parse_any(text)?.rc.map(|_| ()).ok_or(Fail::NoCodeLock)?;
+    words_ok(bip39::wordlist_ok())
+}
+
+/// The BIP-39 word list is compiled into the binary (`include_str!`). A build from a changed copy (for example a
+/// checkout that turned its line ends into CRLF) would make other words, and every backup would then look damaged
+/// (`content-mismatch`). Such a build refuses with `internal` before the code is asked for and before any phrase is made.
+fn words_ok(ok: bool) -> Result<(), Fail> {
+    if ok { Ok(()) } else { Err(Fail::Internal) }
 }
 
 /// Opens `text` (the backup file) with `code_input` (the recovery code as typed: spaces, `-`, line breaks allowed).
 pub fn open(text: &[u8], code_input: &[u8]) -> Result<Opened, Fail> {
     let f = parse_any(text)?;
     let (enc, ct) = f.rc.ok_or(Fail::NoCodeLock)?;
+    words_ok(bip39::wordlist_ok())?;
     let mut cleaned = zeroize::Zeroizing::new(Vec::with_capacity(code_input.len()));
     cleaned.extend(code_input.iter().copied().filter(|b| *b != b'\r'));
     let rc = code::decode(&cleaned).map_err(Fail::of_code)?;
@@ -261,4 +270,16 @@ fn check_listed(entropy: &Secret16, env: KeyEnv, k: &RawKey) -> Result<Listed, F
         index,
         status,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_changed_word_list_is_internal() {
+        assert!(bip39::wordlist_ok());
+        assert_eq!(words_ok(true), Ok(()));
+        assert_eq!(words_ok(false), Err(Fail::Internal));
+    }
 }

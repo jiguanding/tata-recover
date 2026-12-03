@@ -7,6 +7,8 @@
 # Tata website download page, the app's Recovery kit page and this repository.
 # Usage: sh release/release.sh <private-key> [binary built elsewhere ...]
 #   e.g. the Windows binary from the CI "reproducible" job (check that CI built it twice with the same hash).
+#   A binary built elsewhere needs EXTRA_SUMS=<file>: the SHA256SUMS lines that CI job printed (copied from its log,
+#   where the same job also ran that binary on every opentool-2 case). Each such binary must match its line there.
 # ALLOW_NO_INDEPENDENT=1 releases without the independent check (written into dist/RELEASE-NOTES.txt; never for 1.0).
 set -eu
 [ $# -ge 1 ] || { echo "usage: sh release/release.sh <private-key> [extra-binary ...]"; exit 1; }
@@ -14,6 +16,15 @@ key=$1
 shift
 [ -f "$key" ] && [ -f "$key.pub" ] || { echo "need $key and $key.pub"; exit 1; }
 for x in "$@"; do [ -f "$x" ] || { echo "missing $x"; exit 1; }; done
+if [ $# -gt 0 ]; then
+  [ -f "${EXTRA_SUMS:-}" ] || { echo "binaries built elsewhere need EXTRA_SUMS=<SHA256SUMS lines printed by the CI job>"; exit 1; }
+  if command -v sha256sum >/dev/null 2>&1; then h='sha256sum'; else h='shasum -a 256'; fi
+  for x in "$@"; do
+    # shellcheck disable=SC2086
+    line="$($h "$x" | awk '{print $1}')  $(basename "$x")"
+    grep -qxF "$line" "$EXTRA_SUMS" || { echo "$x: not the binary the CI job built and checked ($line not in $EXTRA_SUMS)"; exit 1; }
+  done
+fi
 extras=$(for x in "$@"; do (cd "$(dirname "$x")" && printf '%s/%s\n' "$(pwd)" "$(basename "$x")"); done)
 key=$(cd "$(dirname "$key")" && printf '%s/%s' "$(pwd)" "$(basename "$key")")
 cd "$(dirname "$0")/.."

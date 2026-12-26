@@ -77,7 +77,7 @@ fn indices(entropy: &Secret16) -> [u16; 12] {
     out
 }
 
-/// 助记词（空格分开）。容量事先算好。opentool：开源解密工具（eggy_recover）要用，pub(crate) → pub，行为不变。
+/// 助记词（空格分开）。容量事先算好。opentool：开源恢复工具（eggy_recover）要用，pub(crate) → pub，行为不变。
 pub fn mnemonic(entropy: &Secret16) -> Result<SecretString> {
     let mut idx = indices(entropy);
     let mut words: [&str; 12] = [""; 12];

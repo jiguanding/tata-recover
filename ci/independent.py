@@ -28,14 +28,18 @@ def main():
         env["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
     bad = []
     with tempfile.TemporaryDirectory() as d:
-        f, c = os.path.join(d, "backup.json"), os.path.join(d, "code.txt")
+        f = os.path.join(d, "backup.json")
         for case in cases:
             with open(f, "wb") as h:
-                h.write(case["file"].encode("utf-8"))
-            with open(c, "wb") as h:
-                # codeHex: a code file whose bytes are not UTF-8 (raw bytes in hex).
-                h.write(bytes.fromhex(case["codeHex"]) if "codeHex" in case else case["code"].encode("utf-8"))
-            os.chmod(c, 0o600)
+                # fileHex: a backup file whose bytes are not UTF-8 (raw bytes in hex).
+                h.write(bytes.fromhex(case["fileHex"]) if "fileHex" in case else case["file"].encode("utf-8"))
+            # codeMissing: the code-file argument is a path where no file exists (the same path for both programs).
+            c = os.path.join(d, "missing.txt" if case.get("codeMissing") else "code.txt")
+            if not case.get("codeMissing"):
+                with open(c, "wb") as h:
+                    # codeHex: a code file whose bytes are not UTF-8 (raw bytes in hex).
+                    h.write(bytes.fromhex(case["codeHex"]) if "codeHex" in case else case["code"].encode("utf-8"))
+                os.chmod(c, 0o600)
             want = (case["stdout"].encode("utf-8"), case["exit"])
             got_tool = run([tool, "--json", "--rc-file", c, f], env)
             got_impl = run([impl, f, c], env) if impl else want

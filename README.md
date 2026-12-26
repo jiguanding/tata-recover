@@ -3,8 +3,9 @@
 [中文说明](README.zh-CN.md)
 
 Tata Recover opens your Tata wallet backup file with your **recovery code**, on your own computer, **without the
-internet, the Tata app or any Tata server**, and shows the 12-word recovery phrase inside it together with the addresses
-it controls. With that phrase you can move your money to any wallet you choose.
+internet, the Tata app or any Tata server**, and shows the recovery phrase inside it (12 to 24 words; for a wallet that
+was imported from a private key, that key and its pqSeed) together with the addresses and EGGY accounts it controls. With
+that phrase you can move your money to any wallet you choose.
 
 Use it if your phone is lost, the app no longer works for you, or Tata is not around any more. Your money never depended
 on us: the backup file plus the recovery code are enough.
@@ -17,6 +18,10 @@ Published by Oovix Inc., the company behind Tata.
   it in your iCloud Drive (or where you exported it). Any copy of the file works; it is encrypted.
 - **The recovery code**: 28 letters and digits, shown in the app when you set it (it may be written in groups of four,
   like `208H-44RM-...`). Lowercase, spaces and dashes are fine; `O` is read as `0`, `I` and `L` as `1`.
+
+**Which version.** This version (0.2 and later) opens backups in the post-quantum format v3 (header `"v":"3"`). Backups
+written before it (header `"v":"1"`) are opened by the earlier tool, **tata-recover 0.1.x**, which stays on the release
+page; given such a file this version stops with `unsupported-header` and says so.
 
 A backup that only has a **backup password** and no recovery code cannot be opened with this tool: the password lock also
 needs a key held by the Tata server. In that case open the backup in the app, or set a recovery code in the app first.
@@ -86,10 +91,14 @@ at once; if you typed one wrong, press Ctrl+C and start over, and if the termina
 see the Ctrl+C note under the options). Then it prints (to the screen only: when the output is
 redirected to a file or a pipe the tool refuses; use `--json` if you really mean it):
 
-- the **recovery phrase** (12 words, in order), between warnings;
+- the **recovery phrase** (12 to 24 words, in order), between warnings; for a wallet imported from a private key, the
+  **EVM private key and the pqSeed** instead (copy both: the EGGY account keys come from the pqSeed);
+- the **EGGY accounts**: index 0 (derived from the phrase or the pqSeed and checked against the backup) and the ones the
+  backup records, as `eggy1…` and as the 32-byte account id;
 - the **addresses derived from the phrase**: index 0 for EVM chains (the same `0x` address on BNB Smart Chain, Ethereum,
   X Layer and the other EVM chains) and for Solana. These are computed from the phrase, not copied from the file;
-- the **addresses recorded in the backup file**, each derived again and marked if it does not match.
+- the **addresses recorded in the backup file** that derive again to the same address; entries that do not are counted
+  and skipped.
 
 Options:
 
@@ -105,7 +114,7 @@ file afterwards. **If you press Ctrl+C while typing the code**, the terminal may
 
 Exit codes: `0` opened, `1` wrong usage (or text output not going to a terminal), `2` could not open (wrong code,
 damaged file, ...), `3` could not read a file or write the output.
-Every failure has a plain message, and with `--json` a stable code such as `{"error":"wrong-code","outputVersion":"1"}`.
+Every failure has a plain message, and with `--json` a stable code such as `{"error":"wrong-code","outputVersion":"2"}`.
 `internal` means the tool itself is broken (for example its built-in word list is not the published one): your backup
 is not the problem; get the tool again from the release page and check its signature.
 
@@ -113,7 +122,8 @@ is not the problem; get the tool again from the release page and check its signa
 
 Import it into a wallet you trust that supports standard BIP-39 phrases (EVM path `m/44'/60'/0'/0/0`, Solana
 `m/44'/501'/0'/0'`), check that it shows the addresses above, and move your funds to a **new** wallet whose phrase only
-you have seen. Then close the terminal window and clear its history.
+you have seen. Then close the terminal window and clear its history. A wallet imported from a private key: import that key; to get back
+the same Eggy ID in the Tata app later, give the pqSeed together with it.
 
 **Test-environment backups** (file names ending in `.test.v1.json`; the tool says "test-environment backup") use coin
 type 1 paths (EVM `m/44'/1'/0'/0/0`, Solana `m/44'/1'/0'/0'`) on purpose, so wallets such as MetaMask or Phantom show
@@ -126,14 +136,16 @@ type it into websites. Tata staff will never ask for it.
 
 - **The same code as the app.** `eggy_keys_core/` is a subset of the app's key core, copied byte for byte; the list and
   hashes are in [`eggy_recover/sync/core-files.sha256`](eggy_recover/sync/core-files.sha256) and a test fails if any
-  copy differs. Only `Cargo.toml` files, `eggy_keys_core/src/lib.rs`, `prefix.rs` and the `mod.rs` files of `backup/`,
-  `account/`, `sol/`, `recovery/` and `config/` were written for this repository.
+  copy differs. Only `Cargo.toml` files, `eggy_keys_core/build.rs` (turns on the two switches the app's post-quantum code
+  is compiled under), `eggy_keys_core/src/lib.rs`, `prefix.rs` and the `mod.rs` files of `backup/`, `account/`, `sol/`,
+  `recovery/`, `config/`, `pqacct/` and `pqacct/backup3/` were written for this repository.
 - **Offline.** No networking crate in the dependency tree and no networking code ([`ci/offline_check.sh`](ci/offline_check.sh));
   the tests also run with the network cut off ([`ci/offline_test.sh`](ci/offline_test.sh)). The tool reads no proxy
   settings; from the environment it only reads `LC_ALL`, `LC_MESSAGES` and `LANG` for the language.
 - **Test vectors.** `vectors/` holds the app's frozen test vectors the tool is tested against, byte for byte
-  (`vectors/backend/vectors/keys/opentool-2.json`: backup file, code, exact output; `opentool-1.json` is the earlier set). They only contain public test
-  values; never put money on them.
+  (`vectors/backend/vectors/keys/opentool-3.json`, `opentool-4.json`, `opentool-5.json`, `opentool-6.json` and
+  `opentool-7.json`: v3 backup files, codes, exact output; `opentool-1.json` / `-2.json` are the sets of 0.1, which read v1 backups, kept as
+  history). They only contain public test values; never put money on them.
 - **An independent implementation** (`independent/`, JavaScript for Node.js), written separately from the tool and the
   app without looking at their source code, is compared with the tool byte for byte on every vector in CI
   ([`ci/INDEPENDENT.md`](ci/INDEPENDENT.md)); a release is refused when the two disagree.

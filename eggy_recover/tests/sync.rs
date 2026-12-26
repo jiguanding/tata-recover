@@ -1,7 +1,5 @@
-//! The copies stay identical to the app: every file listed in sync/core-files.sha256 is hashed where it lives in this
-//! layout (app repository: frontend/rust/eggy_keys_core/... and the vectors under the repo root; public repository: the
-//! copies under eggy_keys_core/ and vectors/) and must match. In the app this fails as soon as a key-core file the tool
-//! uses changes: re-run `python3 tool/opentool_export.py --update-manifest` and release a new version of the tool.
+//! The copies stay identical to the app: every file in sync/core-files.sha256 is hashed where it lives in this layout (app: frontend/rust/eggy_keys_core/...
+//! and vectors under the repo root; public: eggy_keys_core/ and vectors/). A changed core file the tool uses: --update-manifest and a new tool release.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod common;
@@ -46,7 +44,7 @@ fn manifest_lists_every_copied_core_file() {
     if app {
         return;
     }
-    const WRITTEN: [&str; 7] = [
+    const WRITTEN: [&str; 9] = [
         "lib.rs",
         "prefix.rs",
         "backup/mod.rs",
@@ -54,6 +52,8 @@ fn manifest_lists_every_copied_core_file() {
         "sol/mod.rs",
         "recovery/mod.rs",
         "config/mod.rs",
+        "pqacct/mod.rs",
+        "pqacct/backup3/mod.rs",
     ];
     let src = root.join("eggy_keys_core/src");
     let mut stack = vec![src.clone()];

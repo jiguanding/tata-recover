@@ -3,7 +3,7 @@
 [package]
 name = "eggy_recover"
 description = "Tata Recover: offline command-line tool that opens a wallet backup file with its recovery code"
-version = "0.1.0"
+version = "0.2.0"
 edition.workspace = true
 rust-version.workspace = true
 license = "MIT OR Apache-2.0"
@@ -15,6 +15,12 @@ doctest = false
 [[bin]]
 name = "tata-recover"
 path = "src/main.rs"
+
+# App-only vector generator (examples/ is not exported): it builds v3 backup files with the key core's test hooks.
+[[example]]
+name = "gen_opentool"
+path = "examples/gen_opentool/main.rs"
+required-features = ["eggy_keys_core/test-hooks"]
 
 [dependencies]
 eggy_keys_core = { path = "../eggy_keys_core" }

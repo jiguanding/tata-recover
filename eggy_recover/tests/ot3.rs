@@ -10,9 +10,7 @@
 
 mod common;
 
-use std::ffi::OsStr;
-
-use common::{Tmp, load, s};
+use common::{load, s};
 use eggy_recover::fail::Fail;
 use eggy_recover::msg::{Lang, Msg, t};
 use eggy_recover::tty::keep_typing;
@@ -159,71 +157,7 @@ fn stdin_terminal_prompt() {
     assert_eq!(said, format!("{head}{}\n", keep_typing(Lang::Zh, 8)));
 }
 
-#[test]
-fn stdin_piped_into_the_binary() {
-    use std::io::Write;
-    use std::process::{Command, Stdio};
-    let tmp = Tmp::new();
-    let f = tmp.write("b.json", case_file("full-main").as_bytes(), false);
-    let run = |input: &str| {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_tata-recover"))
-            .args([
-                OsStr::new("--json"),
-                OsStr::new("--lang"),
-                OsStr::new("en"),
-                f.as_os_str(),
-            ])
-            .env_clear()
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()
-            .unwrap();
-        child
-            .stdin
-            .take()
-            .unwrap()
-            .write_all(input.as_bytes())
-            .unwrap();
-        child.wait_with_output().unwrap()
-    };
-    let o = run(&format!("{}\r\n{}\r\n", &CODE[..16], &CODE[16..]));
-    assert_eq!(o.status.code(), Some(0));
-    assert!(
-        String::from_utf8(o.stderr)
-            .unwrap()
-            .contains("12 more characters to go")
-    );
-    let o = run(&format!("{}\n", &CODE[..16]));
-    assert_eq!(
-        String::from_utf8(o.stdout).unwrap(),
-        report::json_fail(Fail::CodeShort)
-    );
-    assert_eq!(o.status.code(), Some(2));
-}
-
-/// Standard input is read straight from the descriptor, a byte at a time: given a file as standard input, the tool
-/// leaves the file position right after the line that brought the code to 28 characters (nothing more is read).
-#[cfg(unix)]
-#[test]
-fn stdin_reads_nothing_after_the_code() {
-    use std::io::Seek;
-    use std::process::{Command, Stdio};
-    let tmp = Tmp::new();
-    let f = tmp.write("b.json", case_file("full-main").as_bytes(), false);
-    let input = format!("{}\n{}\n{}\n", &CODE[..16], &CODE[16..], "x".repeat(9000));
-    let code_in = tmp.write("in.txt", input.as_bytes(), false);
-    let stdin = std::fs::File::open(code_in).unwrap();
-    let mut seen = stdin.try_clone().unwrap();
-    let o = Command::new(env!("CARGO_BIN_EXE_tata-recover"))
-        .args([OsStr::new("--json"), f.as_os_str()])
-        .env_clear()
-        .stdin(Stdio::from(stdin))
-        .output()
-        .unwrap();
-    assert_eq!(o.status.code(), Some(0));
-    assert_eq!(seen.stream_position().unwrap(), 30);
-}
+// Standard input piped into the binary, and nothing read after the code: tests/cli3.rs (0.2 opens only v3 files).
 
 #[test]
 fn older_argon2_version_has_its_own_message() {

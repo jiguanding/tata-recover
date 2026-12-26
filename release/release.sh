@@ -8,7 +8,8 @@
 # Usage: sh release/release.sh <private-key> [binary built elsewhere ...]
 #   e.g. the Windows binary from the CI "reproducible" job (check that CI built it twice with the same hash).
 #   A binary built elsewhere needs EXTRA_SUMS=<file>: the SHA256SUMS lines that CI job printed (copied from its log,
-#   where the same job also ran that binary on every opentool-2 case). Each such binary must match its line there.
+#   where the same job also ran that binary on every opentool-3, opentool-4, opentool-5, opentool-6 and opentool-7
+#   case). Each such binary must match its line there.
 # ALLOW_NO_INDEPENDENT=1 releases without the independent check (written into dist/RELEASE-NOTES.txt; never for 1.0).
 set -eu
 [ $# -ge 1 ] || { echo "usage: sh release/release.sh <private-key> [extra-binary ...]"; exit 1; }
@@ -49,9 +50,12 @@ if [ "$independent" = 1 ]; then
   # The released binary for this machine (Linux releases are the static musl builds).
   host=$(rustc -vV | sed -n 's/^host: //p')
   version=$(sed -n 's/^version = "\(.*\)"/\1/p' eggy_recover/Cargo.toml | head -1)
-  # Always the current vector file: an INDEPENDENT_VECTORS left in the environment must not pick what a release is
+  # Always the current vector files: an INDEPENDENT_VECTORS left in the environment must not pick what a release is
   # checked against (ci/independent.py also refuses a vector set with no cases).
-  INDEPENDENT_VECTORS=vectors/backend/vectors/keys/opentool-2.json INDEPENDENT_REQUIRED=1 \
+  INDEPENDENT_VECTORS="vectors/backend/vectors/keys/opentool-3.json vectors/backend/vectors/keys/opentool-4.json
+    vectors/backend/vectors/keys/opentool-5.json vectors/backend/vectors/keys/opentool-6.json
+    vectors/backend/vectors/keys/opentool-7.json" \
+    INDEPENDENT_REQUIRED=1 \
     TATA_RECOVER="$(pwd)/dist/tata-recover-$version-$(echo "$host" | sed 's/-gnu$/-musl/')" \
     sh ci/independent.sh
 else

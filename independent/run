@@ -1,18 +1,22 @@
 #!/usr/bin/env node
-// Independent reader for Tata `eggy-seed` v1 backup files (recovery-code lock only).
+// Independent reader for Tata `eggy-seed` v3 backup files (recovery-code lock only).
 //
 // Usage: run <backup-file> <code-file>
 // Prints exactly what `tata-recover --json --rc-file <code-file> <backup-file>` prints
-// (see ci/INDEPENDENT.md) and exits with the same code: 0 opened, 2 could not open,
-// 3 could not read a file.
+// (tata-recover 0.2, output version 2; see ci/INDEPENDENT.md) and exits with the same
+// code: 0 opened, 2 could not open, 3 could not read a file. A header `v` other than
+// "3" (such as a v1 backup, read by tata-recover 0.1.x) is "unsupported-header".
 //
 // Usage: run <backup-file> -        (or: run <backup-file>)
 // Reads the recovery code from standard input instead, line after line until it has
 // 28 characters (see readCodeStdin). This way of input is not compared in CI.
 //
 // Written separately from the tool and the app (no code shared or read), from the
-// wallet specification and FORMAT.md. Only Node.js built-in modules are used;
-// secp256k1 and Keccak-256 are implemented here with BigInt. Needs Node.js >= 18.
+// wallet specification and FORMAT.md. Only Node.js built-in modules are used:
+// ML-KEM-768, ML-DSA-65, X25519, Ed25519, SHA-2, SHA-3 / SHAKE256, HMAC, HKDF, PBKDF2
+// and AES-256-GCM come from node:crypto; secp256k1, Keccak-256, bech32 and base58 are
+// implemented here (BigInt). Needs Node.js 24 with ML-KEM and ML-DSA in node:crypto
+// (OpenSSL 3.5); tested with Node.js 24.15 and 24.19.
 'use strict';
 
 const fs = require('fs');
@@ -31,15 +35,16 @@ class Fail extends Error {
 }
 const fail = (code) => { throw new Fail(code); };
 
+const OUTPUT_VERSION = '2';
+
 // ---------------------------------------------------------------------------
 // Strict JSON reader (RFC 8259 grammar). Keeps the first value of a duplicated
-// key and records that a duplicate was seen; records whether any string used a
-// backslash escape.
+// key and records that a duplicate was seen; JSON escapes are decoded.
 
 class JsonSyntax extends Error {}
 
 function parseJson(text, maxDepth) {
-  const st = { dup: false, esc: false };
+  const st = { dup: false };
   let i = 0;
   const n = text.length;
   const bad = () => { throw new JsonSyntax(); };
@@ -61,14 +66,12 @@ function parseJson(text, maxDepth) {
     // text[i] === '"'
     i++;
     let out = '';
-    let esc = false;
     for (;;) {
       if (i >= n) bad();
       const c = text.charCodeAt(i);
       if (c === 0x22) { i++; break; }
       if (c < 0x20) bad();
       if (c !== 0x5c) { out += text[i]; i++; continue; }
-      esc = true;
       i++;
       if (i >= n) bad();
       const e = text[i];
@@ -100,8 +103,7 @@ function parseJson(text, maxDepth) {
         default: bad();
       }
     }
-    if (esc) st.esc = true;
-    return { t: 's', v: out, esc };
+    return { t: 's', v: out };
   };
   const numRe = /-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?/y;
   const value = (depth) => {
@@ -166,42 +168,55 @@ function utf8(buf) {
   return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(buf);
 }
 
+// Nesting deeper than 16 is refused (the outermost object is level 1); the content
+// is read "strict like the header" (FORMAT.md section 4), so the same limit.
+const MAX_DEPTH = 16;
+
 const isObj = (x) => x !== undefined && x.t === 'o';
+const isArr = (x) => x !== undefined && x.t === 'a';
 const isStr = (x) => x !== undefined && x.t === 's';
 const isNull = (x) => x !== undefined && x.t === 'z';
-const noneOrNull = (x) => x === undefined || isNull(x);
 const strIs = (x, s) => isStr(x) && x.v === s;
-const onlyKeys = (o, allowed) => o.keys.every((k) => allowed.includes(k));
-const hasKeys = (o, need) => need.every((k) => o.map.has(k));
+// Exactly these keys (duplicates were refused already, so the counts tell).
+const exactKeys = (o, keys) => o.keys.length === keys.length && keys.every((k) => o.map.has(k));
 
 // "0" or digits without a leading zero, below `limit`.
 function decStr(x, limit) {
   if (!isStr(x) || !/^(0|[1-9][0-9]*)$/.test(x.v)) return false;
   return BigInt(x.v) < limit;
 }
-const LIM63 = 1n << 63n;
+const LIM16 = 1n << 16n;
 const LIM32 = 1n << 32n;
 const LIM64 = 1n << 64n;
 
-// 0x + lowercase hex of exactly `len` bytes.
+// 0x + lowercase hex of exactly `len` bytes (v3 refuses uppercase).
 const hexLower = (x, len) => isStr(x) && x.v.length === 2 + 2 * len && /^0x[0-9a-f]*$/.test(x.v);
-// 0x + hex in either case, whole bytes, at least `min` bytes (`min` may be 0).
-const hexAny = (x, min) => isStr(x) && /^0x(?:[0-9a-fA-F]{2})*$/.test(x.v) && (x.v.length - 2) / 2 >= min;
+// 0x + lowercase hex, whole bytes, at least `min` bytes.
+const hexLowerMin = (x, min) => isStr(x) && /^0x(?:[0-9a-f]{2})*$/.test(x.v) && (x.v.length - 2) / 2 >= min;
 const unhex = (s) => Buffer.from(s.slice(2), 'hex');
 
 // ---------------------------------------------------------------------------
-// Hashes and key derivation helpers
+// Hashes and key derivation helpers (node:crypto)
 
-const sha256 = (...parts) => crypto.createHash('sha256').update(Buffer.concat(parts)).digest();
-const hmac = (alg, key, data) => crypto.createHmac(alg, key).update(data).digest();
 const B = (s) => Buffer.from(s, 'utf8');
+const EMPTY = Buffer.alloc(0);
+const sha256 = (...parts) => crypto.createHash('sha256').update(Buffer.concat(parts)).digest();
+const sha3_256 = (...parts) => crypto.createHash('sha3-256').update(Buffer.concat(parts)).digest();
+const shake256 = (data, len) => crypto.createHash('shake256', { outputLength: len }).update(data).digest();
+const hmac = (alg, key, data) => crypto.createHmac(alg, key).update(data).digest();
+const u16 = (v) => { const b = Buffer.alloc(2); b.writeUInt16BE(v); return b; };
+const u32 = (v) => { const b = Buffer.alloc(4); b.writeUInt32BE(v >>> 0); return b; };
 
-function hkdfExtract(salt, ikm) {
+// RFC 5869 HKDF with SHA-512 (Extract then Expand), as one call.
+const hkdf512 = (ikm, salt, info, len) => Buffer.from(crypto.hkdfSync('sha512', ikm, salt, info, len));
+
+// HKDF-SHA256 Extract and Expand on their own (RFC 9180 needs them separately).
+function hkdfExtract256(salt, ikm) {
   return hmac('sha256', salt.length ? salt : Buffer.alloc(32), ikm);
 }
-function hkdfExpand(prk, info, len) {
+function hkdfExpand256(prk, info, len) {
   const out = [];
-  let t = Buffer.alloc(0);
+  let t = EMPTY;
   let total = 0;
   for (let c = 1; total < len; c++) {
     t = hmac('sha256', prk, Buffer.concat([t, info, Buffer.from([c])]));
@@ -210,14 +225,15 @@ function hkdfExpand(prk, info, len) {
   }
   return Buffer.concat(out).subarray(0, len);
 }
-const i2osp = (v, len) => {
-  const b = Buffer.alloc(len);
-  for (let k = len - 1; k >= 0; k--) { b[k] = v & 0xff; v = Math.floor(v / 256); }
-  return b;
-};
+
+// FORMAT.md section 2: info(keyType, alg, use, chainId, index, gen), 29 bytes.
+const KDF_LABEL = B('EGGY-PQ-KDF-V1');
+const kdfInfo = (keyType, alg, use, chainId, index, gen) =>
+  Buffer.concat([KDF_LABEL, u16(keyType), u16(alg), Buffer.from([use]), u32(chainId), u32(index), u16(gen)]);
+const CHAIN_ID = { main: 9988, test: 9989 };
 
 // JCS (RFC 8785) for the small header objects used in the context values:
-// string values only (they are ASCII hex, names and digits), keys sorted.
+// string values only (lowercase hex, names and digits, all checked), keys sorted.
 function jcs(obj) {
   const keys = Object.keys(obj).sort((a, b) => Buffer.compare(B(a), B(b)));
   return '{' + keys.map((k) => {
@@ -227,36 +243,70 @@ function jcs(obj) {
 }
 
 // ---------------------------------------------------------------------------
-// RFC 9180 HPKE, base mode, DHKEM(P-256, HKDF-SHA256) / HKDF-SHA256 / AES-256-GCM
+// Keys in node:crypto from raw bytes (PKCS#8 / SPKI wrappers)
 
-const P256_N = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
-const KEM_ID = 0x0010;
-const KEM_SUITE = Buffer.concat([B('KEM'), i2osp(KEM_ID, 2)]);
-const HPKE_SUITE = Buffer.concat([B('HPKE'), i2osp(KEM_ID, 2), i2osp(0x0001, 2), i2osp(0x0002, 2)]);
+const PKCS8_MLDSA65_SEED = Buffer.from('3034020100300b0609608648016503040312042280' + '20', 'hex'); // || xi (32)
+const PKCS8_MLKEM768_SEED = Buffer.from('3054020100300b0609608648016503040402044280' + '40', 'hex'); // || d || z (64)
+const PKCS8_ED25519 = Buffer.from('302e020100300506032b657004220420', 'hex'); // || seed (32)
+const PKCS8_X25519 = Buffer.from('302e020100300506032b656e04220420', 'hex'); // || scalar (32)
+const SPKI_X25519 = Buffer.from('302a300506032b656e032100', 'hex'); // || u (32)
 
-const labeledExtract = (suite, salt, label, ikm) =>
-  hkdfExtract(salt, Buffer.concat([B('HPKE-v1'), suite, B(label), ikm]));
-const labeledExpand = (suite, prk, label, info, len) =>
-  hkdfExpand(prk, Buffer.concat([i2osp(len, 2), B('HPKE-v1'), suite, B(label), info]), len);
-
-const bytesToBig = (b) => (b.length ? BigInt('0x' + b.toString('hex')) : 0n);
-const bigTo32 = (x) => Buffer.from(x.toString(16).padStart(64, '0'), 'hex');
-
-// RFC 9180 7.1.3 DeriveKeyPair for P-256: returns { sk (32 bytes), pk (65 bytes) }.
-function p256DeriveKeyPair(ikm) {
-  const dkpPrk = labeledExtract(KEM_SUITE, Buffer.alloc(0), 'dkp_prk', ikm);
-  for (let counter = 0; counter <= 255; counter++) {
-    const bytes = labeledExpand(KEM_SUITE, dkpPrk, 'candidate', Buffer.from([counter]), 32);
-    bytes[0] &= 0xff;
-    const sk = bytesToBig(bytes);
-    if (sk !== 0n && sk < P256_N) {
-      const ecdh = crypto.createECDH('prime256v1');
-      ecdh.setPrivateKey(bigTo32(sk));
-      return { sk: bigTo32(sk), pk: ecdh.getPublicKey(null, 'uncompressed') };
-    }
-  }
-  throw new Error('DeriveKeyPairError');
+const privDer = (prefix, raw) =>
+  crypto.createPrivateKey({ key: Buffer.concat([prefix, raw]), format: 'der', type: 'pkcs8' });
+// The raw public key is the tail of the SubjectPublicKeyInfo (the BIT STRING).
+function rawPublic(privateKey, len, spkiLen) {
+  const der = crypto.createPublicKey(privateKey).export({ format: 'der', type: 'spki' });
+  if (der.length !== spkiLen) throw new Error('unexpected public key encoding');
+  return der.subarray(der.length - len);
 }
+const mldsa65Pub = (xi) => rawPublic(privDer(PKCS8_MLDSA65_SEED, xi), 1952, 1974);
+const ed25519Pub = (seed32) => rawPublic(privDer(PKCS8_ED25519, seed32), 32, 44);
+
+// ---------------------------------------------------------------------------
+// X-Wing (draft-connolly-cfrg-xwing-kem: ML-KEM-768 + X25519, SHA3-256 combiner)
+
+const XWING_LABEL = Buffer.from('5c2e2f2f5e5c', 'hex'); // "\.//^\"
+
+// The private key is the 32-byte seed itself.
+function xwingKeyGen(seed) {
+  const ex = shake256(seed, 96);
+  const dkM = privDer(PKCS8_MLKEM768_SEED, ex.subarray(0, 64)); // ML-KEM-768.KeyGen_internal(d, z)
+  const ekM = rawPublic(dkM, 1184, 1206);
+  const skX = privDer(PKCS8_X25519, ex.subarray(64, 96));
+  const pkX = rawPublic(skX, 32, 44); // X25519(skX, 9)
+  return { dkM, skX, pkX, pk: Buffer.concat([ekM, pkX]) };
+}
+
+function xwingDecap(xw, enc) {
+  if (enc.length !== 1120) throw new Error('enc length');
+  const ctM = enc.subarray(0, 1088);
+  const ctX = enc.subarray(1088, 1120);
+  const ssM = Buffer.from(crypto.decapsulate(xw.dkM, ctM)); // implicit rejection
+  const pubX = crypto.createPublicKey({ key: Buffer.concat([SPKI_X25519, ctX]), format: 'der', type: 'spki' });
+  let ssX;
+  try {
+    ssX = crypto.diffieHellman({ privateKey: xw.skX, publicKey: pubX });
+  } catch (e) {
+    // OpenSSL refuses an all-zero X25519 result (a low-order ctX). X-Wing does not
+    // check it (standard decapsulation, implicit rejection): the result is 32 zero bytes.
+    if (!e || e.code !== 'ERR_OSSL_FAILED_DURING_DERIVATION') throw e;
+    ssX = Buffer.alloc(32);
+  }
+  return sha3_256(ssM, ssX, ctX, xw.pkX, XWING_LABEL);
+}
+
+// ---------------------------------------------------------------------------
+// RFC 9180 HPKE, base mode, single shot: KEM 0x647a X-Wing, KDF 0x0001
+// HKDF-SHA256, AEAD 0x0002 AES-256-GCM.
+
+const KEM_XWING = 0x647a;
+const HPKE_SUITE = Buffer.concat([B('HPKE'), u16(KEM_XWING), u16(0x0001), u16(0x0002)]);
+const HPKE_V1 = B('HPKE-v1');
+
+const labeledExtract = (salt, label, ikm) =>
+  hkdfExtract256(salt, Buffer.concat([HPKE_V1, HPKE_SUITE, B(label), ikm]));
+const labeledExpand = (prk, label, info, len) =>
+  hkdfExpand256(prk, Buffer.concat([u16(len), HPKE_V1, HPKE_SUITE, B(label), info]), len);
 
 function aesGcmOpen(key, nonce, aad, ctAndTag) {
   if (ctAndTag.length < 16) throw new Error('short');
@@ -266,23 +316,18 @@ function aesGcmOpen(key, nonce, aad, ctAndTag) {
   return Buffer.concat([d.update(ctAndTag.subarray(0, ctAndTag.length - 16)), d.final()]);
 }
 
-// Single-shot HPKE Open (sequence number 0).
-function hpkeOpen(skR, pkR, enc, info, aad, ct) {
-  // DeserializePublicKey: 65-byte uncompressed point only (no compressed or hybrid forms).
-  if (enc.length !== 65 || enc[0] !== 0x04) throw new Error('enc not an uncompressed point');
-  const ecdh = crypto.createECDH('prime256v1');
-  ecdh.setPrivateKey(skR);
-  const dh = ecdh.computeSecret(enc); // throws on an invalid point
-  const kemContext = Buffer.concat([enc, pkR]);
-  const eaePrk = labeledExtract(KEM_SUITE, Buffer.alloc(0), 'eae_prk', dh);
-  const shared = labeledExpand(KEM_SUITE, eaePrk, 'shared_secret', kemContext, 32);
-  const pskIdHash = labeledExtract(HPKE_SUITE, Buffer.alloc(0), 'psk_id_hash', Buffer.alloc(0));
-  const infoHash = labeledExtract(HPKE_SUITE, Buffer.alloc(0), 'info_hash', info);
+// KeySchedule, mode_base (no PSK).
+function hpkeKeySchedule(shared, info) {
+  const pskIdHash = labeledExtract(EMPTY, 'psk_id_hash', EMPTY);
+  const infoHash = labeledExtract(EMPTY, 'info_hash', info);
   const ksc = Buffer.concat([Buffer.from([0x00]), pskIdHash, infoHash]);
-  const secret = labeledExtract(HPKE_SUITE, shared, 'secret', Buffer.alloc(0));
-  const key = labeledExpand(HPKE_SUITE, secret, 'key', ksc, 32);
-  const nonce = labeledExpand(HPKE_SUITE, secret, 'base_nonce', ksc, 12);
-  return aesGcmOpen(key, nonce, aad, ct);
+  const secret = labeledExtract(shared, 'secret', EMPTY);
+  return { key: labeledExpand(secret, 'key', ksc, 32), nonce: labeledExpand(secret, 'base_nonce', ksc, 12) };
+}
+
+function hpkeOpen(xw, enc, info, aad, ct) {
+  const { key, nonce } = hpkeKeySchedule(xwingDecap(xw, enc), info);
+  return aesGcmOpen(key, nonce, aad, ct); // sequence number 0
 }
 
 // ---------------------------------------------------------------------------
@@ -293,6 +338,11 @@ const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 // Only the first 1,024 bytes of a code file are read (a byte-order mark counts
 // among them); the rest of the file is never read.
 const CODE_LIMIT = 1024;
+
+// A UTF-8 byte-order mark at the very start of the input is dropped (FORMAT.md
+// section 2; not part of the CI contract).
+const BOM = [0xef, 0xbb, 0xbf];
+const dropBom = (bytes) => (bytes.length >= 3 && BOM.every((b, k) => bytes[k] === b) ? bytes.slice(3) : bytes);
 
 // The code is read byte by byte, so it need not be UTF-8: spaces, '-', tabs and
 // line breaks are dropped, a-z count as A-Z, O as 0, I and L as 1. The first byte
@@ -314,7 +364,7 @@ function codeValues(bytes, vals) {
 // After the characters: fewer than 28 is "code-short"; more than 28, or a wrong
 // check, is "code-typo".
 function decodeCode(buf) {
-  return codeEntropy(codeValues(buf, []));
+  return codeEntropy(codeValues(dropBom(buf), []));
 }
 function codeEntropy(vals) {
   if (vals.length < 28) fail('code-short');
@@ -328,11 +378,15 @@ function codeEntropy(vals) {
   return entropy;
 }
 
-function recoveryKeys(entropy) {
-  const prk = hkdfExtract(B('EGGY-RC-V1'), entropy);
-  const lock = p256DeriveKeyPair(hkdfExpand(prk, B('EGGY-RC-DEC-V1'), 32));
-  const sign = p256DeriveKeyPair(hkdfExpand(prk, B('EGGY-RC-SIGN-V1'), 32));
-  return { lock, sign, fingerprint: sha256(lock.pk) };
+// FORMAT.md section 2: keys from the code for this environment's chain id.
+function recoveryKeys(entropy, env) {
+  const chainId = CHAIN_ID[env];
+  const okm = (keyType, alg, use) => hkdf512(entropy, B('EGGY-PQ-RC-V1'), kdfInfo(keyType, alg, use, chainId, 0, 0), 32);
+  const xw = xwingKeyGen(okm(0x0000, KEM_XWING, 0x03));
+  const fingerprint = sha256(B('EGGY-PQ-RCLOCK-FP-V1'), u16(KEM_XWING), u16(0x0001), u16(0x0002),
+    u16(xw.pk.length), xw.pk);
+  const codePubKey = () => Buffer.concat([mldsa65Pub(okm(0x0101, 0x0011, 0x01)), ed25519Pub(okm(0x0101, 0x0003, 0x01))]);
+  return { xw, fingerprint, codePubKey };
 }
 
 // ---------------------------------------------------------------------------
@@ -399,6 +453,8 @@ function mulG(k) {
   const zi2 = md(zi * zi);
   return [md(r[0] * zi2), md(r[1] * zi2 * zi)];
 }
+const bytesToBig = (b) => (b.length ? BigInt('0x' + b.toString('hex')) : 0n);
+const bigTo32 = (x) => Buffer.from(x.toString(16).padStart(64, '0'), 'hex');
 const compressed = ([x, y]) => Buffer.concat([Buffer.from([(y & 1n) ? 3 : 2]), bigTo32(x)]);
 const uncompressedXY = ([x, y]) => Buffer.concat([bigTo32(x), bigTo32(y)]);
 
@@ -474,6 +530,7 @@ function eip55(addr20) {
   return out;
 }
 const isEip55 = (s) => /^0x[0-9a-fA-F]{40}$/.test(s) && eip55(Buffer.from(s.slice(2), 'hex')) === s;
+const evmAddressOfKey = (k) => eip55(keccak256(uncompressedXY(mulG(k))).subarray(12));
 
 // ---------------------------------------------------------------------------
 // Base58 (Bitcoin alphabet)
@@ -503,6 +560,38 @@ function b58decodeLen(s) {
 }
 
 // ---------------------------------------------------------------------------
+// Bech32 (BIP-173, not bech32m)
+
+const BECH32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+function bech32Polymod(values) {
+  const GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  let chk = 1;
+  for (const v of values) {
+    const b = chk >>> 25;
+    chk = ((chk & 0x1ffffff) << 5) ^ v;
+    for (let i = 0; i < 5; i++) if ((b >>> i) & 1) chk ^= GEN[i];
+  }
+  return chk >>> 0;
+}
+function bech32Encode(hrp, bytes) {
+  const data = [];
+  let acc = 0;
+  let bits = 0;
+  for (const b of bytes) {
+    acc = (acc << 8) | b;
+    bits += 8;
+    while (bits >= 5) { bits -= 5; data.push((acc >>> bits) & 31); }
+    acc &= (1 << bits) - 1;
+  }
+  if (bits > 0) data.push((acc << (5 - bits)) & 31);
+  const hrpExp = [...hrp].map((c) => c.charCodeAt(0) >> 5).concat([0], [...hrp].map((c) => c.charCodeAt(0) & 31));
+  const mod = bech32Polymod(hrpExp.concat(data, [0, 0, 0, 0, 0, 0])) ^ 1;
+  const check = [];
+  for (let k = 0; k < 6; k++) check.push((mod >>> (5 * (5 - k))) & 31);
+  return hrp + '1' + data.concat(check).map((v) => BECH32[v]).join('');
+}
+
+// ---------------------------------------------------------------------------
 // BIP-39, BIP-32, SLIP-0010
 
 // The official BIP-39 English list; refuse to run with any other file.
@@ -516,17 +605,20 @@ const WORDS = (() => {
   return raw.toString('utf8').split('\n').filter((w) => w.length);
 })();
 
+// 16, 20, 24, 28 or 32 bytes of entropy -> 12, 15, 18, 21 or 24 words.
 function mnemonicOf(entropy) {
-  const cs = sha256(entropy)[0] >> 4; // 128 bits of entropy -> 4 check bits
-  const x = (bytesToBig(entropy) << 4n) | BigInt(cs);
+  const ent = entropy.length * 8;
+  const cs = ent / 32;
+  const x = (bytesToBig(entropy) << BigInt(cs)) | BigInt(sha256(entropy)[0] >> (8 - cs));
+  const n = (ent + cs) / 11;
   const words = [];
-  for (let k = 11; k >= 0; k--) words.push(WORDS[Number((x >> BigInt(11 * k)) & 0x7ffn)]);
+  for (let k = n - 1; k >= 0; k--) words.push(WORDS[Number((x >> BigInt(11 * k)) & 0x7ffn)]);
   return words.join(' ');
 }
 const seedOf = (mnemonic) => crypto.pbkdf2Sync(B(mnemonic.normalize('NFKD')), B('mnemonic'), 2048, 64, 'sha512');
 
 const HARD = 0x80000000;
-const ser32 = (i) => { const b = Buffer.alloc(4); b.writeUInt32BE(i >>> 0); return b; };
+const ser32 = (i) => u32(i);
 
 function bip32Master(seed) {
   const I = hmac('sha512', B('Bitcoin seed'), seed);
@@ -552,12 +644,6 @@ function slip10Child(node, i) {
   const I = hmac('sha512', node.c, Buffer.concat([Buffer.from([0]), node.k, ser32(i)]));
   return { k: I.subarray(0, 32), c: I.subarray(32) };
 }
-function ed25519Pub(seed32) {
-  const der = Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), seed32]);
-  const key = crypto.createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
-  const spki = crypto.createPublicKey(key).export({ format: 'der', type: 'spki' });
-  return spki.subarray(spki.length - 32);
-}
 
 const COIN = { main: { evm: 60, sol: 501 }, test: { evm: 1, sol: 1 } };
 const evmPath = (env, i) => `m/44'/${COIN[env].evm}'/0'/0/${i}`;
@@ -566,13 +652,38 @@ const IDX = '(0|[1-9][0-9]?)';
 const evmPathRe = (env) => new RegExp(`^m/44'/${COIN[env].evm}'/0'/0/${IDX}$`);
 const solPathRe = (env) => new RegExp(`^m/44'/${COIN[env].sol}'/${IDX}'/0'$`);
 
+// EGGY account i (FORMAT.md section 5): account id of key generation 0.
+const ACCOUNT_TYPE_HASH = sha256(B('eggy.crypto.mldsa65ed25519.v1.PubKey'));
+
 class Wallet {
-  constructor(entropy, env) {
+  // secret: { kind: 'bip39', entropy } or { kind: 'secp256k1', key (BigInt), pqSeed }
+  constructor(secret, env) {
     this.env = env;
-    this.mnemonic = mnemonicOf(entropy);
-    this.seed = seedOf(this.mnemonic);
+    this.chainId = CHAIN_ID[env];
+    if (secret.kind === 'bip39') {
+      this.mnemonic = mnemonicOf(secret.entropy);
+      this.seed = seedOf(this.mnemonic);
+    } else {
+      this.mnemonic = null;
+      this.key = secret.key;
+      this.seed = secret.pqSeed;
+    }
+    this.accCache = new Map();
     this.evmCache = new Map();
     this.solCache = new Map();
+  }
+  account(i) {
+    if (!this.accCache.has(i)) {
+      const okm = (alg) => hkdf512(this.seed, B('EGGY-PQ-SEED-V1'), kdfInfo(0x0101, alg, 0x01, this.chainId, i, 0), 32);
+      const pubKey = Buffer.concat([mldsa65Pub(okm(0x0011)), ed25519Pub(okm(0x0003))]);
+      const id = sha256(ACCOUNT_TYPE_HASH, pubKey);
+      this.accCache.set(i, { account: '0x' + id.toString('hex'), address: bech32Encode('eggy', id.subarray(0, 20)) });
+    }
+    return this.accCache.get(i);
+  }
+  importedAddress() {
+    if (this.imported === undefined) this.imported = evmAddressOfKey(this.key);
+    return this.imported;
   }
   evm(i) {
     if (!this.evmCache.has(i)) {
@@ -600,66 +711,73 @@ class Wallet {
 // ---------------------------------------------------------------------------
 // Backup file header (FORMAT.md section 1)
 
+const MAX_FILE = 524288; // 512 KiB
 const TOP_KEYS = ['format', 'v', 'env', 'backupId', 'seq', 'createdAt', 'updatedAt',
   'kdf', 'oprf', 'rcLock', 'pw', 'rc', 'payload'];
-// The five lock fields may be left out; a missing one counts as null.
-const LOCK_KEYS = ['kdf', 'oprf', 'rcLock', 'pw', 'rc'];
-const NEED_KEYS = TOP_KEYS.filter((k) => !LOCK_KEYS.includes(k));
-const KDF_KEYS = ['alg', 'ver', 'mKiB', 't', 'p', 'salt'];
+const KDF_KEYS = ['alg', 'ver', 'mKiB', 'p', 'salt', 't'];
+const OPRF_KEYS = ['keyVersion', 'mode', 'pkCommit', 'suite', 'zSalt', 'zk'];
+const HPKE_RC = '25722-1-2';
 
 function readHeader(buf) {
-  if (buf.length > 65536) fail('too-large');
+  // 1. size, UTF-8, JSON, duplicate keys, depth, object
+  if (buf.length > MAX_FILE) fail('too-large');
   let parsed;
-  try { parsed = parseJson(utf8(buf), 16); } catch (e) { fail('not-backup'); }
+  try { parsed = parseJson(utf8(buf), MAX_DEPTH); } catch (e) { fail('not-backup'); }
   const { root, st } = parsed;
   if (st.dup || !isObj(root)) fail('not-backup');
   const g = (k) => root.map.get(k);
-  if (!strIs(g('format'), 'eggy-seed')) fail('not-backup');
-  if (!strIs(g('v'), '1')) fail('version');
-  if (!strIs(g('env'), 'main') && !strIs(g('env'), 'test')) fail('env');
-  if (!onlyKeys(root, TOP_KEYS)) fail('not-backup');
 
+  // 2. version: a string other than "3" is a format this reader does not read
+  // (v1 / v2: tata-recover 0.1.x; anything else: a newer one); no string at all
+  // is not a backup file.
+  if (!isStr(g('v'))) fail('not-backup');
+  if (g('v').v !== '3') fail('unsupported-header');
+
+  // 3. environment
+  if (!strIs(g('env'), 'main') && !strIs(g('env'), 'test')) fail('env');
+
+  // 4. keys, shapes, lengths, fixed values
+  const shape = (ok) => { if (!ok) fail('not-backup'); };
+  shape(exactKeys(root, TOP_KEYS));
+  shape(strIs(g('format'), 'eggy-seed'));
+  shape(hexLower(g('backupId'), 16));
+  shape(decStr(g('seq'), LIM64) && g('seq').v !== '0');
+  shape(decStr(g('createdAt'), LIM64));
+  shape(decStr(g('updatedAt'), LIM64));
+  const objOrNull = (x, keys, check) => {
+    if (isNull(x)) return;
+    shape(isObj(x) && exactKeys(x, keys) && check((k) => x.map.get(k)));
+  };
+  objOrNull(g('kdf'), KDF_KEYS, (o) => strIs(o('alg'), 'argon2id') && strIs(o('ver'), '19')
+    && decStr(o('mKiB'), LIM32) && decStr(o('p'), LIM32) && decStr(o('t'), LIM32) && hexLower(o('salt'), 16));
+  objOrNull(g('oprf'), OPRF_KEYS, (o) => decStr(o('keyVersion'), LIM16) && o('keyVersion').v !== '0'
+    && strIs(o('mode'), '1') && hexLower(o('pkCommit'), 32) && strIs(o('suite'), 'ristretto255-SHA512')
+    && hexLower(o('zSalt'), 32) && isStr(o('zk')) && /^[0-9a-f]{16}$/.test(o('zk').v));
+  objOrNull(g('rcLock'), ['hpke', 'lockFingerprint'],
+    (o) => strIs(o('hpke'), HPKE_RC) && hexLower(o('lockFingerprint'), 32));
+  objOrNull(g('pw'), ['ct', 'nonce'], (o) => hexLower(o('ct'), 48) && hexLower(o('nonce'), 12));
+  objOrNull(g('rc'), ['ct', 'enc'], (o) => hexLower(o('ct'), 48) && hexLower(o('enc'), 1120));
+  const pl = g('payload');
+  shape(isObj(pl) && exactKeys(pl, ['ct', 'nonce'])
+    && hexLowerMin(pl.map.get('ct'), 16) && hexLower(pl.map.get('nonce'), 12));
+
+  // 5. Argon2id bounds of the password lock (not used here, but the whole file is refused)
   const kdf = g('kdf');
   if (isObj(kdf)) {
-    const kg = (k) => kdf.map.get(k);
-    if (!strIs(kg('alg'), 'argon2id') || !strIs(kg('ver'), '19')) fail('unsupported-header');
-    if (!onlyKeys(kdf, KDF_KEYS)) fail('not-backup');
-    for (const k of ['mKiB', 't', 'p']) if (!decStr(kg(k), LIM32)) fail('not-backup');
-    if (!hexLower(kg('salt'), 16)) fail('not-backup');
-    const m = Number(kg('mKiB').v);
-    const t = Number(kg('t').v);
-    const p = Number(kg('p').v);
-    if (m < 65536 || t < 3 || p !== 4) fail('unsupported-header');
-    if (m > 262144 || t > 8) fail('unsupported-header');
+    const num = (k) => Number(kdf.map.get(k).v);
+    const m = num('mKiB');
+    const t = num('t');
+    const p = num('p');
+    if (m < 65536 || m > 262144 || t < 3 || t > 8 || p !== 4) fail('unsupported-header');
   }
 
-  // Shapes and lengths.
-  const shape = (ok) => { if (!ok) fail('not-backup'); };
-  shape(hasKeys(root, NEED_KEYS));
-  shape(hexLower(g('backupId'), 16));
-  for (const k of ['seq', 'createdAt', 'updatedAt']) shape(decStr(g(k), LIM63));
-  const objOrNull = (x, keys, check) => {
-    if (noneOrNull(x)) return;
-    shape(isObj(x) && onlyKeys(x, keys) && hasKeys(x, keys) && check((k) => x.map.get(k)));
-  };
-  objOrNull(kdf, KDF_KEYS, () => true); // contents checked above
-  objOrNull(g('oprf'), ['suite', 'mode', 'keyVersion', 'serverPub'],
-    (o) => isStr(o('suite')) && strIs(o('mode'), '1') && decStr(o('keyVersion'), LIM63) && hexAny(o('serverPub'), 0));
-  objOrNull(g('rcLock'), ['lockFingerprint', 'hpke'],
-    (o) => hexLower(o('lockFingerprint'), 32) && strIs(o('hpke'), '16-1-2'));
-  objOrNull(g('pw'), ['nonce', 'ct'], (o) => hexLower(o('nonce'), 12) && hexLower(o('ct'), 48));
-  objOrNull(g('rc'), ['enc', 'ct'], (o) => hexLower(o('enc'), 65) && hexLower(o('ct'), 48));
-  const pl = g('payload');
-  shape(isObj(pl) && onlyKeys(pl, ['nonce', 'ct']) && hasKeys(pl, ['nonce', 'ct'])
-    && hexLower(pl.map.get('nonce'), 12) && hexAny(pl.map.get('ct'), 16));
-
-  // Lock combination.
-  const has = (k) => !noneOrNull(g(k));
+  // 6. lock combination
+  const has = (k) => !isNull(g(k));
+  shape(has('kdf') === has('pw') && has('oprf') === has('pw'));
+  shape(has('rcLock') === has('rc'));
   shape(has('pw') || has('rc'));
-  shape(has('kdf') === has('pw'));
-  shape(!has('oprf') || has('kdf'));
-  shape(has('rc') === has('rcLock'));
 
+  // 7. the recovery-code lock is what this reader opens
   if (!has('rc')) fail('no-code-lock');
 
   const s = (k) => g(k).v;
@@ -668,7 +786,7 @@ function readHeader(buf) {
     format: s('format'), v: s('v'), env: s('env'), backupId: s('backupId'),
     seq: s('seq'), updatedAt: s('updatedAt'),
     hasPasswordLock: has('pw'),
-    rcLock: { lockFingerprint: rcLock.map.get('lockFingerprint').v, hpke: rcLock.map.get('hpke').v },
+    rcLock: { hpke: rcLock.map.get('hpke').v, lockFingerprint: rcLock.map.get('lockFingerprint').v },
     rcEnc: unhex(g('rc').map.get('enc').v),
     rcCt: unhex(g('rc').map.get('ct').v),
     plNonce: unhex(pl.map.get('nonce').v),
@@ -679,231 +797,263 @@ function readHeader(buf) {
 // ---------------------------------------------------------------------------
 // Content (FORMAT.md section 4)
 
-const CONTENT_KEYS = ['v', 'address', 'secret', 'keys', 'rcLockPub', 'rcSignPub', 'chainsOn',
-  'exports', 'origin', 'createdAt', 'gen'];
-const CHAINS = {
-  main: { evm: ['1', '56', '196', '999', '4663', '9988'], sol: ['solana:mainnet'] },
-  test: { evm: ['9989'], sol: ['solana:devnet'] },
-  both: { evm: ['11155111', '97', '1952', '998', '46630'] },
-};
+const CONTENT_KEYS = ['v', 'account', 'secret', 'keys', 'chainsOn', 'rcLock', 'rcSign',
+  'exports', 'origin', 'gen', 'createdAt'];
+const EGGY_KEYS = ['account', 'index', 'keyGen', 'keyType'];
+const ADDR_KEYS = ['address', 'curve', 'path'];
+const ENTROPY_LENGTHS = [16, 20, 24, 28, 32];
 
-// A JSON integer token that is a non-negative 32-bit integer.
-const u32Num = (x) => x !== undefined && x.t === 'n' && /^(0|[1-9][0-9]*)$/.test(x.raw) && BigInt(x.raw) < LIM32;
+// "<kem>-<kdf>-<aead>": decimal, no leading zeros, each at most 65535.
+const hpkeIds = (s) => /^(0|[1-9][0-9]*)-(0|[1-9][0-9]*)-(0|[1-9][0-9]*)$/.test(s)
+  && s.split('-').every((d) => BigInt(d) < LIM16);
 
-function decodeContent(pt, fileEnv) {
+// An EGGY entry written correctly: {account, index "0".."99", keyGen "0".."65535", keyType 2 bytes}.
+function eggyEntry(e) {
+  if (!isObj(e) || !exactKeys(e, EGGY_KEYS)) return null;
+  const [account, index, keyGen, keyType] = EGGY_KEYS.map((k) => e.map.get(k));
+  if (!hexLower(account, 32) || !decStr(index, 100n) || !decStr(keyGen, LIM16) || !hexLower(keyType, 2)) return null;
+  return { account: account.v, index: Number(index.v), keyGen: keyGen.v, keyType: keyType.v };
+}
+// An address entry: {address, curve, path}, all strings.
+function addrEntry(e) {
+  if (!isObj(e) || !exactKeys(e, ADDR_KEYS)) return null;
+  const [address, curve, p] = ADDR_KEYS.map((k) => e.map.get(k));
+  if (!isStr(address) || !isStr(curve) || !isStr(p)) return null;
+  return { address: address.v, curve: curve.v, path: p.v };
+}
+
+function decodeContent(pt, h) {
+  const env = h.env;
   const damaged = () => fail('damaged');
+  // 1. JSON, duplicate keys, version
   let parsed;
-  try { parsed = parseJson(utf8(pt), 128); } catch (e) { damaged(); }
+  try { parsed = parseJson(utf8(pt), MAX_DEPTH); } catch (e) { damaged(); }
   const { root, st } = parsed;
-  // 1. version
-  if (!isObj(root)) damaged();
+  if (st.dup || !isObj(root)) damaged();
   const g = (k) => root.map.get(k);
   const ver = g('v');
-  if (!isStr(ver) || ver.esc) damaged();
-  if (ver.v !== '1' && ver.v !== '2') fail('content-version');
-  const v2 = ver.v === '2';
+  if (ver !== undefined && !isStr(ver)) damaged();
+  if (!strIs(ver, '3')) fail('content-version');
 
-  // 2. shape
-  if (st.dup || st.esc) damaged();
-  if (!onlyKeys(root, CONTENT_KEYS) || !hasKeys(root, ['v', 'address', 'secret', 'keys'])) damaged();
-  if (!isStr(g('address'))) damaged();
-  const secret = g('secret');
-  if (!isObj(secret) || !onlyKeys(secret, ['kind', 'entropy']) || !hasKeys(secret, ['kind', 'entropy'])) damaged();
-  if (!isStr(secret.map.get('kind')) || !isStr(secret.map.get('entropy'))) damaged();
+  // 2. exactly the 11 keys (`gen` may be left out in test)
+  const want = env === 'test' && !root.map.has('gen') ? CONTENT_KEYS.filter((k) => k !== 'gen') : CONTENT_KEYS;
+  if (!exactKeys(root, want)) damaged();
+
+  // 3. every value's form
+  const ok = (cond) => { if (!cond) damaged(); };
+  ok(hexLower(g('account'), 32));
+
+  const sec = g('secret');
+  ok(isObj(sec) && isStr(sec.map.get('kind')));
+  const kind = sec.map.get('kind').v;
+  let secret;
+  if (kind === 'bip39') {
+    ok(exactKeys(sec, ['entropy', 'kind']));
+    const ent = sec.map.get('entropy');
+    ok(ENTROPY_LENGTHS.some((n) => hexLower(ent, n)));
+    secret = { kind, entropy: unhex(ent.v) };
+  } else if (kind === 'secp256k1') {
+    ok(exactKeys(sec, ['key', 'kind', 'pqSeed']));
+    const key = sec.map.get('key');
+    const pqSeed = sec.map.get('pqSeed');
+    ok(hexLower(key, 32) && hexLower(pqSeed, 64));
+    const k = bytesToBig(unhex(key.v));
+    ok(k > 0n && k < SN); // a valid secp256k1 private key
+    secret = { kind, key: k, keyHex: key.v, pqSeed: unhex(pqSeed.v), pqSeedHex: pqSeed.v };
+  } else damaged();
+
   const keysV = g('keys');
-  if (!keysV || keysV.t !== 'a' || keysV.v.length < 1 || keysV.v.length > 200) damaged();
-  const keys = keysV.v.map((e) => {
-    if (!isObj(e) || !onlyKeys(e, ['curve', 'path', 'address']) || !hasKeys(e, ['curve', 'path', 'address'])) damaged();
-    const [curve, p, address] = ['curve', 'path', 'address'].map((k) => e.map.get(k));
-    if (!isStr(curve) || !isStr(p) || !isStr(address)) damaged();
-    return { curve: curve.v, path: p.v, address: address.v };
-  });
-  if (!v2 && keys.length !== 1) damaged();
-  for (const k of ['rcLockPub', 'rcSignPub']) {
-    const x = g(k);
-    if (x !== undefined && !isNull(x) && !isStr(x)) damaged();
+  ok(isArr(keysV) && keysV.v.length <= 400);
+  ok(isObj(g('chainsOn')));
+
+  const rcLock = g('rcLock');
+  const rcSign = g('rcSign');
+  if (!isNull(rcLock)) {
+    ok(isObj(rcLock) && exactKeys(rcLock, ['hpke', 'pub']));
+    ok(isStr(rcLock.map.get('hpke')) && hpkeIds(rcLock.map.get('hpke').v) && hexLower(rcLock.map.get('pub'), 1216));
   }
-  const chainsOn = g('chainsOn');
-  const chains = [];
-  if (chainsOn !== undefined && !isNull(chainsOn)) {
-    if (!isObj(chainsOn) || !v2) damaged();
-    for (const name of chainsOn.keys) {
-      const c = chainsOn.map.get(name);
-      if (!isObj(c) || !onlyKeys(c, ['on', 'sync']) || !hasKeys(c, ['on'])) damaged();
-      if (c.map.get('on').t !== 'b') damaged();
-      const sync = c.map.get('sync');
-      if (sync !== undefined && (sync.t !== 'a' || !sync.v.every(u32Num))) damaged();
-      chains.push({ name, sync: sync === undefined ? undefined : sync.v.map((x) => BigInt(x.raw)) });
-    }
+  if (!isNull(rcSign)) {
+    ok(isObj(rcSign) && exactKeys(rcSign, ['pub', 't']));
+    ok(hexLower(rcSign.map.get('pub'), 1984) && hexLower(rcSign.map.get('t'), 2));
   }
+  ok(isNull(rcLock) === isNull(rcSign));
+
   const exportsV = g('exports');
-  const exps = [];
-  if (exportsV !== undefined) {
-    if (exportsV.t !== 'a' || exportsV.v.length > 1000) damaged();
-    for (const e of exportsV.v) {
-      if (!isObj(e) || !onlyKeys(e, ['at', 'kind', 'path', 'address']) || !hasKeys(e, ['at', 'kind'])) damaged();
-      for (const k of e.keys) if (!isStr(e.map.get(k))) damaged();
-      exps.push({
-        at: e.map.get('at'), kind: e.map.get('kind').v,
-        path: e.map.has('path') ? e.map.get('path').v : undefined,
-        address: e.map.has('address') ? e.map.get('address').v : undefined,
-      });
-    }
-  }
-  // origin, createdAt and gen written as null count as left out (exports may not be null).
-  for (const k of ['origin', 'createdAt', 'gen']) if (!noneOrNull(g(k)) && !isStr(g(k))) damaged();
-
-  // 3. secret kind, keys[0]
-  if (secret.map.get('kind').v !== 'bip39') damaged();
-  if (keys[0].curve !== 'secp256k1' || keys[0].address !== g('address').v) damaged();
-
-  // 4. environment from keys[0].path
-  let env;
-  if (keys[0].path === evmPath('main', 0)) env = 'main';
-  else if (keys[0].path === evmPath('test', 0)) env = 'test';
-  else fail('content-mismatch');
-
-  // 5. gen, entropy
-  const gen = isStr(g('gen')) ? g('gen') : undefined;
-  if (gen !== undefined && !/^eggy-keys-core\/[1-9][0-9]{0,3}$/.test(gen.v)) damaged();
-  const ent = secret.map.get('entropy').v;
-  if (!/^0x[0-9a-f]{32}$/.test(ent)) damaged();
-  const wallet = new Wallet(unhex(ent), env);
-
-  // 6. address of EVM index 0
-  if (wallet.evm(0) !== g('address').v) fail('content-mismatch');
-
-  // 7. curves of keys[1..]
-  for (const k of keys.slice(1)) if (k.curve !== 'secp256k1' && k.curve !== 'ed25519') damaged();
-
-  // 8. chainsOn
-  const knownEvm = CHAINS[env].evm.concat(CHAINS.both.evm);
-  const knownSol = CHAINS[env].sol;
-  for (const c of chains) {
-    if (knownEvm.includes(c.name)) {
-      if (c.sync === undefined) damaged();
-      let prev = 0n;
-      for (const s of c.sync) {
-        if (s <= prev || s > 99n) damaged(); // strictly increasing, no 0, at most 99
-        prev = s;
-      }
-    } else if (knownSol.includes(c.name)) {
-      if (c.sync !== undefined) damaged();
-    }
+  ok(isArr(exportsV) && exportsV.v.length <= 1000);
+  for (const e of exportsV.v) {
+    ok(isObj(e) && isStr(e.map.get('kind')) && decStr(e.map.get('at'), LIM64));
+    const ek = e.map.get('kind').v;
+    if (ek === 'mnemonic' || ek === 'pqseed') {
+      ok(exactKeys(e, ['at', 'kind']));
+    } else if (ek === 'privkey') {
+      ok(exactKeys(e, ['address', 'at', 'kind', 'path']));
+      const p = e.map.get('path');
+      const a = e.map.get('address');
+      ok(isStr(p) && isStr(a));
+      if (p.v === 'imported' || evmPathRe(env).test(p.v)) ok(isEip55(a.v));
+      else if (solPathRe(env).test(p.v)) ok(b58decodeLen(a.v) === 32);
+      else damaged();
+    } else damaged();
   }
 
-  // 9. exports
-  for (const e of exps) {
-    if (!decStr(e.at, LIM64)) damaged();
-    if ((e.path === undefined) !== (e.address === undefined)) damaged();
-    if (e.path !== undefined && !v2) damaged();
-    if (e.kind === 'mnemonic') {
-      if (e.path !== undefined) damaged();
-    } else if (e.kind !== 'privkey') damaged();
-    if (e.path !== undefined) {
-      if (evmPathRe(env).test(e.path)) {
-        if (!isEip55(e.address)) damaged();
-      } else if (solPathRe(env).test(e.path)) {
-        if (b58decodeLen(e.address) !== 32) damaged();
-      } else damaged();
-    }
+  const origin = g('origin');
+  ok(isStr(origin));
+  if (kind === 'bip39') ok(origin.v === 'generated' || origin.v === 'imported-mnemonic');
+  else ok(origin.v === 'imported-key');
+
+  // gen: null or eggy-keys-core/<1..4 digits>; it must be there in main.
+  const gen = g('gen');
+  if (gen !== undefined && !isNull(gen)) ok(isStr(gen) && /^eggy-keys-core\/[1-9][0-9]{0,3}$/.test(gen.v));
+  if (env === 'main') ok(isStr(gen));
+
+  ok(decStr(g('createdAt'), LIM64));
+
+  // 4. keys[0]: the EGGY entry of index 0
+  const keys = keysV.v;
+  if (keys.length === 0) fail('content-mismatch');
+  const k0 = eggyEntry(keys[0]);
+  if (!k0) {
+    if (addrEntry(keys[0])) fail('content-mismatch');
+    damaged();
+  }
+  if (k0.index !== 0 || k0.keyGen !== '0' || k0.keyType !== '0x0101' || k0.account !== g('account').v) {
+    fail('content-mismatch');
   }
 
-  // 10. rcLockPub, rcSignPub
-  for (const k of ['rcLockPub', 'rcSignPub']) {
-    const x = g(k);
-    if (isStr(x) && !/^0x[0-9a-f]{130}$/.test(x.v)) damaged();
-  }
+  // 5. the seed's index-0 account
+  const wallet = new Wallet(secret, env);
+  if (wallet.account(0).account !== g('account').v) fail('content-mismatch');
 
-  // 11. environment of the content = environment of the file
-  if (env !== fileEnv) fail('content-mismatch');
-
-  let createdAt = '0';
-  const ca = g('createdAt');
-  if (isStr(ca) && /^\+?[0-9]+$/.test(ca.v) && BigInt(ca.v.replace(/^\+/, '')) < LIM64) {
-    createdAt = BigInt(ca.v.replace(/^\+/, '')).toString();
-  }
-  const sign = g('rcSignPub');
-  const lock = g('rcLockPub');
   return {
-    v: ver.v,
-    env,
+    account: g('account').v,
+    secret,
     wallet,
-    keys,
-    gen: gen === undefined ? null : gen.v,
-    origin: isStr(g('origin')) ? g('origin').v : 'generated',
-    createdAt,
-    rcSignPub: isStr(sign) ? sign.v : null,
-    rcLockPub: isStr(lock) ? lock.v : null,
+    keys: keys.slice(1),
+    gen: isStr(gen) ? gen.v : null,
+    origin: origin.v,
+    createdAt: g('createdAt').v,
+    rcLock: isNull(rcLock) ? null : { hpke: rcLock.map.get('hpke').v, pub: rcLock.map.get('pub').v },
+    rcSign: isNull(rcSign) ? null : { pub: rcSign.map.get('pub').v, t: rcSign.map.get('t').v },
+  };
+}
+
+// keys after keys[0]: keep the entries that check out, count the rest.
+function sortKeys(content, env) {
+  const w = content.wallet;
+  const bip39 = content.secret.kind === 'bip39';
+  const eggy = [{ index: 0, ...w.account(0) }];
+  const eggySeen = new Set([0]);
+  const evmSeen = new Set();
+  const solSeen = new Set();
+  let importedSeen = false;
+  const listed = [];
+  let dropped = 0;
+  for (const e of content.keys) {
+    const eg = eggyEntry(e);
+    if (eg) {
+      if (eg.keyType !== '0x0101' || eggySeen.has(eg.index) || w.account(eg.index).account !== eg.account) {
+        dropped++;
+        continue;
+      }
+      eggySeen.add(eg.index);
+      eggy.push({ index: eg.index, ...w.account(eg.index) });
+      continue;
+    }
+    const a = addrEntry(e);
+    if (!a) { dropped++; continue; }
+    if (a.curve === 'secp256k1') {
+      if (a.path === 'imported') {
+        if (bip39 || importedSeen || a.address !== w.importedAddress()) { dropped++; continue; }
+        importedSeen = true;
+        listed.push({ address: a.address, chain: 'evm', index: null, path: a.path });
+        continue;
+      }
+      const m = evmPathRe(env).exec(a.path);
+      if (!bip39 || !m) { dropped++; continue; }
+      const i = Number(m[1]);
+      if (evmSeen.has(i) || a.address !== w.evm(i)) { dropped++; continue; }
+      evmSeen.add(i);
+      listed.push({ address: a.address, chain: 'evm', index: i, path: a.path });
+    } else if (a.curve === 'ed25519') {
+      const m = solPathRe(env).exec(a.path);
+      if (!bip39 || !m) { dropped++; continue; }
+      const i = Number(m[1]);
+      if (solSeen.has(i) || a.address !== w.sol(i)) { dropped++; continue; }
+      solSeen.add(i);
+      listed.push({ address: a.address, chain: 'solana', index: i, path: a.path });
+    } else {
+      dropped++;
+    }
+  }
+  eggy.sort((x, y) => x.index - y.index);
+  return {
+    eggy: eggy.map((x) => ({ account: x.account, address: x.address, index: x.index })),
+    listed,
+    dropped,
   };
 }
 
 // ---------------------------------------------------------------------------
-// Open
-
-function listKeys(content) {
-  const { wallet, env } = content;
-  const matched = new Set();
-  return content.keys.map((k) => {
-    let m = null;
-    let derive = null;
-    if (k.curve === 'secp256k1') { m = evmPathRe(env).exec(k.path); derive = (i) => wallet.evm(i); }
-    else if (k.curve === 'ed25519') { m = solPathRe(env).exec(k.path); derive = (i) => wallet.sol(i); }
-    if (!m) return { address: k.address, curve: k.curve, index: null, path: k.path, status: 'unknown' };
-    const index = Number(m[1]);
-    let status = derive(index) === k.address ? 'match' : 'mismatch';
-    if (status === 'match') {
-      const id = k.curve + '/' + index;
-      if (matched.has(id)) status = 'duplicate';
-      else matched.add(id);
-    }
-    return { address: k.address, curve: k.curve, index, path: k.path, status };
-  });
-}
+// Open (FORMAT.md section 3)
 
 function open(fileBuf, readCode) {
   const h = readHeader(fileBuf);
   const entropy = readCode();
-  const rk = recoveryKeys(entropy);
+  const rk = recoveryKeys(entropy, h.env);
   if ('0x' + rk.fingerprint.toString('hex') !== h.rcLock.lockFingerprint) fail('wrong-code');
 
-  const ctxRc = sha256(B('EGGY-SEED-RC-V1'),
-    B(jcs({ format: h.format, v: h.v, env: h.env, backupId: h.backupId, rcLock: h.rcLock })));
-  const ctxPl = sha256(B('EGGY-SEED-PL-V1'),
-    B(jcs({ format: h.format, v: h.v, env: h.env, backupId: h.backupId })));
+  const ctxRc = sha256(B('EGGY-SEED-RC-V3'),
+    B(jcs({ backupId: h.backupId, env: h.env, format: h.format, rcLock: h.rcLock, v: h.v })));
+  const ctxPl = sha256(B('EGGY-SEED-PL-V3'),
+    B(jcs({ backupId: h.backupId, env: h.env, format: h.format, v: h.v })));
   let dk;
-  try { dk = hpkeOpen(rk.lock.sk, rk.lock.pk, h.rcEnc, B('EGGY-SEED-RC-V1'), ctxRc, h.rcCt); } catch (e) { fail('damaged'); }
+  try { dk = hpkeOpen(rk.xw, h.rcEnc, B('EGGY-SEED-RCLOCK-V3'), ctxRc, h.rcCt); } catch (e) { fail('damaged'); }
   if (dk.length !== 32) fail('damaged');
   let pt;
   try { pt = aesGcmOpen(dk, h.plNonce, ctxPl, h.plCt); } catch (e) { fail('damaged'); }
 
-  const content = decodeContent(pt, h.env);
+  const content = decodeContent(pt, h);
   const w = content.wallet;
-  const listed = listKeys(content);
+  const sorted = sortKeys(content, h.env);
+
+  // After opening with the code, two checks only warn (the secret is still given).
   const warnings = [];
   if (h.env === 'test') warnings.push('test-env');
   if (content.gen === null) warnings.push('no-gen');
-  if (content.rcSignPub !== '0x' + rk.sign.pk.toString('hex')) warnings.push('rc-sign-mismatch');
-  // The lock key in the content must be the one this code derives (null or left out
-  // does not match): otherwise the content may be an older one under this header.
-  // A warning only; the seed is still given.
-  if (content.rcLockPub !== '0x' + rk.lock.pk.toString('hex')) warnings.push('rc-lock-mismatch');
-  if (listed.some((e) => e.status !== 'match')) warnings.push('list-mismatch');
+  const cs = content.rcSign;
+  if (cs === null || cs.t !== '0x0101' || cs.pub !== '0x' + rk.codePubKey().toString('hex')) {
+    warnings.push('rc-sign-mismatch');
+  }
+  const cl = content.rcLock;
+  if (cl === null || cl.hpke !== h.rcLock.hpke || cl.pub !== '0x' + rk.xw.pk.toString('hex')) {
+    warnings.push('rc-lock-mismatch');
+  }
+  if (sorted.dropped > 0) warnings.push('list-mismatch');
+
+  const bip39 = content.secret.kind === 'bip39';
+  const derived = bip39
+    ? [
+      { address: w.evm(0), chain: 'evm', index: 0, path: evmPath(h.env, 0) },
+      { address: w.sol(0), chain: 'solana', index: 0, path: solPath(h.env, 0) },
+    ]
+    : [{ address: w.importedAddress(), chain: 'evm', index: null, path: 'imported' }];
 
   return {
+    account: content.account,
     backupId: h.backupId,
-    content: { createdAt: content.createdAt, gen: content.gen, origin: content.origin, v: content.v },
-    derived: [
-      { address: w.evm(0), chain: 'evm', index: 0, path: evmPath(content.env, 0) },
-      { address: w.sol(0), chain: 'solana', index: 0, path: solPath(content.env, 0) },
-    ],
+    content: { createdAt: content.createdAt, gen: content.gen, origin: content.origin, v: '3' },
+    derived,
+    eggy: sorted.eggy,
     env: h.env,
     fileSha256: '0x' + sha256(fileBuf).toString('hex'),
     format: h.format,
     hasPasswordLock: h.hasPasswordLock,
-    listed,
-    mnemonic: w.mnemonic,
-    outputVersion: '1',
+    key: bip39 ? null : content.secret.keyHex,
+    keysDropped: sorted.dropped,
+    listed: sorted.listed,
+    mnemonic: bip39 ? w.mnemonic : null,
+    outputVersion: OUTPUT_VERSION,
+    pqSeed: bip39 ? null : content.secret.pqSeedHex,
     seq: h.seq,
     updatedAt: h.updatedAt,
     v: h.v,
@@ -998,8 +1148,9 @@ function readCodeStdin() {
   if (require('tty').isatty(0)) process.stderr.write('recovery code: ');
   const vals = [];
   let used = 0;
+  let first = true;
   for (;;) {
-    const line = [];
+    let line = [];
     let end = false;
     for (;;) {
       if (used >= CODE_LIMIT) { end = true; break; }
@@ -1009,6 +1160,7 @@ function readCodeStdin() {
       if (b === 0x0a) break;
       line.push(b);
     }
+    if (first) { line = dropBom(line); first = false; }
     codeValues(line, vals);
     if (vals.length >= 28 || end) return codeEntropy(vals);
     const left = 28 - vals.length;
@@ -1023,6 +1175,10 @@ function main(argv) {
       + '       run <backup-file> [-]    (recovery code from standard input)\n');
     process.exit(1);
   }
+  if (typeof crypto.decapsulate !== 'function') {
+    process.stderr.write('this Node.js has no ML-KEM in node:crypto; use Node.js 24 (OpenSSL 3.5)\n');
+    process.exit(70);
+  }
   const [filePath, codePath] = argv;
   try {
     let fileBuf;
@@ -1031,7 +1187,7 @@ function main(argv) {
     const readCode = () => (fromStdin ? readCodeStdin() : readCodeFile(codePath));
     emit(open(fileBuf, readCode), 0);
   } catch (e) {
-    if (e instanceof Fail) emit({ error: e.code, outputVersion: '1' }, e.exit);
+    if (e instanceof Fail) emit({ error: e.code, outputVersion: OUTPUT_VERSION }, e.exit);
     process.stderr.write('internal error: ' + (e && e.stack ? e.stack : e) + '\n');
     process.exit(70);
   }
@@ -1039,4 +1195,8 @@ function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2));
 
-module.exports = { keccak256, eip55, mnemonicOf, Wallet, recoveryKeys, decodeCode, toJson, parseJson, b58encode };
+module.exports = {
+  keccak256, eip55, mnemonicOf, Wallet, recoveryKeys, decodeCode, toJson, parseJson, b58encode,
+  bech32Encode, xwingKeyGen, xwingDecap, hpkeKeySchedule, hpkeOpen, mldsa65Pub, ed25519Pub,
+  kdfInfo, hkdf512, jcs,
+};

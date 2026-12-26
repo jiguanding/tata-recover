@@ -6,10 +6,10 @@ use std::io::{IsTerminal, Write};
 use std::process::ExitCode;
 
 use eggy_recover::args::{self, Cmd, Opts};
-use eggy_recover::fail::Fail;
 use eggy_recover::msg::{Lang, Msg, t};
 use eggy_recover::tty::err;
-use eggy_recover::{open, report, tty};
+use eggy_recover::{fail::Fail, open3::Stop};
+use eggy_recover::{open3, report3, tty};
 
 fn main() -> ExitCode {
     let parsed = args::parse(std::env::args_os().skip(1));
@@ -47,13 +47,13 @@ fn run(o: &Opts, lang: Lang) -> ExitCode {
         err(&format!("tata-recover: {}\n", t(lang, Msg::NotTerminal)));
         return ExitCode::from(1);
     }
-    let result = read_inputs(o, lang).and_then(|(file, code)| open::open(&file, &code));
+    let result = read_inputs(o, lang).and_then(|(file, code)| open3::open(&file, &code));
     match result {
         Ok(opened) => {
             let s = if o.json {
-                report::json_ok(&opened)
+                report3::json_ok(&opened)
             } else {
-                report::text_ok(&opened, lang)
+                report3::text_ok(&opened, lang)
             };
             if out(&s).is_err() {
                 err(&format!("tata-recover: {}\n", t(lang, Msg::OutFail)));
@@ -63,7 +63,7 @@ fn run(o: &Opts, lang: Lang) -> ExitCode {
         }
         Err(f) => {
             if o.json {
-                let _ = out(&report::json_fail(f));
+                let _ = out(&report3::json_fail(f));
             }
             err(&format!("tata-recover: {}\n", f.text(lang)));
             ExitCode::from(u8::try_from(f.exit_code()).unwrap_or(2))
@@ -73,10 +73,10 @@ fn run(o: &Opts, lang: Lang) -> ExitCode {
 
 type Inputs = (Vec<u8>, zeroize::Zeroizing<Vec<u8>>);
 
-fn read_inputs(o: &Opts, lang: Lang) -> Result<Inputs, Fail> {
+fn read_inputs(o: &Opts, lang: Lang) -> Result<Inputs, Stop> {
     let file = tty::read_backup(&o.file).map_err(|_| Fail::Io)?;
     // A file this tool cannot open is reported before the 28 characters are typed.
-    open::precheck(&file)?;
+    open3::precheck(&file)?;
     let code = match &o.rc_file {
         Some(p) => {
             let (code, loose) = tty::read_code_file(p).map_err(|_| Fail::IoCode)?;

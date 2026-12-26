@@ -1,9 +1,5 @@
-//! The tool against the vectors: every case of keys/opentool-2.json (current output) through the real binary (stdout byte
-//! for byte, exit code); opentool-1.json (frozen, before the `rc-lock-mismatch` warning) checked as history against -2;
-//! every file / content traced back to the vector it came from, and the results cross-checked against values
-//! written in the original vectors (BIP-39 official vector, addresses in backup_full / w14-seed-1 / backup-v2-1 /
-//! lostrev-2 / fresh-wait-1). In the public repository a few source vectors are not copied (only the case itself is):
-//! their provenance check runs in the app repository and is skipped there.
+//! 0.1's vectors (v1 backups) as history: keys/opentool-2.json (0.1's output) through the library's v1 reader and the binary (which now refuses v1),
+//! opentool-1 as history of -2, provenance and cross-checks against the original vectors. The v3 vectors are in tests/ot_v3.rs.
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -16,8 +12,8 @@ mod common;
 use common::{Tmp, load, run, s};
 use eggy_keys_core::backup::{file, locks};
 use eggy_keys_core::recovery::{code, keys::RecoveryKeys};
-use eggy_keys_core::seed::KeyEnv;
-use eggy_recover::open;
+use eggy_keys_core::{json::Strict, seed::KeyEnv};
+use eggy_recover::{open, open3::Stop, report3};
 use serde_json::Value;
 
 const OT: &str = "backend/vectors/keys/opentool-2.json";
@@ -35,11 +31,19 @@ fn code_of(c: &Value) -> Vec<u8> {
     )
 }
 
+/// opentool-2 is history too (0.1 read v1; 0.2 reads only v3): the library's v1 reader still gives every case byte for
+/// byte ([library_matches_binary]), and the binary (when the key core reads v3) gives none of them as opened: a v1
+/// header is `unsupported-header` (use the earlier tool), anything else fails as 0.2 reads it (tests/ot_v3.rs).
 #[test]
 fn every_case_through_the_binary() {
+    if !eggy_keys_core::recover_v3::ON {
+        return;
+    }
     let t = Tmp::new();
     let all = cases();
     assert_eq!(all.len(), 153);
+    let old = report3::json_fail(Stop::OldFormat);
+    let mut n_old = 0;
     for c in &all {
         let id = s(c, "/id");
         let f = t.write("backup.json", s(c, "/file").as_bytes(), false);
@@ -50,17 +54,13 @@ fn every_case_through_the_binary() {
             rc.as_os_str(),
             f.as_os_str(),
         ]);
-        assert_eq!(
-            String::from_utf8(out.stdout).unwrap(),
-            s(c, "/stdout"),
-            "{id}"
-        );
-        assert_eq!(
-            i64::from(out.status.code().unwrap()),
-            c["exit"].as_i64().unwrap(),
-            "{id}"
-        );
+        let got = String::from_utf8(out.stdout).unwrap();
+        assert_ne!(out.status.code(), Some(0), "{id}");
+        let v1 = serde_json::from_str::<Strict>(s(c, "/file")).is_ok_and(|v| v.0["v"] == "1");
+        assert!(!v1 || got == old, "{id}: {got}");
+        n_old += usize::from(v1);
     }
+    assert_eq!(n_old, 140);
 }
 
 /// opentool-1 is history: its 49 cases are the first 49 of -2 with the same inputs, and its output is -2's without the

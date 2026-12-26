@@ -58,22 +58,26 @@ jobs:
           path: a
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          path: b
+          # Not the same length as "a": a path of the same length hides bytes that depend on the build directory.
+          path: b-with-a-longer-name
       - name: checkouts are byte-for-byte (no CRLF conversion, see .gitattributes)
-        run: sh a/ci/checkout_check.sh a b
+        run: sh a/ci/checkout_check.sh a b-with-a-longer-name
       - run: cd a && rustup show active-toolchain || rustup toolchain install
       - run: cd a && sh release/build.sh ${{ matrix.target }}
-      - run: cd b && sh release/build.sh ${{ matrix.target }}
-      - run: diff a/dist/SHA256SUMS b/dist/SHA256SUMS && cat a/dist/SHA256SUMS
+      - run: cd b-with-a-longer-name && sh release/build.sh ${{ matrix.target }}
+      - run: diff a/dist/SHA256SUMS b-with-a-longer-name/dist/SHA256SUMS && cat a/dist/SHA256SUMS
       # Two equal builds can still both be broken (the first run built a Windows binary that opened nothing): run the
-      # built binary itself on every opentool-2 case, on each runner that can run it (all but aarch64 Linux).
-      - name: the built binary gives every opentool-2 case exactly as the vector says
+      # built binary itself on every opentool-3, opentool-4, opentool-5, opentool-6 and opentool-7 case, on each runner
+      # that can run it (all but aarch64 Linux).
+      - name: the built binary gives every opentool-3, -4, -5, -6 and -7 case exactly as the vectors say
         if: matrix.target != 'aarch64-unknown-linux-musl'
         run: |
           bin=$(ls a/dist/tata-recover-*-${{ matrix.target }}*)
           py=python3
           if [ "$RUNNER_OS" = Windows ]; then py=python; bin=$(cygpath -w "$(pwd)/$bin"); fi
-          "$py" a/ci/independent.py "$bin" - a/vectors/backend/vectors/keys/opentool-2.json
+          "$py" a/ci/independent.py "$bin" - a/vectors/backend/vectors/keys/opentool-3.json \
+            a/vectors/backend/vectors/keys/opentool-4.json a/vectors/backend/vectors/keys/opentool-5.json \
+            a/vectors/backend/vectors/keys/opentool-6.json a/vectors/backend/vectors/keys/opentool-7.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tata-recover-${{ matrix.target }}
@@ -94,4 +98,4 @@ jobs:
       - run: node --version
       - run: rustup show active-toolchain || rustup toolchain install
       - run: cargo build --release --locked -p eggy_recover
-      - run: sh ci/independent.sh
+      - run: INDEPENDENT_REQUIRED=1 sh ci/independent.sh

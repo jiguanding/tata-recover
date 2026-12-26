@@ -41,6 +41,9 @@ for t in "$@"; do
   flags="$flags --remap-path-prefix=$CARGO_TARGET_DIR=/target -C strip=symbols"
   case "$t" in
     *-linux-musl) flags="$flags -C linker=rust-lld -C linker-flavor=ld.lld -C target-feature=+crt-static" ;;
+    # -S: no debug map (it lists object files by build path) goes into the link, so Apple's ld computes the same LC_UUID
+    # in every directory; stripping after the link (strip=symbols) is too late, the UUID is already set by then.
+    *-apple-darwin) flags="$flags -C link-arg=-Wl,-S" ;;
     # /Brepro: no time stamp in the PE header, so two builds give the same bytes.
     *-windows-msvc) flags="$flags -C target-feature=+crt-static -C link-arg=/Brepro" ;;
   esac

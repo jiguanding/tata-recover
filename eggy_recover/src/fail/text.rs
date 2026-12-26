@@ -6,7 +6,7 @@ pub(super) const fn zh(f: Fail) -> &'static str {
     match f {
         Fail::Io => "读不了备份文件（路径对吗？有权限吗？）。",
         Fail::IoCode => "读不了恢复码（--rc-file 给的文件路径对吗？有权限吗？）。",
-        Fail::TooLarge => "文件太大，不是 Tata 备份文件（备份文件不超过 64 KiB）。",
+        Fail::TooLarge => "文件太大，不是 Tata 备份文件（备份文件不超过 512 KiB）。",
         Fail::NotBackup => {
             "这不是 Tata 备份文件，或者文件不完整、被截断了。请用 eggy-backup-*.json 原文件再试。"
         }
@@ -45,7 +45,7 @@ pub(super) const fn en(f: Fail) -> &'static str {
         Fail::IoCode => {
             "Cannot read the recovery code (is the --rc-file path right? do you have permission?)."
         }
-        Fail::TooLarge => "The file is too large to be a Tata backup (backups are at most 64 KiB).",
+        Fail::TooLarge => "The file is too large to be a Tata backup (at most 512 KiB).",
         Fail::NotBackup => {
             "This is not a Tata backup file, or it is incomplete or cut short. Try again with the original eggy-backup-*.json file."
         }

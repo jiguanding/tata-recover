@@ -1,3 +1,4 @@
 # Release public key of Tata Recover (OpenSSH allowed_signers format, used by release/verify.sh).
 # It is added here with the first release, together with its fingerprint on the Tata website download page and in the
 # app's Recovery kit page (release/KEYGEN.md). All three must agree.
+release@tata-recover namespaces="tata-recover" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPTJsRR2hlqWAtMOJH0TWo7Z6sS2e8FYBVcU6bBtQgkL
